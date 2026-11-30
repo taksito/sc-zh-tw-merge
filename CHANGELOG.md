@@ -1,5 +1,10 @@
 # 更新紀錄
 
+## 2026-11-30
+- **雙語版：裝備、物品、地點都有英文和中文**：合併 [Cosmo Chang 台灣繁體中文化語言包](https://github.com/cosmo-chang-1701/sc-translation-pack)（`src/cosmo_names_zh.txt`，由 `tools/make_cosmo_names.py` 產生）。裝備／武器／零件／物品（`item_Name*`、`items_*`）、星圖地點、任務地點一律「英文一行、中文一行」。中文：物品以 cosmo 為主、缺的用汉化组全汉化；地點以漢化包原譯為主、缺的用 cosmo／汉化组。零件保留等級尺寸：`MIL-1B "Delphi RS-10"⏎軍規1B-德爾菲 RS-10`。任務地點不再依字數只顯示中文。自訂介面新增「裝備／物品（英⏎中）」分類並標示中文來源。礦石維持原本的「中文 縮寫」格式。
+- **授權**：cosmo 的文字採 CC BY-NC-SA 4.0，輸出的語言包依同一授權提供（姓名標示 Cosmo Chang、非商業性、相同方式分享），已寫入頁尾、安裝說明、README、CREDITS。
+- 修正 4.10.3 的「Ace Pilot (5% chance):」等機率標籤沒翻到（→「王牌飛行員（5% 機率）：」），問題項目從 67 條回到 6 條。
+
 ## 2026-11-28
 - **頭盔 HUD 輻射數值被擠掉**：左下角「服裝內部：」太長，後面的 % 顯示不出來，改成「服內」（雙語、全繁中都改）。
 - **雙語版：Stanton 四個空間站加上中文**：`Seraphim Station 熾天使空間站`、`Everus Harbor 埃弗勒斯空間站`、`Baijini Point 拜基尼空間站`、`Port Tressler 特雷斯勒空間站`（中文用漢化組譯名），跟 `Crusader 十字軍` 一樣英文在前。

@@ -129,5 +129,6 @@ Repository → Settings → Pages → Source 選 **Deploy from a branch**，Bran
 
 - 使用前請閱讀 **[使用者協議（TERMS.md）](TERMS.md)**。
 - 本專案自己撰寫的程式碼採用 [MIT 授權](LICENSE)；`data/` 內的語言包與 `src/chinesedecode.txt` 不在此授權內，權利屬於各原作者。
+- 雙語版裝備／物品／地點名稱的中文取自 [Cosmo Chang 台灣繁體中文化語言包](https://github.com/cosmo-chang-1701/sc-translation-pack)（CC BY-NC-SA 4.0）：`src/cosmo_names_zh.txt` 與本工具輸出的語言包依 **CC BY-NC-SA 4.0** 提供（姓名標示、非商業性、相同方式分享）。
 - 這是非官方的 Star Citizen 粉絲專案，與 Cloud Imperium Games 無關。Star Citizen® 為 Cloud Imperium Rights LLC 的註冊商標。
 - CIG 的社群在地化政策：[Star Citizen: Community Localization Update](https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/star-citizen-community-localization-update)

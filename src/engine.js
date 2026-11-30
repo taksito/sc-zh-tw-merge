@@ -48,6 +48,8 @@ Debug Name(s): => 除錯名稱：
 /Defenders( \\d+)?: ?/ => 防守艦$1：
 /Bombers( \\d+)?: ?/ => 轟炸機$1：
 /Ambush( \\d+)?: ?/ => 伏擊$1：
+/(\\w[\\w ]*?) \\((\\d+)% chance\\):/ => $1（$2% 機率）：
+/Ace Pilot( \\d+)?（/ => 王牌飛行員$1（
 /Ace Pilot( \\d+)?: ?/ => 王牌飛行員$1：
 /Interdiction( \\d+)?: ?/ => 攔截$1：
 /Heist Ships( \\d+)?: ?/ => 劫掠艦$1：
@@ -334,7 +336,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     }
     // 地點：英文在前、中文在後
     if (opts.loc !== false) {
-      const L = locProposals(entries, exo, opts.loc || {});
+      const L = locProposals(entries, exo, Object.assign({ biNames: opts.biNames, layout: opts.biLayout }, opts.loc || {}));
       for (const e of entries) {
         const v = L.get(e.k); if (v === undefined || v === e.out) continue;
         stats[e.cat]--; stats.loc = (stats.loc || 0) + 1;
@@ -368,16 +370,38 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
         e.out = layout === 'line' ? one : layout === 'auto' ? (wrap > 0 && textLen(one, true) > wrap ? two : one) : two;
       }
     }
-    // 任務地點：英文 3 個詞以上只用中文；1～2 個詞用「英文 中文」（中文名來自星際公民汉化组）
+    // 任務地點：英文一行、中文一行（中文名來自星際公民汉化组，缺的用 cosmo）
     if (opts.mlocs && opts.mlocs.size) {
       for (const e of entries) {
         if (!/^mission_location/i.test(e.k) || e.cat === 'fill' || e.cat === 'force') continue;
-        const z = (opts.mlocs.get(e.k) || '').trim(), en = (e.out || '').trim();
+        const z = (opts.mlocs.get(e.k) || (opts.biNames && opts.biNames.get(e.k)) || '').trim(), en = (e.out || '').trim();
         if (!z || !en || CJK.test(en)) continue;
         const words = en.split(/\s+/).filter(Boolean).length;
-        const out = words >= 3 || z.includes(en) ? z : en + ' ' + z;
+        const out = z.includes(en) ? z : en + (opts.biLayout === 'line' ? ' ' : '\\n') + z; void words;
         stats[e.cat]--; stats.mloc = (stats.mloc || 0) + 1;
         e.from = e.cat; e.cat = 'mloc'; e.out = out;
+      }
+    }
+    // 裝備／物品名稱：英文一行、中文一行（中文：cosmo 優先，缺的用汉化组全汉化）
+    // 零件保留等級與尺寸：MIL-1B "Delphi RS-10" ⏎ 軍規1B-德爾菲 RS-10
+    if (opts.biNames && opts.biNames.size && opts.biItems !== false) {
+      const SEP = opts.biLayout === 'line' ? ' ' : '\\n';
+      const cmap = Object.assign({}, DEFAULT_CLASS_MAP, (opts.ore && opts.ore.classMap) || {});
+      for (const e of entries) {
+        if (!/^(item_?name|items_)/i.test(e.k) || ['ore', 'force', 'fill', 'ship', 'loc', 'mloc', 'rank'].includes(e.cat)) continue;
+        const en = String(e.exo != null ? e.exo : e.out || '').replace(/(?:\\n|\s)+$/, '').trim();
+        if (!en || CJK.test(en) || /[~%<]/.test(en)) continue;
+        let zh = opts.biNames.get(e.k) || (CJK.test(e.zh || '') ? e.zh : '');
+        zh = String(zh).replace(/\\n/g, ' ').trim();
+        if (!zh || !CJK.test(zh)) continue;
+        const mc = COMP_RE.exec(en);
+        if (mc) {   // 零件：中文行改成「軍規1B-德爾菲 RS-10」（去掉「（軍用 B 級 尺寸 1）」這類說明，等級尺寸已在前面）
+          const name = zh.replace(/\s*[（(][^（）()]*(級|尺寸)[^（）()]*[)）]\s*$/, '').replace(/^(民用|軍規|軍用|工業|隱形|競速)\s*\d[A-D]\s*-?\s*/, '').trim();
+          zh = (cmap[mc[1].toUpperCase()] || mc[1].toUpperCase()) + mc[2] + mc[3].toUpperCase() + '-' + name;
+        }
+        stats[e.cat]--; stats.bi = (stats.bi || 0) + 1;
+        e.from = e.cat; e.cat = 'bi'; e.biZh = zh; e.biEn = en; e.zhSrc = opts.biSrc ? opts.biSrc.get(e.k) || '' : '';
+        e.out = en + SEP + zh;
       }
     }
     // 聲望等級：前面加上 LV.1～LV.N（第 0 級「申請者／中立」不加）
@@ -394,7 +418,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     if (opts.exoBase) {
       for (const e of entries) {
         // 輸出完全由 ExoAE 產生的分類（礦石、零件等級、未中文化）會自動跟著新版，不用列出
-        if (['exo_only', 'issue', 'ore', 'comp', 'en_exo', 'same', 'force', 'fill', 'ship', 'mloc'].includes(e.cat) || (e.cat === 'loc' && e.from !== 'zh')) continue;
+        if (['exo_only', 'issue', 'ore', 'comp', 'en_exo', 'same', 'force', 'fill', 'ship', 'mloc', 'bi'].includes(e.cat) || (e.cat === 'loc' && e.from !== 'zh')) continue;
         if (extra && extra.has(e.k)) { e.extra = true; continue; } // 已另外翻譯
         const bv = opts.exoBase.map.get(e.k);
         if (bv === undefined || bv === e.exo || plainCore(bv) === plainCore(e.exo)) continue; // 只差在藍圖清單、聲望標籤、<EM> 強調標記或空白的不算
@@ -405,7 +429,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     // 另外翻譯的條目（PTU）：單獨列成「新增（已翻譯）」「更新（已翻譯）」，方便查看
     if (extra) {
       for (const e of entries) {
-        if (!(extra.has(e.k) || extra.has('+' + e.k)) || e.cat === 'issue') continue;
+        if (!(extra.has(e.k) || extra.has('+' + e.k)) || ['issue', 'bi', 'loc', 'mloc', 'ship'].includes(e.cat)) continue;
         const c = zhHad.has(e.k) ? 'tr_upd' : 'tr_new';
         stats[e.cat]--; stats[c] = (stats[c] || 0) + 1;
         e.from = e.from || e.cat; e.cat = c;
@@ -472,31 +496,32 @@ Baijini Point => 拜基尼空間站
 Port Tressler => 特雷斯勒空間站
 `;
   function locProposals(entries, exo, o) {
+    const SEP = o.layout === 'line' ? ' ' : '\\n';   // 預設英文一行、中文一行
     // 星系名稱：有 XxxSystem / Xxx_Star 鍵，或值是「Xxx System」
     const sys = new Set();
     for (const k of exo.keys) {
       let m = /^([A-Z][a-z]+)(?:System|_Star)$/.exec(k); if (m) sys.add(m[1]);
       if (/^[A-Z][a-z]+$/.test(k) && / System$/.test(exo.map.get(k) || '')) sys.add(k);
     }
-    const re = new RegExp('^(?:(?:' + [...sys].join('|') + ')(?:\\d+[a-z]?)?(?:_[A-Za-z0-9_\\-]+)?|RR_[A-Za-z0-9_]+|ui_pregame_port_\\w+_name)(?:,P)?$');
-    const bad = /desc|Desc|DESC|_Org|Courier|_from|[Hh]int|[Mm]ission|[Tt]itle|_obj|[Ss]hop|RepUI|Allies|Enemies/;
+    const re = new RegExp('^(?:(?:' + [...sys].join('|') + ')(?:\\d+[a-z]?)?(?:_[A-Za-z0-9_\\-]+)?|(?:' + [...sys].join('|') + ')(?:Star|System)|RR_[A-Za-z0-9_]+|ui_pregame_port_\\w+_name)(?:,P)?$', 'i');   // 不分大小寫（stanton2_…、pyro_…）
+    const bad = /desc|Desc|DESC|_Org|Courier|_from|[Hh]int|[Mm]ission|[Tt]itle|_obj|[Ss]hop|RepUI|Allies|Enemies|Regen|decal|_NYX_|^NYX_|^nyx_[a-z]/;
     const dict = new Map();
     for (const d of parseDict(o.zhNames != null ? o.zhNames : DEFAULT_LOC_ZH)) if (d.s) dict.set(d.s, d.to);
     const out = new Map();
     const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     for (const e of entries) {
       if (!re.test(e.k) || bad.test(e.k) || e.exo == null || e.zh == null) continue;
-      if (!['zh', 'same', 'en_exo'].includes(e.cat)) continue;
+      if (!['zh', 'same', 'en_exo', 'exo_only', 'tr_new'].includes(e.cat)) continue;
       const en = e.exo.trim();
       if (!en || en.length > 60 || /[~%<:\\]/.test(en) || CJK.test(en)) continue;
       let zh = e.zh.trim();
       if (CJK.test(zh)) {
         zh = zh.replace(new RegExp('\\s*[（(]\\s*' + esc(en) + '\\s*[)）]\\s*', 'g'), '').trim();   // 艾若(Aero) → 艾若
         if (!zh || zh.includes(en)) continue;
-        out.set(e.k, en + ' ' + zh);
+        out.set(e.k, en + SEP + zh);
       } else {
-        const z = dict.get(en);
-        if (z) out.set(e.k, en + ' ' + z);
+        const z = dict.get(en) || (o.biNames && o.biNames.get(e.k));
+        if (z && CJK.test(z)) out.set(e.k, en + SEP + z);
       }
     }
     return out;

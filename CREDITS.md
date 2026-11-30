@@ -41,6 +41,14 @@
   - 都由本工具轉成繁體
 - 如原作者不同意此使用方式，請開 Issue，會立即移除。
 
+### Cosmo Chang — 《星際公民》台灣繁體中文化語言包
+- 專案：https://github.com/cosmo-chang-1701/sc-translation-pack
+- 作者：Cosmo Chang
+- 授權：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh_TW)（姓名標示—非商業性—相同方式分享）
+- 使用範圍：只取「名稱」類短字串的中文部分（裝備、武器、零件、物品、商品、星圖地點、任務地點，約 14,000 條）→ `src/cosmo_names_zh.txt`，由 `tools/make_cosmo_names.py` 產生
+- 用途：雙語版「英文一行、中文一行」的中文那行；全繁中版的物品名稱也優先採用
+- 依授權的「相同方式分享」，`src/cosmo_names_zh.txt` 以及本工具輸出的語言包文字依 CC BY-NC-SA 4.0 提供，不得用於商業目的
+
 ### 中文輸入解碼表
 - 檔案：`src/chinesedecode.txt`（7,020 條，`00=一` … `4EZ=龠`）
 - 用途：讓遊戲顯示其他玩家輸入的中文

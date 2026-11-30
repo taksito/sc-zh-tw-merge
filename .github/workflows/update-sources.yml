@@ -1,4 +1,4 @@
-name: 檢查 ExoAE 與 PTU 更新
+name: 檢查 ExoAE、PTU 與 cosmo 更新
 
 # 漢化（data/chinese.ini）是固定版本，不再自動下載。
 # 這裡只追蹤 ExoAE Remix2；有新版就更新 data/exocomp.ini。
@@ -37,6 +37,18 @@ jobs:
             if [ "$size" -lt 1000000 ]; then echo "$name 只有 $size bytes，略過"; rm data/ptu/$name.ini.new; else mv data/ptu/$name.ini.new data/ptu/$name.ini; fi
           done
 
+      - name: 下載 Cosmo Chang 台灣繁體中文化（雙語名稱的中文）
+        run: |
+          set -e
+          mkdir -p /tmp/cosmo
+          if curl -fsSL --retry 3 -o /tmp/cosmo/global.ini 'https://raw.githubusercontent.com/cosmo-chang-1701/sc-translation-pack/main/chinese_(traditional)/global.ini'; then
+            size=$(stat -c%s /tmp/cosmo/global.ini)
+            if [ "$size" -gt 1000000 ]; then
+              ver=$(grep -m1 '^Frontend_PU_Version' /tmp/cosmo/global.ini | cut -d= -f2- | tr -d '\r' || true)
+              python3 tools/make_cosmo_names.py /tmp/cosmo/global.ini "${ver} 取於 $(date -u +%F)"
+            else echo "cosmo 只有 $size bytes，略過"; fi
+          else echo 'cosmo 下載失敗，沿用舊的名稱表'; fi
+
       - name: 寫入版本資訊
         run: |
           python3 - <<'PY'
@@ -62,7 +74,10 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data
+          # cosmo 名稱表只有版本說明那一行變了就不算更新
+          if git diff --quiet -I '^# 來源：Cosmo' -- src/cosmo_names_zh.txt; then git checkout -- src/cosmo_names_zh.txt; fi
+          python3 build.py
+          git add data src index.html
           if git diff --cached --quiet; then echo 'ExoAE 沒有新版本'; exit 0; fi
           git commit -m "來源更新 $(date -u +%F)"
           git push

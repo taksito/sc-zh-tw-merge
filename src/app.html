@@ -85,6 +85,8 @@ nav.cats .bar i{display:block;height:100%;background:var(--ok)}
 .card .k{font:500 12.5px var(--f-mono);word-break:break-all}
 .pill{font-size:11.5px;padding:1px 8px;border-radius:999px;background:var(--sunk);color:var(--muted);white-space:nowrap}
 .pill.ore{background:var(--tok-soft);color:var(--tok)}
+.pill.src{background:var(--accent-soft,var(--tok-soft));color:var(--accent)}
+.pill.bi{background:var(--tok-soft);color:var(--tok)}
 .pill.force{background:var(--warn-soft);color:var(--warn)}
 .pill.fill{background:var(--ok-soft);color:var(--ok)}
 .pill.mloc{background:var(--accent-soft);color:var(--accent)}
@@ -353,6 +355,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
             <option value="zh">中文在前</option>
           </select></label>
         <label class="inl"><input type="checkbox" id="mlocOn"> 任務地點加上中文</label>
+        <label class="inl"><input type="checkbox" id="biOn"> 裝備、物品、零件名稱：英文一行、中文一行（中文以 cosmo 為主）</label>
         <label class="inl"><input type="checkbox" id="rankOn"> 聲望等級加上 LV.1～LV.6（中立／申請者不加）</label>
         <label class="inl">飛船版面
           <select id="shipLayout">
@@ -420,6 +423,8 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
   <section class="changelog" aria-label="更新紀錄">
     <h2>更新紀錄</h2>
     <dl>
+      <dt><time datetime="2026-11-30">2026-11-30</time></dt>
+      <dd><b>雙語版：裝備、物品、地點都有英文和中文</b>：合併 <a href="https://github.com/cosmo-chang-1701/sc-translation-pack" target="_blank" rel="noopener">Cosmo Chang 台灣繁體中文化</a>的名稱，裝備、武器、零件、物品、星圖地點、任務地點一律「英文一行、中文一行」。中文以 cosmo 為主，缺的用汉化组全汉化；地點以漢化包原譯為主。零件保留等級與尺寸：<code>MIL-1B "Delphi RS-10" ⏎ 軍規1B-德爾菲 RS-10</code>。中文輸入解碼表照樣附在檔案最後面。「自訂介面」新增「裝備／物品（英⏎中）」分類，每筆都標示中文來源（cosmo／汉化组）。cosmo 的文字採 CC BY-NC-SA 4.0，因此輸出的語言包也依此授權、不得商用。另修正 4.10.3 新增的「Ace Pilot (5% chance)」艦船清單標籤沒翻到。</dd>
       <dt><time datetime="2026-11-28">2026-11-28</time></dt>
       <dd><b>頭盔 HUD 輻射數值看不到</b>：左下角標籤「服裝內部：」太長，把 % 擠掉了，改成「服內」。</dd>
       <dd><b>雙語版：空間站加上中文</b>：星圖和量子航行顯示「Seraphim Station 熾天使空間站」，另外三個空間站也一樣：Everus Harbor 埃弗勒斯空間站、Baijini Point 拜基尼空間站、Port Tressler 特雷斯勒空間站。</dd>
@@ -465,7 +470,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
 </div>
 <footer class="foot">
   <div class="wrap2">
-    <p><b>資料來源</b>：漢化 — <a href="https://citizenwiki.cn/index.php?title=Localization&amp;variant=zh-tw" target="_blank" rel="noopener">CitizenWiki 中文社群（42kit 半漢化包）</a>・零件等級 — <a href="https://github.com/ExoAE/ScCompLangPack" target="_blank" rel="noopener">ExoAE ScCompLangPack</a>・任務藍圖／聲望／採礦資訊 — <a href="https://github.com/MrKraken/StarStrings" target="_blank" rel="noopener">MrKraken StarStrings</a>・飛船與任務地點中文名 — <a href="https://starcitizenzw.com/" target="_blank" rel="noopener">星際公民汉化组</a>・簡轉繁 — <a href="https://github.com/BYVoid/OpenCC" target="_blank" rel="noopener">OpenCC</a></p>
+    <p><b>資料來源</b>：漢化 — <a href="https://citizenwiki.cn/index.php?title=Localization&amp;variant=zh-tw" target="_blank" rel="noopener">CitizenWiki 中文社群（42kit 半漢化包）</a>・零件等級 — <a href="https://github.com/ExoAE/ScCompLangPack" target="_blank" rel="noopener">ExoAE ScCompLangPack</a>・任務藍圖／聲望／採礦資訊 — <a href="https://github.com/MrKraken/StarStrings" target="_blank" rel="noopener">MrKraken StarStrings</a>・飛船與任務地點中文名 — <a href="https://starcitizenzw.com/" target="_blank" rel="noopener">星際公民汉化组</a>・裝備／物品／地點名稱中文 — <a href="https://github.com/cosmo-chang-1701/sc-translation-pack" target="_blank" rel="noopener">Cosmo Chang 台灣繁體中文化</a>（<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh_TW" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>，因此本工具輸出的語言包也依此授權提供、不得商用）・簡轉繁 — <a href="https://github.com/BYVoid/OpenCC" target="_blank" rel="noopener">OpenCC</a></p>
     <p>非官方 Star Citizen 粉絲專案，與 Cloud Imperium Games 無關。Star Citizen® 為 Cloud Imperium Rights LLC 的註冊商標。語言包內容著作權屬於各原作者。</p>
     <p><a href="https://github.com/taksito/sc-zh-tw-merge/blob/main/TERMS.md" target="_blank" rel="noopener">使用者協議</a>・<a href="https://github.com/taksito/sc-zh-tw-merge/blob/main/CREDITS.md" target="_blank" rel="noopener">完整致謝</a>・<a href="https://github.com/taksito/sc-zh-tw-merge" target="_blank" rel="noopener">GitHub 原始碼</a></p>
   </div>
@@ -477,6 +482,9 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
 </script>
 <script type="text/plain" id="itemNamesFull">
 /*ITEMSFULL*/
+</script>
+<script type="text/plain" id="cosmoNames">
+/*COSMONAMES*/
 </script>
 <script type="text/plain" id="fullNames">
 /*FULLNAMES*/
@@ -530,9 +538,10 @@ const CATS = [
   {id:'check',  name:'需人工確認', hint:SRC+' 有額外標記但接不上，採用繁中', auto:true},
   {id:'fill',   name:'補充翻譯', hint:'漢化包漏翻、在詞彙表補上的條目（如量子信標）', auto:true},
   {id:'force',  name:'固定用 '+SRC, hint:'詞彙表裡指定不翻譯的條目', auto:true},
-  {id:'mloc',   name:'任務地點', hint:'3 個英文詞以上只顯示中文；1～2 個詞顯示「英文 中文」', auto:true},
+  {id:'bi',     name:'裝備／物品（英⏎中）', hint:'英文一行、中文一行；中文以 cosmo 為主，缺的用汉化组。零件保留等級尺寸：MIL-1B "Delphi RS-10" ⏎ 軍規1B-德爾菲 RS-10', auto:true},
+  {id:'mloc',   name:'任務地點（英⏎中）', hint:'英文一行、中文一行（中文：汉化组，缺的用 cosmo）', auto:true},
   {id:'ship',   name:'飛船（英＋中）', hint:'英文一行、中文在下一行（如 Drake Cutlass Black ⏎ 德雷克 黑彎刀），遊戲清單照廠商英文排序', auto:true},
-  {id:'loc',    name:'地點（英＋中）', hint:'Nyx I 尼克斯 I：英文在前、中文在後', auto:true},
+  {id:'loc',    name:'地點（英⏎中）', hint:'英文一行、中文一行（如 Lorville ⏎ 羅威爾）；中文以漢化包為主，缺的用 cosmo／汉化组', auto:true},
   {id:'comp',   name:'零件等級', hint:'MIL-1C "Bracer" → 軍規1C-Bracer', auto:true},
   {id:'en_exo', name:'未中文化 → '+SRC, hint:'漢化包本來就是英文，直接用 '+SRC, auto:true},
   {id:'title',  name:'標題標籤', hint:'任務標題的 [聲望] [藍圖] 與貨運路線', auto:true},
@@ -573,6 +582,7 @@ $('#locOn').checked = LS.get('locOn', true);
 $('#shipOn').checked = LS.get('shipOn', true);
 $('#mlocOn').checked = LS.get('mlocOn', true);
 $('#rankOn').checked = LS.get('rankOn', true);
+$('#biOn').checked = LS.get('biOn', true);
 $('#shipWrap').value = LS.get('shipWrap', 15);
 $('#shipLayout').value = LS.get('shipLayout', 'wrap');
 $('#shipOrder').value = LS.get('shipOrder', 'en');
@@ -731,6 +741,8 @@ const SHIPS_RAW = readEmbedded('shipNames'), MLOCS_RAW = readEmbedded('mlocNames
 const ITEMS_RAW = readEmbedded('itemNamesFull');
 // 全繁中版用的全漢化補充：星圖地名、太空站、勢力、人名…（半漢化包留英文的部分）
 const FULLN_RAW = readEmbedded('fullNames');
+// 雙語版名稱的中文：Cosmo Chang 台灣繁體中文化（CC BY-NC-SA 4.0，已是繁體，不轉換）
+const COSMO_NAMES = readEmbedded('cosmoNames');
 let fullT = null;
 // ExoAE 漏掉的鍵：英文（StarStrings）與中文（汉化组，簡體）
 const MISS_EN = readEmbedded('missEn'), MISS_RAW = readEmbedded('missZh');
@@ -743,6 +755,13 @@ function convertMap(raw, mode){
   const conv = OpenCC.Converter({from:'cn', to:mode}); const keys = [...raw.keys()];
   const vals = conv([...raw.values()].join('\n')).split('\n');
   const out = new Map(); keys.forEach((k, i) => out.set(k, vals.length === keys.length ? vals[i] : raw.get(k))); return out;
+}
+// 雙語名稱的中文：cosmo 優先，缺的用汉化组全汉化（物品、地名）
+let BI_SRC = new Map();
+function biNameMap(){
+  const m = new Map(); BI_SRC = new Map();
+  for (const [src, map] of [['汉化组', fullT], ['汉化组', itemsT], ['cosmo', COSMO_NAMES]]) if (map) for (const [k, v] of map) { m.set(k, v); BI_SRC.set(k, src); }
+  return m;
 }
 function convertShips(mode){ shipsT = convertMap(SHIPS_RAW, mode); mlocsT = convertMap(MLOCS_RAW, mode); itemsT = convertMap(ITEMS_RAW, mode); fullT = convertMap(FULLN_RAW, mode); missT = convertMap(MISS_RAW, mode); }
 function applyTerms(map){
@@ -783,9 +802,9 @@ async function run(resumed){
 }
 function remerge(){
   LS.set('dictTail', dictTail.value); LS.set('dictTerm', dictTerm.value);
-  LS.set('oreZh2', $('#oreZh').value); LS.set('oreAbbr2', $('#oreAbbr').value); LS.set('forceExo', $('#forceExo').value); LS.set('locZh', $('#locZh').value); LS.set('fillZh', $('#fillZh').value); LS.set('locOn', $('#locOn').checked); LS.set('shipOn', $('#shipOn').checked); LS.set('mlocOn', $('#mlocOn').checked); LS.set('rankOn', $('#rankOn').checked); LS.set('shipWrap', +$('#shipWrap').value); LS.set('shipLayout', $('#shipLayout').value); LS.set('shipOrder', $('#shipOrder').value); LS.set('oreLimit', +$('#oreLimit').value||14); LS.set('oreHalf', $('#oreHalf').checked);
+  LS.set('oreZh2', $('#oreZh').value); LS.set('oreAbbr2', $('#oreAbbr').value); LS.set('forceExo', $('#forceExo').value); LS.set('locZh', $('#locZh').value); LS.set('fillZh', $('#fillZh').value); LS.set('locOn', $('#locOn').checked); LS.set('shipOn', $('#shipOn').checked); LS.set('mlocOn', $('#mlocOn').checked); LS.set('rankOn', $('#rankOn').checked); LS.set('biOn', $('#biOn').checked); LS.set('shipWrap', +$('#shipWrap').value); LS.set('shipLayout', $('#shipLayout').value); LS.set('shipOrder', $('#shipOrder').value); LS.set('oreLimit', +$('#oreLimit').value||14); LS.set('oreHalf', $('#oreHalf').checked);
   const zhT = applyTerms(zhT0);
-  result = M.merge(parsed.zh, zhT, parsed.exo, parsed.van, {tailDict: dictTail.value, ore: oreOpts(), exoBase: parsed.base, forceExo: $('#forceExo').value, fill: $('#fillZh').value, loc: $('#locOn').checked ? {zhNames: $('#locZh').value} : false, ships: $('#shipOn').checked ? shipsT : null, mlocs: $('#mlocOn').checked ? mlocsT : null, rankLv: $('#rankOn').checked, shipWrap: +$('#shipWrap').value, shipLayout: $('#shipLayout').value, shipOrder: $('#shipOrder').value, zhExtra: MODE === 'ptu' || !missT ? EXTRA_ZH : new Map([...[...missT].filter(([k]) => !/^(vehicle_name|item_name)/i.test(k)) /* 雙語版的船名、物品名稱維持英文；全繁中版另外直接查 missT */, ...EXTRA_ZH]), exoFill: MODE === 'ptu' ? null : MISS_EN});
+  result = M.merge(parsed.zh, zhT, parsed.exo, parsed.van, {tailDict: dictTail.value, ore: oreOpts(), exoBase: parsed.base, forceExo: $('#forceExo').value, fill: $('#fillZh').value, loc: $('#locOn').checked ? {zhNames: $('#locZh').value} : false, ships: $('#shipOn').checked ? shipsT : null, mlocs: $('#mlocOn').checked ? mlocsT : null, rankLv: $('#rankOn').checked, biNames: biNameMap(), biSrc: BI_SRC, biItems: $('#biOn').checked, shipWrap: +$('#shipWrap').value, shipLayout: $('#shipLayout').value, shipOrder: $('#shipOrder').value, zhExtra: MODE === 'ptu' || !missT ? EXTRA_ZH : new Map([...[...missT].filter(([k]) => !/^(vehicle_name|item_name)/i.test(k)) /* 雙語版的船名、物品名稱維持英文；全繁中版另外直接查 missT */, ...EXTRA_ZH]), exoFill: MODE === 'ptu' ? null : MISS_EN});
   byKey = new Map(result.entries.map(e=>[e.k,e]));
   $('#sumPanel').hidden=false; $('#reviewPanel').hidden=false;
   view.page=0; renderAll();
@@ -920,7 +939,7 @@ function cardHtml(e){
   const issueLine = e.issues ? `<div class="issues">${e.issues.map(esc).join('<br>')}</div>` : '';
   const addedLine = e.added ? `<div class="added">接入的 ${SRC} 內容：<b>${esc(e.added.replace(/\\n/g,' ⏎ ')).slice(0,400)}</b></div>` : '';
   return `<article class="card s-${s}" data-k="${esc(e.k)}">
-    <div class="hd"><span class="k">${esc(e.k)}</span><span class="pill ${e.cat}">${CATNAME[e.cat]||e.cat}</span><span class="pill st-${s}">${stTxt}</span></div>
+    <div class="hd"><span class="k">${esc(e.k)}</span><span class="pill ${e.cat}">${CATNAME[e.cat]||e.cat}</span><span class="pill st-${s}">${stTxt}</span>${e.zhSrc ? `<span class="pill src">中文：${esc(e.zhSrc)}</span>` : ''}</div>
     <div class="cols">
       <div class="col"><h3>${SRC} 英文</h3><div class="txt">${rich(e.exo)}</div>${e.van!==undefined&&e.van!==e.exo?`<h3>原版英文</h3><div class="txt">${rich(e.van)}</div>`:''}${e.oldExo!==undefined?`<h3>${e.cat==='tr_upd'?(MODE === 'ptu' ? '正式版英文（改版前）' : '上一版英文（改版前）'):'舊版英文（漢化當時）'}</h3><div class="txt">${rich(e.oldExo)}</div>`:''}</div>
       <div class="col"><h3>${e.cat==='tr_new'||e.cat==='tr_upd'?'補充繁中翻譯':'繁中原譯（已轉繁）'}</h3><div class="txt">${rich(e.zh)}</div></div>
@@ -994,6 +1013,7 @@ $('#addDecode').addEventListener('change', ev => LS.set('addDecode', ev.target.c
 const KEEP_EN_PURE = /^hud_/;   // 萬向節等 HUD 字串：中文會亂碼，維持英文
 const hasCJK = s => /[\u3400-\u9fff]/.test(s || '');
 function pureValue(e){
+  if (e.biZh) return e.biZh; // 裝備／物品：英⏎中 的中文那行
   const k = String(e.k).replace(/,P$/, ''); // 有些鍵在檔案裡帶 ,P 後綴，對照表用的是不帶後綴的鍵名
   const v = pureBase(e), full = (itemsT && (itemsT.get(e.k) || itemsT.get(k))) || (MODE !== 'ptu' && ((missT && (missT.get(e.k) || missT.get(k))) || (fullT && fullT.get(k))));
   if (!full) return v;
@@ -1089,6 +1109,8 @@ function pureTail(s){
 
 // 拉格朗日點等縮寫保留英文：漢化組寫成「十-L1」「十 CRU L1」「派1 L1-A」，改回 CRU-L1、CRU L1、PYR1 L1-A，後面的名稱維持中文
 const LCODE = {'十':'CRU', '赫':'HUR', '弧':'ARC', '微':'MIC'};
+// 英⏎中 兩行一樣時（例如 HUR L1⏎HUR L1）只留一行
+const dedupe = v => typeof v === 'string' ? v.replace(/^([^\n\\]+?)\\n\1$/, '$1') : v;
 function lcode(v){
   const s = String(v ?? '');
   if (!/[十赫弧微派]/.test(s)) return v;
@@ -1099,7 +1121,7 @@ function lcode(v){
 function buildPureOutput(){
   EN2ZH = null;
   const eol = parsed.exo.crlf ? '\r\n' : '\n';
-  let out = M.buildIni(result.entries, e => lcode(pureValue(e)), eol);
+  let out = M.buildIni(result.entries, e => dedupe(lcode(pureValue(e))), eol);
   if ($('#addDecode').checked && DECODE.length) out += DECODE.filter(l => !byKey.has(l.slice(0, l.indexOf('=')))).join(eol) + eol;
   return out;
 }
@@ -1132,7 +1154,7 @@ $('#pIni').onclick = async () => { toast('正在產生全繁中版…'); await t
 
 function buildOutput(){
   const eol = parsed.exo.crlf ? '\r\n' : '\n';
-  let out = M.buildIni(result.entries, e => lcode(finalValue(e)), eol);
+  let out = M.buildIni(result.entries, e => dedupe(lcode(finalValue(e))), eol);
   if ($('#addDecode').checked && DECODE.length) {
     const have = byKey;
     const extra = DECODE.filter(l => !have.has(l.slice(0, l.indexOf('='))));
@@ -1170,10 +1192,13 @@ const INSTALL_TXT = [
     '5. 重新啟動遊戲',
     '',
     '【變回英文】把 user.cfg 那一行改成 g_language = english',
+    '',
+    '【授權】裝備、物品、地點名稱的中文部分取自 Cosmo Chang《星際公民》台灣繁體中文化語言包',
+    '　https://github.com/cosmo-chang-1701/sc-translation-pack （CC BY-NC-SA 4.0），本語言包依同一授權提供，不得用於商業目的。',
   ].join('\r\n') + '\r\n';
 $('#btnZip').onclick = async ()=>{ toast('正在產生檔案…'); await tick(); await makeZip(buildOutput(), 'global_zh-TW' + SUFFIX + '.zip'); };
 $('#btnTxt').onclick = async ()=>{ toast('正在產生檔案…'); await tick(); offer('global.ini.txt', new Blob([buildOutput()], {type:'text/plain;charset=utf-8'})); };
-$('#btnSaveProg').onclick = ()=> offer('sc-merge-review.json', JSON.stringify({version:3, decisions, dictTail:dictTail.value, dictTerm:dictTerm.value, ore:oreOpts(), forceExo:$('#forceExo').value, locZh:$('#locZh').value, locOn:$('#locOn').checked, shipOn:$('#shipOn').checked, mlocOn:$('#mlocOn').checked, rankOn:$('#rankOn').checked, shipWrap:+$('#shipWrap').value, shipLayout:$('#shipLayout').value, shipOrder:$('#shipOrder').value, fillZh:$('#fillZh').value}, null, 0));
+$('#btnSaveProg').onclick = ()=> offer('sc-merge-review.json', JSON.stringify({version:3, decisions, dictTail:dictTail.value, dictTerm:dictTerm.value, ore:oreOpts(), forceExo:$('#forceExo').value, locZh:$('#locZh').value, locOn:$('#locOn').checked, shipOn:$('#shipOn').checked, biOn:$('#biOn').checked, mlocOn:$('#mlocOn').checked, rankOn:$('#rankOn').checked, shipWrap:+$('#shipWrap').value, shipLayout:$('#shipLayout').value, shipOrder:$('#shipOrder').value, fillZh:$('#fillZh').value}, null, 0));
 $('#f-prog').addEventListener('change', async ev=>{
   const f = ev.target.files[0]; if(!f) return;
   try { const j = JSON.parse(await f.text());
@@ -1185,6 +1210,7 @@ $('#f-prog').addEventListener('change', async ev=>{
     if (j.shipOn != null) $('#shipOn').checked = !!j.shipOn;
     if (j.mlocOn != null) $('#mlocOn').checked = !!j.mlocOn;
     if (j.rankOn != null) $('#rankOn').checked = !!j.rankOn;
+    if (j.biOn != null) $('#biOn').checked = !!j.biOn;
     if (j.shipWrap != null) $('#shipWrap').value = j.shipWrap;
     if (j.shipLayout) $('#shipLayout').value = j.shipLayout; if (j.shipOrder) $('#shipOrder').value = j.shipOrder; if (j.locOn != null) $('#locOn').checked = !!j.locOn;
     if (j.ore) { $('#oreZh').value=j.ore.zhNames; $('#oreAbbr').value=j.ore.abbr; $('#oreLimit').value=j.ore.limit; $('#oreHalf').checked=!!j.ore.halfWidth; }

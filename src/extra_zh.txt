@@ -351,3 +351,4 @@ vehicle_NameDRAK_Marauder_short,P=Marauder 劫掠者
 vehicle_NameGAMA_Hyun_Short=Hyun 玄
 # 頭盔 HUD 輻射小方塊的標籤：原譯「服裝內部」太長，把數值擠出畫面
 mobiGlas_ui_PersonalStatus_Suit=服內
+item_Name_Radr_GNRP_S03_idris=伊德里斯 雷達
