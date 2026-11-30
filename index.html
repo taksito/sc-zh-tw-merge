@@ -432,6 +432,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
     <h2>更新紀錄</h2>
     <dl>
       <dt><time datetime="2026-11-30">2026-11-30</time></dt>
+      <dd><b>地點沿用原本譯名</b>：地點名稱的中文改回依序用漢化包、汉化组，兩邊都沒有才用 cosmo（例如 CRU-L1 雄心偉夢站，不用 cosmo 的「巨夢站」）；拉格朗日點縮寫一律保留 CRU-L1、HUR-L1 這種寫法，不會出現「十-L1」。</dd>
       <dd><b>雙語版：裝備、物品、地點都有英文和中文</b>：合併 <a href="https://github.com/cosmo-chang-1701/sc-translation-pack" target="_blank" rel="noopener">Cosmo Chang 台灣繁體中文化</a>的名稱，裝備、武器、零件、物品、星圖地點、任務地點一律「英文一行、中文一行」。中文以 cosmo 為主，缺的用汉化组全汉化；地點以漢化包原譯為主。零件保留等級與尺寸：<code>MIL-1B "Delphi RS-10" ⏎ 軍規1B-德爾菲 RS-10</code>。中文輸入解碼表照樣附在檔案最後面。「自訂介面」新增「裝備／物品（英⏎中）」分類，每筆都標示中文來源（cosmo／汉化组）。cosmo 的文字採 CC BY-NC-SA 4.0，因此輸出的語言包也依此授權、不得商用。另修正 4.10.3 新增的「Ace Pilot (5% chance)」艦船清單標籤沒翻到。</dd>
       <dt><time datetime="2026-11-28">2026-11-28</time></dt>
       <dd><b>頭盔 HUD 輻射數值看不到</b>：左下角標籤「服裝內部：」太長，把 % 擠掉了，改成「服內」。</dd>
@@ -37898,7 +37899,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     }
     // 地點：英文在前、中文在後
     if (opts.loc !== false) {
-      const L = locProposals(entries, exo, Object.assign({ biNames: opts.biNames, layout: opts.biLayout }, opts.loc || {}));
+      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.biLayout }, opts.loc || {}));
       for (const e of entries) {
         const v = L.get(e.k); if (v === undefined || v === e.out) continue;
         stats[e.cat]--; stats.loc = (stats.loc || 0) + 1;
@@ -37936,7 +37937,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     if (opts.mlocs && opts.mlocs.size) {
       for (const e of entries) {
         if (!/^mission_location/i.test(e.k) || e.cat === 'fill' || e.cat === 'force') continue;
-        const z = (opts.mlocs.get(e.k) || (opts.biNames && opts.biNames.get(e.k)) || '').trim(), en = (e.out || '').trim();
+        const z = (opts.mlocs.get(e.k) || ((opts.locNames || opts.biNames) && (opts.locNames || opts.biNames).get(e.k)) || '').trim(), en = (e.out || '').trim();
         if (!z || !en || CJK.test(en)) continue;
         const words = en.split(/\s+/).filter(Boolean).length;
         const out = z.includes(en) ? z : en + (opts.biLayout === 'line' ? ' ' : '\\n') + z; void words;
@@ -38254,7 +38255,7 @@ const CATS = [
   {id:'bi',     name:'裝備／物品（英⏎中）', hint:'英文一行、中文一行；中文以 cosmo 為主，缺的用汉化组。零件保留等級尺寸：MIL-1B "Delphi RS-10" ⏎ 軍規1B-德爾菲 RS-10', auto:true},
   {id:'mloc',   name:'任務地點（英⏎中）', hint:'英文一行、中文一行（中文：汉化组，缺的用 cosmo）', auto:true},
   {id:'ship',   name:'飛船（英＋中）', hint:'英文一行、中文在下一行（如 Drake Cutlass Black ⏎ 德雷克 黑彎刀），遊戲清單照廠商英文排序', auto:true},
-  {id:'loc',    name:'地點（英⏎中）', hint:'英文一行、中文一行（如 Lorville ⏎ 羅威爾）；中文以漢化包為主，缺的用 cosmo／汉化组', auto:true},
+  {id:'loc',    name:'地點（英⏎中）', hint:'英文一行、中文一行（如 Lorville ⏎ 羅威爾）；中文依序用漢化包、汉化组，兩邊都沒有才用 cosmo；CRU-L1 等縮寫保留英文', auto:true},
   {id:'comp',   name:'零件等級', hint:'MIL-1C "Bracer" → 軍規1C-Bracer', auto:true},
   {id:'en_exo', name:'未中文化 → '+SRC, hint:'漢化包本來就是英文，直接用 '+SRC, auto:true},
   {id:'title',  name:'標題標籤', hint:'任務標題的 [聲望] [藍圖] 與貨運路線', auto:true},
@@ -38474,8 +38475,11 @@ let BI_SRC = new Map();
 function biNameMap(){
   const m = new Map(); BI_SRC = new Map();
   for (const [src, map] of [['汉化组', fullT], ['汉化组', itemsT], ['cosmo', COSMO_NAMES]]) if (map) for (const [k, v] of map) { m.set(k, v); BI_SRC.set(k, src); }
+  // 地點：沿用你原本的譯名（漢化包 → 汉化组），cosmo 只補兩邊都沒有的；拉格朗日點縮寫另由 lcode() 保留英文（CRU-L1，不是「十-L1」）
+  LOC_NAMES = new Map(COSMO_NAMES); if (fullT) for (const [k, v] of fullT) LOC_NAMES.set(k, v);
   return m;
 }
+let LOC_NAMES = null;
 function convertShips(mode){ shipsT = convertMap(SHIPS_RAW, mode); mlocsT = convertMap(MLOCS_RAW, mode); itemsT = convertMap(ITEMS_RAW, mode); fullT = convertMap(FULLN_RAW, mode); missT = convertMap(MISS_RAW, mode); }
 function applyTerms(map){
   const d = M.parseDict(dictTerm.value);
@@ -38517,7 +38521,7 @@ function remerge(){
   LS.set('dictTail', dictTail.value); LS.set('dictTerm', dictTerm.value);
   LS.set('oreZh2', $('#oreZh').value); LS.set('oreAbbr2', $('#oreAbbr').value); LS.set('forceExo', $('#forceExo').value); LS.set('locZh', $('#locZh').value); LS.set('fillZh', $('#fillZh').value); LS.set('locOn', $('#locOn').checked); LS.set('shipOn', $('#shipOn').checked); LS.set('mlocOn', $('#mlocOn').checked); LS.set('rankOn', $('#rankOn').checked); LS.set('biOn', $('#biOn').checked); LS.set('shipWrap', +$('#shipWrap').value); LS.set('shipLayout', $('#shipLayout').value); LS.set('shipOrder', $('#shipOrder').value); LS.set('oreLimit', +$('#oreLimit').value||14); LS.set('oreHalf', $('#oreHalf').checked);
   const zhT = applyTerms(zhT0);
-  result = M.merge(parsed.zh, zhT, parsed.exo, parsed.van, {tailDict: dictTail.value, ore: oreOpts(), exoBase: parsed.base, forceExo: $('#forceExo').value, fill: $('#fillZh').value, loc: $('#locOn').checked ? {zhNames: $('#locZh').value} : false, ships: $('#shipOn').checked ? shipsT : null, mlocs: $('#mlocOn').checked ? mlocsT : null, rankLv: $('#rankOn').checked, biNames: biNameMap(), biSrc: BI_SRC, biItems: $('#biOn').checked, shipWrap: +$('#shipWrap').value, shipLayout: $('#shipLayout').value, shipOrder: $('#shipOrder').value, zhExtra: MODE === 'ptu' || !missT ? EXTRA_ZH : new Map([...[...missT].filter(([k]) => !/^(vehicle_name|item_name)/i.test(k)) /* 雙語版的船名、物品名稱維持英文；全繁中版另外直接查 missT */, ...EXTRA_ZH]), exoFill: MODE === 'ptu' ? null : MISS_EN});
+  result = M.merge(parsed.zh, zhT, parsed.exo, parsed.van, {tailDict: dictTail.value, ore: oreOpts(), exoBase: parsed.base, forceExo: $('#forceExo').value, fill: $('#fillZh').value, loc: $('#locOn').checked ? {zhNames: $('#locZh').value} : false, ships: $('#shipOn').checked ? shipsT : null, mlocs: $('#mlocOn').checked ? mlocsT : null, rankLv: $('#rankOn').checked, biNames: biNameMap(), locNames: LOC_NAMES, biSrc: BI_SRC, biItems: $('#biOn').checked, shipWrap: +$('#shipWrap').value, shipLayout: $('#shipLayout').value, shipOrder: $('#shipOrder').value, zhExtra: MODE === 'ptu' || !missT ? EXTRA_ZH : new Map([...[...missT].filter(([k]) => !/^(vehicle_name|item_name)/i.test(k)) /* 雙語版的船名、物品名稱維持英文；全繁中版另外直接查 missT */, ...EXTRA_ZH]), exoFill: MODE === 'ptu' ? null : MISS_EN});
   byKey = new Map(result.entries.map(e=>[e.k,e]));
   $('#sumPanel').hidden=false; $('#reviewPanel').hidden=false;
   view.page=0; renderAll();

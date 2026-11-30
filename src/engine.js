@@ -336,7 +336,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     }
     // 地點：英文在前、中文在後
     if (opts.loc !== false) {
-      const L = locProposals(entries, exo, Object.assign({ biNames: opts.biNames, layout: opts.biLayout }, opts.loc || {}));
+      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.biLayout }, opts.loc || {}));
       for (const e of entries) {
         const v = L.get(e.k); if (v === undefined || v === e.out) continue;
         stats[e.cat]--; stats.loc = (stats.loc || 0) + 1;
@@ -374,7 +374,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     if (opts.mlocs && opts.mlocs.size) {
       for (const e of entries) {
         if (!/^mission_location/i.test(e.k) || e.cat === 'fill' || e.cat === 'force') continue;
-        const z = (opts.mlocs.get(e.k) || (opts.biNames && opts.biNames.get(e.k)) || '').trim(), en = (e.out || '').trim();
+        const z = (opts.mlocs.get(e.k) || ((opts.locNames || opts.biNames) && (opts.locNames || opts.biNames).get(e.k)) || '').trim(), en = (e.out || '').trim();
         if (!z || !en || CJK.test(en)) continue;
         const words = en.split(/\s+/).filter(Boolean).length;
         const out = z.includes(en) ? z : en + (opts.biLayout === 'line' ? ' ' : '\\n') + z; void words;
