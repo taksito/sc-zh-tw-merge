@@ -258,7 +258,14 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
       const base = { k, zh: zv, zhRaw: zr, exo: ev, van: vv };
       if (forceExo.has(k) || forcePrefix.some(p => k.startsWith(p))) { add({ ...base, cat: 'force', out: ev }); continue; }
       if (fill.has(k)) { add({ ...base, cat: 'fill', out: fill.get(k) }); continue; }
-      if (zr === undefined) { add({ ...base, cat: 'exo_only', out: ev }); continue; }
+      if (zr === undefined) {
+        // 只有代號、型號、變數（如 D1PF11、REC-A、~mission(Title)）沒有要翻的字：直接用英文，不列入「需要你看」
+        const words = String(ev).replace(/~\w+\s?\([^)]*\)/g, '').replace(/<\/?EM\d*>/g, '');
+        if (/^\s*(PH\b|PLACEHOLDER|<-=MISSING=->)/.test(ev) || (!/[a-z]{3,}/.test(words) && !/\b[A-Z][a-z]{2,}\b/.test(words))) {
+          add({ ...base, cat: 'en_exo', out: ev, from: 'code' }); continue;   // 官方佔位文字（PH - …）也一樣
+        }
+        add({ ...base, cat: 'exo_only', out: ev }); continue;
+      }
       if (zv === ev) { add({ ...base, cat: 'same', out: zv }); continue; }
 
       const zhIsCJK = CJK.test(zr);
@@ -358,7 +365,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     if (opts.ships && opts.ships.size) {
       for (const e of entries) {
         if (!/^vehicle_Name/.test(e.k)) continue;
-        const z = (opts.ships.get(e.k) || '').replace(/(?:\\n|\s)+$/, '').trim(), en = (e.out || '').replace(/(?:\\n|\s)+$/, '').trim();
+        const z = (opts.ships.get(e.k) || (opts.biNames && opts.biNames.get(e.k)) || '').replace(/(?:\\n|\s)+$/, '').trim(), en = (e.out || '').replace(/(?:\\n|\s)+$/, '').trim();
         if (!z || !en || CJK.test(en) || z.includes(en)) continue;
         stats[e.cat]--; stats.ship = (stats.ship || 0) + 1;
         // 太長就把後面那個語言換到下一行（中文算 1 字、英文數字算半字）
