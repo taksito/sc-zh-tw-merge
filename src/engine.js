@@ -343,7 +343,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     }
     // 地點：英文在前、中文在後
     if (opts.loc !== false) {
-      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.biLayout }, opts.loc || {}));
+      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.locLayout || 'line' }, opts.loc || {})  /* 地點英文、中文同一行：商店「選擇遞送位置」下拉選單只有一行高，兩行會疊在一起 */);
       for (const e of entries) {
         const v = L.get(e.k); if (v === undefined || v === e.out) continue;
         stats[e.cat]--; stats.loc = (stats.loc || 0) + 1;
@@ -384,7 +384,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
         const z = (opts.mlocs.get(e.k) || ((opts.locNames || opts.biNames) && (opts.locNames || opts.biNames).get(e.k)) || '').trim(), en = (e.out || '').trim();
         if (!z || !en || CJK.test(en)) continue;
         const words = en.split(/\s+/).filter(Boolean).length;
-        const out = z.includes(en) ? z : en + (opts.biLayout === 'line' ? ' ' : '\\n') + z; void words;
+        const out = z.includes(en) ? z : en + ((opts.locLayout || 'line') === 'line' ? ' ' : '\\n') + z; void words;
         stats[e.cat]--; stats.mloc = (stats.mloc || 0) + 1;
         e.from = e.cat; e.cat = 'mloc'; e.out = out;
       }
@@ -504,7 +504,7 @@ Baijini Point => 拜基尼空間站
 Port Tressler => 特雷斯勒空間站
 `;
   function locProposals(entries, exo, o) {
-    const SEP = o.layout === 'line' ? ' ' : '\\n';   // 預設英文一行、中文一行
+    const SEP = o.layout === 'wrap' ? '\\n' : ' ';   // 預設英文、中文同一行（layout: 'wrap' 才分兩行）
     // 星系名稱：有 XxxSystem / Xxx_Star 鍵，或值是「Xxx System」
     const sys = new Set();
     for (const k of exo.keys) {

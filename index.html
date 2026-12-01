@@ -363,7 +363,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
             <option value="zh">中文在前</option>
           </select></label>
         <label class="inl"><input type="checkbox" id="mlocOn"> 任務地點加上中文</label>
-        <label class="inl"><input type="checkbox" id="biOn"> 裝備、物品、零件名稱：英文一行、中文一行（中文以 cosmo 為主）</label>
+        <label class="inl"><input type="checkbox" id="biOn"> 裝備、物品、零件名稱：英文、中文同一行（中文以 cosmo 為主）</label>
         <label class="inl"><input type="checkbox" id="rankOn"> 聲望等級加上 LV.1～LV.6（中立／申請者不加）</label>
         <label class="inl">飛船版面
           <select id="shipLayout">
@@ -432,6 +432,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
     <h2>更新紀錄</h2>
     <dl>
       <dt><time datetime="2026-12-01">2026-12-01</time></dt>
+      <dd><b>雙語版：地點改成同一行</b>：商店「選擇遞送位置」下拉選單只有一行高，「英文一行、中文一行」的地點會疊在一起。地點、任務地點改成英文和中文放同一行，例如 <code>Gaslight 煤氣燈空間站</code>。</dd>
       <dd><b>雙語版：商店看得到中文了</b>：遊戲的商店終端只顯示物品名稱的第一行，之前「英文一行、中文一行」的裝備／物品在商店裡只剩英文。現在裝備、武器、零件、物品改成英文和中文放同一行，例如 <code>APX Fire Extinguisher APX 滅火器</code>。地點、任務地點、船名維持兩行。</dd>
       <dt><time datetime="2026-11-30">2026-11-30</time></dt>
       <dd><b>5.0 PTU 翻成台灣繁中</b>：5.0 PTU 新增的 3,860 條與英文改版的 288 條，漢化包沒有中文的部分自動用 cosmo 的台灣繁中補上（約 3,000 條，人工補譯優先、變數不一致的不採用）；cosmo 還沒翻的 5.0 新裝備（阿賈克斯保全制服、人民聯盟／拉亞利／科瓦萊克斯／舒賓版護甲等 144 條）由人工補譯。雙語版照樣是「英文⏎中文」並保留聲望、藍圖標籤，全繁中版只放中文。只剩代號（D1PF11、REC-A）與官方佔位文字（PH - …）維持英文、不列入「需要你看」。每天自動更新時會一起重新產生，5.0 上正式版後也會自動套用。</dd>
@@ -41071,7 +41072,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     }
     // 地點：英文在前、中文在後
     if (opts.loc !== false) {
-      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.biLayout }, opts.loc || {}));
+      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.locLayout || 'line' }, opts.loc || {})  /* 地點英文、中文同一行：商店「選擇遞送位置」下拉選單只有一行高，兩行會疊在一起 */);
       for (const e of entries) {
         const v = L.get(e.k); if (v === undefined || v === e.out) continue;
         stats[e.cat]--; stats.loc = (stats.loc || 0) + 1;
@@ -41112,7 +41113,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
         const z = (opts.mlocs.get(e.k) || ((opts.locNames || opts.biNames) && (opts.locNames || opts.biNames).get(e.k)) || '').trim(), en = (e.out || '').trim();
         if (!z || !en || CJK.test(en)) continue;
         const words = en.split(/\s+/).filter(Boolean).length;
-        const out = z.includes(en) ? z : en + (opts.biLayout === 'line' ? ' ' : '\\n') + z; void words;
+        const out = z.includes(en) ? z : en + ((opts.locLayout || 'line') === 'line' ? ' ' : '\\n') + z; void words;
         stats[e.cat]--; stats.mloc = (stats.mloc || 0) + 1;
         e.from = e.cat; e.cat = 'mloc'; e.out = out;
       }
@@ -41232,7 +41233,7 @@ Baijini Point => 拜基尼空間站
 Port Tressler => 特雷斯勒空間站
 `;
   function locProposals(entries, exo, o) {
-    const SEP = o.layout === 'line' ? ' ' : '\\n';   // 預設英文一行、中文一行
+    const SEP = o.layout === 'wrap' ? '\\n' : ' ';   // 預設英文、中文同一行（layout: 'wrap' 才分兩行）
     // 星系名稱：有 XxxSystem / Xxx_Star 鍵，或值是「Xxx System」
     const sys = new Set();
     for (const k of exo.keys) {
@@ -41426,9 +41427,9 @@ const CATS = [
   {id:'fill',   name:'補充翻譯', hint:'漢化包漏翻、在詞彙表補上的條目（如量子信標）', auto:true},
   {id:'force',  name:'固定用 '+SRC, hint:'詞彙表裡指定不翻譯的條目', auto:true},
   {id:'bi',     name:'裝備／物品（英 中）', hint:'英文、中文同一行（商店終端只顯示第一行）；中文以 cosmo 為主，缺的用汉化组。零件保留等級尺寸：MIL-1B "Delphi RS-10" 軍規1B-德爾菲 RS-10', auto:true},
-  {id:'mloc',   name:'任務地點（英⏎中）', hint:'英文一行、中文一行（中文：汉化组，缺的用 cosmo）', auto:true},
+  {id:'mloc',   name:'任務地點（英 中）', hint:'英文、中文同一行（中文：汉化组，缺的用 cosmo）', auto:true},
   {id:'ship',   name:'飛船（英＋中）', hint:'英文一行、中文在下一行（如 Drake Cutlass Black ⏎ 德雷克 黑彎刀），遊戲清單照廠商英文排序', auto:true},
-  {id:'loc',    name:'地點（英⏎中）', hint:'英文一行、中文一行（如 Lorville ⏎ 羅威爾）；中文依序用漢化包、汉化组，兩邊都沒有才用 cosmo；CRU-L1 等縮寫保留英文', auto:true},
+  {id:'loc',    name:'地點（英 中）', hint:'英文、中文同一行（如 Lorville 羅威爾）；中文依序用漢化包、汉化组，兩邊都沒有才用 cosmo；CRU-L1 等縮寫保留英文', auto:true},
   {id:'comp',   name:'零件等級', hint:'MIL-1C "Bracer" → 軍規1C-Bracer', auto:true},
   {id:'en_exo', name:'未中文化 → '+SRC, hint:'漢化包本來就是英文，直接用 '+SRC, auto:true},
   {id:'title',  name:'標題標籤', hint:'任務標題的 [聲望] [藍圖] 與貨運路線', auto:true},
@@ -42016,8 +42017,9 @@ function pureTail(s){
 
 // 拉格朗日點等縮寫保留英文：漢化組寫成「十-L1」「十 CRU L1」「派1 L1-A」，改回 CRU-L1、CRU L1、PYR1 L1-A，後面的名稱維持中文
 const LCODE = {'十':'CRU', '赫':'HUR', '弧':'ARC', '微':'MIC'};
-// 英⏎中 兩行一樣時（例如 HUR L1⏎HUR L1）只留一行
-const dedupe = v => typeof v === 'string' ? v.replace(/^([^\n\\]+?)\\n\1$/, '$1') : v;
+// 英文、中文一樣時（例如「HUR L1 HUR L1」「HUR L1⏎HUR L1」）只留一個
+const dedupe = (v, e) => typeof v !== 'string' ? v : v.replace(/^([^\n\\]+?)\\n\1$/, '$1')
+  .replace(e && (e.cat === 'loc' || e.cat === 'mloc') ? /^([^\n\\]+?) \1$/ : /(?!)/, '$1');  // 同一行的「X X」只處理地點，避免動到「%s %s」這類
 function lcode(v){
   const s = String(v ?? '');
   if (!/[十赫弧微派]/.test(s)) return v;
@@ -42028,7 +42030,7 @@ function lcode(v){
 function buildPureOutput(){
   EN2ZH = null;
   const eol = parsed.exo.crlf ? '\r\n' : '\n';
-  let out = M.buildIni(result.entries, e => dedupe(lcode(pureValue(e))), eol);
+  let out = M.buildIni(result.entries, e => dedupe(lcode(pureValue(e)), e), eol);
   if ($('#addDecode').checked && DECODE.length) out += DECODE.filter(l => !byKey.has(l.slice(0, l.indexOf('=')))).join(eol) + eol;
   return out;
 }
@@ -42061,7 +42063,7 @@ $('#pIni').onclick = async () => { toast('正在產生全繁中版…'); await t
 
 function buildOutput(){
   const eol = parsed.exo.crlf ? '\r\n' : '\n';
-  let out = M.buildIni(result.entries, e => dedupe(lcode(finalValue(e))), eol);
+  let out = M.buildIni(result.entries, e => dedupe(lcode(finalValue(e)), e), eol);
   if ($('#addDecode').checked && DECODE.length) {
     const have = byKey;
     const extra = DECODE.filter(l => !have.has(l.slice(0, l.indexOf('='))));
