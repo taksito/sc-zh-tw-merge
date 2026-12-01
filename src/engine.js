@@ -389,10 +389,11 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
         e.from = e.cat; e.cat = 'mloc'; e.out = out;
       }
     }
-    // 裝備／物品名稱：英文一行、中文一行（中文：cosmo 優先，缺的用汉化组全汉化）
-    // 零件保留等級與尺寸：MIL-1B "Delphi RS-10" ⏎ 軍規1B-德爾菲 RS-10
+    // 裝備／物品名稱：英文、中文放同一行（中文：cosmo 優先，缺的用汉化组全汉化）
+    // 遊戲的商店終端只顯示名稱的第一行，所以預設不換行；opts.itemLayout = 'wrap' 才分兩行
+    // 零件保留等級與尺寸：MIL-1B "Delphi RS-10" 軍規1B-德爾菲 RS-10
     if (opts.biNames && opts.biNames.size && opts.biItems !== false) {
-      const SEP = opts.biLayout === 'line' ? ' ' : '\\n';
+      const SEP = (opts.itemLayout || 'line') === 'wrap' ? '\\n' : ' ';
       const cmap = Object.assign({}, DEFAULT_CLASS_MAP, (opts.ore && opts.ore.classMap) || {});
       for (const e of entries) {
         if (!/^(item_?name|items_)/i.test(e.k) || ['ore', 'force', 'fill', 'ship', 'loc', 'mloc', 'rank'].includes(e.cat)) continue;
