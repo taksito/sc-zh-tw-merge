@@ -343,7 +343,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     }
     // 地點：英文在前、中文在後
     if (opts.loc !== false) {
-      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.locLayout || 'bracket' }, opts.loc || {})  /* 地點：中文 [English]（同一行，商店「選擇遞送位置」下拉選單才不會疊字） */);
+      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.locLayout || 'wrapbracket' }, opts.loc || {})  /* 地點：中文⏎[English]（地圖、HUD 一行太長；商店「選擇遞送位置」下拉選單會疊字，使用者選擇換行） */);
       for (const e of entries) {
         const v = L.get(e.k); if (v === undefined || v === e.out) continue;
         stats[e.cat]--; stats.loc = (stats.loc || 0) + 1;
@@ -503,7 +503,7 @@ Everus Harbor => 埃弗勒斯空間站
 Baijini Point => 拜基尼空間站
 Port Tressler => 特雷斯勒空間站
 `;
-  // 地點格式：bracket＝中文 [English]（預設）；line＝English 中文；wrap＝English⏎中文
+  // 地點格式：wrapbracket＝中文⏎[English]（預設）；bracket＝中文 [English]；line＝English 中文；wrap＝English⏎中文
   function locFmt(en, zh, layout) {
     if (layout === 'line') return en + ' ' + zh;
     if (layout === 'wrap') return en + '\\n' + zh;

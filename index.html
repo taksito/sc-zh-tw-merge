@@ -432,7 +432,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
     <h2>更新紀錄</h2>
     <dl>
       <dt><time datetime="2026-12-02">2026-12-02（晚）</time></dt>
-      <dd><b>任務地點換行</b>：HUD 任務目標「前往 位於艾瑞爾上空的赫斯頓武器測試場地 [A Hurston Weapons Testing Site above Arial]」太長，任務地點改成中文一行、英文一行，例如 <code>瑪瑙設施 S1B4⏎[Onyx Facility S1B4]</code>。一般地點（星圖、商店遞送位置）維持同一行。</dd>
+      <dd><b>地點、任務地點換行</b>：HUD 任務目標「前往 位於艾瑞爾上空的赫斯頓武器測試場地 [A Hurston Weapons Testing Site above Arial]」太長，任務地點改成中文一行、英文一行，例如 <code>瑪瑙設施 S1B4⏎[Onyx Facility S1B4]</code>。地圖、HUD 上的地點也一樣換行（商店「選擇遞送位置」下拉選單會疊字）。</dd>
       <dt><time datetime="2026-12-02">2026-12-02</time></dt>
       <dd><b>整包改以 Cosmo 台灣繁中為主</b>：任務、對話、HUD、介面、人名、地名都改用 <a href="https://github.com/cosmo-chang-1701/sc-translation-pack" target="_blank" rel="noopener">Cosmo Chang</a> 的譯文（約 8.8 萬條），Cosmo 沒有的才用漢化組；ExoAE 有、Cosmo 沒有的 4.10 新內容（荒原護甲、ORC-mkX 異種威脅、泰拉公報…）照 Cosmo 的用語人工翻譯。格式也照 Cosmo：裝備／物品與船名「英文⏎中文」（商店終端只會顯示英文那行），地點與任務地點改成 <code>中文 [English]</code>，例如 <code>摩卡哨站 [Security Post Moka]</code>；RSI 譯為「羅伯特太空工業」。全繁中版只留中文。</dd>
       <dd><b>台灣用語檢查</b>：簡轉繁後再修正 OpenCC 沒處理到的大陸用語：導彈→飛彈、加農炮／炮塔→加農砲／砲塔、航天→航太（鐵砧航太）、集裝箱→貨櫃、黑匣子→黑盒子、手雷→手榴彈、宇航服→太空衣、航母→航艦、等離子→電漿、攝像頭→攝影機、反饋→回饋、發動機→引擎、數碼→數位、立馬→立刻；北方兒化音（這兒、哪兒、一會兒、事兒…）改成台灣說法；並修正斷詞錯誤「召整合員」→「召集成員」，以及 OpenCC 把「類型」轉成程式術語「型別」（3,300 多處，例如「合約型別」→「合約類型」）。雙語、全繁中都適用。</dd>
@@ -41166,7 +41166,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     }
     // 地點：英文在前、中文在後
     if (opts.loc !== false) {
-      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.locLayout || 'bracket' }, opts.loc || {})  /* 地點：中文 [English]（同一行，商店「選擇遞送位置」下拉選單才不會疊字） */);
+      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.locLayout || 'wrapbracket' }, opts.loc || {})  /* 地點：中文⏎[English]（地圖、HUD 一行太長；商店「選擇遞送位置」下拉選單會疊字，使用者選擇換行） */);
       for (const e of entries) {
         const v = L.get(e.k); if (v === undefined || v === e.out) continue;
         stats[e.cat]--; stats.loc = (stats.loc || 0) + 1;
@@ -41326,7 +41326,7 @@ Everus Harbor => 埃弗勒斯空間站
 Baijini Point => 拜基尼空間站
 Port Tressler => 特雷斯勒空間站
 `;
-  // 地點格式：bracket＝中文 [English]（預設）；line＝English 中文；wrap＝English⏎中文
+  // 地點格式：wrapbracket＝中文⏎[English]（預設）；bracket＝中文 [English]；line＝English 中文；wrap＝English⏎中文
   function locFmt(en, zh, layout) {
     if (layout === 'line') return en + ' ' + zh;
     if (layout === 'wrap') return en + '\\n' + zh;
@@ -41529,7 +41529,7 @@ const CATS = [
   {id:'bi',     name:'裝備／物品（英⏎中）', hint:'英文一行、中文一行（照 cosmo 的格式；商店終端只會顯示英文那行）；中文以 cosmo 為主，缺的用汉化组', auto:true},
   {id:'mloc',   name:'任務地點（中⏎[英]）', hint:'中文一行、[English] 一行（HUD 任務目標太長所以換行；中文以 cosmo 為主，缺的用汉化组）', auto:true},
   {id:'ship',   name:'飛船（英＋中）', hint:'英文一行、中文在下一行（如 Drake Cutlass Black ⏎ 德雷克 黑彎刀），遊戲清單照廠商英文排序', auto:true},
-  {id:'loc',    name:'地點（中 [英]）', hint:'中文 [English]（如 羅威爾 [Lorville]）；中文以 cosmo 為主，缺的用漢化包、汉化组；CRU-L1 等縮寫保留英文', auto:true},
+  {id:'loc',    name:'地點（中⏎[英]）', hint:'中文一行、[English] 一行（如 羅威爾⏎[Lorville]）；中文以 cosmo 為主，缺的用漢化包、汉化组；CRU-L1 等縮寫保留英文', auto:true},
   {id:'comp',   name:'零件等級', hint:'MIL-1C "Bracer" → 軍規1C-Bracer', auto:true},
   {id:'en_exo', name:'未中文化 → '+SRC, hint:'漢化包本來就是英文，直接用 '+SRC, auto:true},
   {id:'title',  name:'標題標籤', hint:'任務標題的 [聲望] [藍圖] 與貨運路線', auto:true},
@@ -42084,7 +42084,7 @@ function pureBase(e){
     case 'loc': { // 漢化包本身留英文的地名（Hurston、Area18…）：拿掉雙語版的英文
       if (hasCJK(zh)) return zh;
       const o = String(e.out), en = String(e.exo || '');
-      if (en && o.endsWith(' [' + en + ']')) { const r = o.slice(0, -(en.length + 3)).trim(); if (hasCJK(r)) return r; }
+      for (const suf of [' [' + en + ']', '\\n[' + en + ']']) if (en && o.endsWith(suf)) { const r = o.slice(0, -suf.length).trim(); if (hasCJK(r)) return r; }
       if (en && o.startsWith(en)) { const r = o.slice(en.length).replace(/^(?:\s|\\n)+/, ''); if (hasCJK(r)) return r; }
       return zh ?? e.out;
     }
@@ -42176,7 +42176,7 @@ const NAME_FIX = [[/羅伯茲太空工業/g, '羅伯特太空工業'], [/罗伯�
 const nameFix = v => typeof v === 'string' ? NAME_FIX.reduce((s, [a, b]) => s.replace(a, b), v) : v;
 // 英文、中文一樣時（例如「HUR L1 HUR L1」「HUR L1⏎HUR L1」）只留一個
 const dedupe = (v, e) => typeof v !== 'string' ? v : v.replace(/^([^\n\\]+?)\\n\1$/, '$1')
-  .replace(e && (e.cat === 'loc' || e.cat === 'mloc') ? /^([^\n\\]+?)(?: | \[)\1\]?$/ : /(?!)/, '$1');  // 同一行的「X X」只處理地點，避免動到「%s %s」這類
+  .replace(e && (e.cat === 'loc' || e.cat === 'mloc') ? /^([^\n\\]+?)(?: | \[|\\n\[)\1\]?$/ : /(?!)/, '$1');  // 同一行的「X X」只處理地點，避免動到「%s %s」這類
 function lcode(v){
   const s = String(v ?? '');
   if (!/[十赫弧微派]/.test(s)) return v;
