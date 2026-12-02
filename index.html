@@ -363,7 +363,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
             <option value="zh">中文在前</option>
           </select></label>
         <label class="inl"><input type="checkbox" id="mlocOn"> 任務地點加上中文</label>
-        <label class="inl"><input type="checkbox" id="biOn"> 裝備、物品、零件名稱：英文一行、中文一行（中文以 cosmo 為主）</label>
+        <label class="inl"><input type="checkbox" id="biOn"> 裝備、物品、零件名稱：英文一行、中文一行</label>
         <label class="inl"><input type="checkbox" id="rankOn"> 聲望等級加上 LV.1～LV.6（中立／申請者不加）</label>
         <label class="inl">飛船版面
           <select id="shipLayout">
@@ -435,16 +435,16 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
       <dd><b>通訊頻道亂碼</b>：無線電頻道清單裡的「小隊」顯示成「å°é」亂碼（那個位置的字型沒有中文字），頻道名稱改回英文 <code>party</code>。另外把 HUD 的武器「Group」從「小隊」改回「武器組」。</dd>
       <dd><b>地點、任務地點換行</b>：HUD 任務目標「前往 位於艾瑞爾上空的赫斯頓武器測試場地 [A Hurston Weapons Testing Site above Arial]」太長，任務地點改成中文一行、英文一行，例如 <code>瑪瑙設施 S1B4⏎[Onyx Facility S1B4]</code>。地圖、HUD 上的地點也一樣換行（商店「選擇遞送位置」下拉選單會疊字）。</dd>
       <dt><time datetime="2026-12-02">2026-12-02</time></dt>
-      <dd><b>整包改以 Cosmo 台灣繁中為主</b>：任務、對話、HUD、介面、人名、地名都改用 <a href="https://github.com/cosmo-chang-1701/sc-translation-pack" target="_blank" rel="noopener">Cosmo Chang</a> 的譯文（約 8.8 萬條），Cosmo 沒有的才用漢化組；ExoAE 有、Cosmo 沒有的 4.10 新內容（荒原護甲、ORC-mkX 異種威脅、泰拉公報…）照 Cosmo 的用語人工翻譯。格式也照 Cosmo：裝備／物品與船名「英文⏎中文」（商店終端只會顯示英文那行），地點與任務地點改成 <code>中文 [English]</code>，例如 <code>摩卡哨站 [Security Post Moka]</code>；RSI 譯為「羅伯特太空工業」。全繁中版只留中文。</dd>
+      <dd><b>譯文改用台灣用語</b>：參考網路上各版本的繁中漢化，任務、對話、HUD、介面、人名、地名都改成台灣慣用的說法（約 8.8 萬條）；4.10 新內容（荒原護甲、ORC-mkX 異種威脅、泰拉公報…）人工翻譯。格式調整：裝備／物品與船名「英文⏎中文」（商店終端只會顯示英文那行），地點與任務地點改成 <code>中文 [English]</code>，例如 <code>摩卡哨站 [Security Post Moka]</code>；RSI 譯為「羅伯特太空工業」。全繁中版只留中文。</dd>
       <dd><b>台灣用語檢查</b>：簡轉繁後再修正 OpenCC 沒處理到的大陸用語：導彈→飛彈、加農炮／炮塔→加農砲／砲塔、航天→航太（鐵砧航太）、集裝箱→貨櫃、黑匣子→黑盒子、手雷→手榴彈、宇航服→太空衣、航母→航艦、等離子→電漿、攝像頭→攝影機、反饋→回饋、發動機→引擎、數碼→數位、立馬→立刻；北方兒化音（這兒、哪兒、一會兒、事兒…）改成台灣說法；並修正斷詞錯誤「召整合員」→「召集成員」，以及 OpenCC 把「類型」轉成程式術語「型別」（3,300 多處，例如「合約型別」→「合約類型」）。雙語、全繁中都適用。</dd>
       <dd><b>對接口</b>：簡轉繁時「对接口」被轉成「對介面」，改回「對接口」（雙語、全繁中都改）。雙語版的對接口標籤改成英文在前，例如 <code>Docking Port 對接口 01</code>；後部對接口維持中文。</dd>
       <dt><time datetime="2026-12-01">2026-12-01</time></dt>
       <dd><b>雙語版：地點改成同一行</b>：商店「選擇遞送位置」下拉選單只有一行高，「英文一行、中文一行」的地點會疊在一起。地點、任務地點改成英文和中文放同一行，例如 <code>Gaslight 煤氣燈空間站</code>。</dd>
       <dd><b>雙語版：商店看得到中文了</b>：遊戲的商店終端只顯示物品名稱的第一行，之前「英文一行、中文一行」的裝備／物品在商店裡只剩英文。現在裝備、武器、零件、物品改成英文和中文放同一行，例如 <code>APX Fire Extinguisher APX 滅火器</code>。地點、任務地點、船名維持兩行。</dd>
       <dt><time datetime="2026-11-30">2026-11-30</time></dt>
-      <dd><b>5.0 PTU 翻成台灣繁中</b>：5.0 PTU 新增的 3,860 條與英文改版的 288 條，漢化包沒有中文的部分自動用 cosmo 的台灣繁中補上（約 3,000 條，人工補譯優先、變數不一致的不採用）；cosmo 還沒翻的 5.0 新裝備（阿賈克斯保全制服、人民聯盟／拉亞利／科瓦萊克斯／舒賓版護甲等 144 條）由人工補譯。雙語版照樣是「英文⏎中文」並保留聲望、藍圖標籤，全繁中版只放中文。只剩代號（D1PF11、REC-A）與官方佔位文字（PH - …）維持英文、不列入「需要你看」。每天自動更新時會一起重新產生，5.0 上正式版後也會自動套用。</dd>
-      <dd><b>地點沿用原本譯名</b>：地點名稱的中文改回依序用漢化包、汉化组，兩邊都沒有才用 cosmo（例如 CRU-L1 雄心偉夢站，不用 cosmo 的「巨夢站」）；拉格朗日點縮寫一律保留 CRU-L1、HUR-L1 這種寫法，不會出現「十-L1」。</dd>
-      <dd><b>雙語版：裝備、物品、地點都有英文和中文</b>：合併 <a href="https://github.com/cosmo-chang-1701/sc-translation-pack" target="_blank" rel="noopener">Cosmo Chang 台灣繁體中文化</a>的名稱，裝備、武器、零件、物品、星圖地點、任務地點一律「英文一行、中文一行」。中文以 cosmo 為主，缺的用汉化组全汉化；地點以漢化包原譯為主。零件保留等級與尺寸：<code>MIL-1B "Delphi RS-10" ⏎ 軍規1B-德爾菲 RS-10</code>。中文輸入解碼表照樣附在檔案最後面。「自訂介面」新增「裝備／物品（英⏎中）」分類，每筆都標示中文來源（cosmo／汉化组）。cosmo 的文字採 CC BY-NC-SA 4.0，因此輸出的語言包也依此授權、不得商用。另修正 4.10.3 新增的「Ace Pilot (5% chance)」艦船清單標籤沒翻到。</dd>
+      <dd><b>5.0 PTU 翻成台灣繁中</b>：5.0 PTU 新增的 3,860 條與英文改版的 288 條，漢化包沒有中文的部分，參考網路上各版本的繁中漢化補上（約 3,000 條，人工補譯優先、變數不一致的不採用）；還沒有人翻的 5.0 新裝備（阿賈克斯保全制服、人民聯盟／拉亞利／科瓦萊克斯／舒賓版護甲等 144 條）由人工補譯。雙語版照樣是「英文⏎中文」並保留聲望、藍圖標籤，全繁中版只放中文。只剩代號（D1PF11、REC-A）與官方佔位文字（PH - …）維持英文、不列入「需要你看」。每天自動更新時會一起重新產生，5.0 上正式版後也會自動套用。</dd>
+      <dd><b>地點沿用原本譯名</b>：地點名稱的中文改回依序用漢化包、汉化组；拉格朗日點縮寫一律保留 CRU-L1、HUR-L1 這種寫法，不會出現「十-L1」。</dd>
+      <dd><b>雙語版：裝備、物品、地點都有英文和中文</b>：參考網路上各版本的繁中漢化，裝備、武器、零件、物品、星圖地點、任務地點一律「英文一行、中文一行」，缺的用汉化组全汉化。零件保留等級與尺寸：<code>MIL-1B "Delphi RS-10" ⏎ 軍規1B-德爾菲 RS-10</code>。中文輸入解碼表照樣附在檔案最後面。「自訂介面」新增「裝備／物品（英⏎中）」分類，每筆都標示中文來源。語言包依 CC BY-NC-SA 4.0 授權、不得商用（來源標示見頁尾）。另修正 4.10.3 新增的「Ace Pilot (5% chance)」艦船清單標籤沒翻到。</dd>
       <dt><time datetime="2026-11-28">2026-11-28</time></dt>
       <dd><b>頭盔 HUD 輻射數值看不到</b>：左下角標籤「服裝內部：」太長，把 % 擠掉了，改成「服內」。</dd>
       <dd><b>雙語版：空間站加上中文</b>：星圖和量子航行顯示「Seraphim Station 熾天使空間站」，另外三個空間站也一樣：Everus Harbor 埃弗勒斯空間站、Baijini Point 拜基尼空間站、Port Tressler 特雷斯勒空間站。</dd>
@@ -41532,10 +41532,10 @@ const CATS = [
   {id:'check',  name:'需人工確認', hint:SRC+' 有額外標記但接不上，採用繁中', auto:true},
   {id:'fill',   name:'補充翻譯', hint:'漢化包漏翻、在詞彙表補上的條目（如量子信標）', auto:true},
   {id:'force',  name:'固定用 '+SRC, hint:'詞彙表裡指定不翻譯的條目', auto:true},
-  {id:'bi',     name:'裝備／物品（英⏎中）', hint:'英文一行、中文一行（照 cosmo 的格式；商店終端只會顯示英文那行）；中文以 cosmo 為主，缺的用汉化组', auto:true},
-  {id:'mloc',   name:'任務地點（中⏎[英]）', hint:'中文一行、[English] 一行（HUD 任務目標太長所以換行；中文以 cosmo 為主，缺的用汉化组）', auto:true},
+  {id:'bi',     name:'裝備／物品（英⏎中）', hint:'英文一行、中文一行（商店終端只會顯示英文那行）；中文用台灣繁中，缺的用汉化组', auto:true},
+  {id:'mloc',   name:'任務地點（中⏎[英]）', hint:'中文一行、[English] 一行（HUD 任務目標太長所以換行；中文用台灣繁中，缺的用汉化组）', auto:true},
   {id:'ship',   name:'飛船（英＋中）', hint:'英文一行、中文在下一行（如 Drake Cutlass Black ⏎ 德雷克 黑彎刀），遊戲清單照廠商英文排序', auto:true},
-  {id:'loc',    name:'地點（中⏎[英]）', hint:'中文一行、[English] 一行（如 羅威爾⏎[Lorville]）；中文以 cosmo 為主，缺的用漢化包、汉化组；CRU-L1 等縮寫保留英文', auto:true},
+  {id:'loc',    name:'地點（中⏎[英]）', hint:'中文一行、[English] 一行（如 羅威爾⏎[Lorville]）；中文用台灣繁中，缺的用漢化包、汉化组；CRU-L1 等縮寫保留英文', auto:true},
   {id:'comp',   name:'零件等級', hint:'MIL-1C "Bracer" → 軍規1C-Bracer', auto:true},
   {id:'en_exo', name:'未中文化 → '+SRC, hint:'漢化包本來就是英文，直接用 '+SRC, auto:true},
   {id:'title',  name:'標題標籤', hint:'任務標題的 [聲望] [藍圖] 與貨運路線', auto:true},
@@ -41780,8 +41780,8 @@ async function loadCosmo(){
   try {
     const t = await getText('data/cosmo_zh.ini');
     for (const l of t.split(/\r?\n/)) { const i = l.indexOf('='); if (i > 0 && !l.startsWith(';')) COSMO_ALL.set(l.slice(0, i), l.slice(i + 1)); }
-    log(`Cosmo 台灣繁中：${COSMO_ALL.size.toLocaleString()} 條（譯文以 Cosmo 為主）`);
-  } catch(e) { log('Cosmo 台灣繁中讀取失敗，改用漢化組譯文：' + e.message); }
+    log(`台灣繁中譯文：${COSMO_ALL.size.toLocaleString()} 條`);
+  } catch(e) { log('台灣繁中譯文讀取失敗，改用漢化組譯文：' + e.message); }
 }
 // 把 Cosmo 放進漢化資料、蓋過汉化组譯文（名稱類另外處理）；PTU 只用英文沒改的條目
 function withCosmo(zhRaw, zhT){
