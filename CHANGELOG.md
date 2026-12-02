@@ -1,6 +1,7 @@
 # 更新紀錄
 
 ## 2026-12-02
+- **任務地點換行**：HUD 任務目標一行太長，任務地點改成「中文⏎[English]」（`mlocLayout` 預設 `wrapbracket`）；一般地點維持「中文 [English]」。
 - **整包改以 Cosmo 台灣繁中為主**：新增 `tools/make_cosmo_main.py` 產生 `data/cosmo_zh.ini`（去掉 cosmo 的雙語格式與任務標籤；變數或標記對不上的不收），合併台在合併前蓋過汉化组譯文（PTU 只用英文沒改的條目；人工補譯仍優先）。船名、任務地點、地點名稱也以 cosmo 為主。每日排程一併更新。
 - **格式照 Cosmo**：裝備／物品預設「英文⏎中文」（`itemLayout` 預設 `wrap`）；地點、任務地點改成「中文 [English]」（`locLayout` 預設 `bracket`）。RSI 統一譯為「羅伯特太空工業」（`nameFix`）。
 - **人工翻譯**：ExoAE 有、Cosmo 沒有的 87 條 4.10 內容（荒原護甲、ORC-mkX 異種威脅 v2、MWCH01 任務、P2M 遞送、泰拉公報…）照 Cosmo 用語翻譯，放在 `src/extra_zh.txt`。

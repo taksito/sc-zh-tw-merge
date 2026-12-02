@@ -377,14 +377,14 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
         e.out = layout === 'line' ? one : layout === 'auto' ? (wrap > 0 && textLen(one, true) > wrap ? two : one) : two;
       }
     }
-    // 任務地點：中文 [English]（中文以 cosmo 為主，缺的用汉化组）
+    // 任務地點：中文⏎[English]（任務目標的 HUD 一行太長，所以換行；中文以 cosmo 為主，缺的用汉化组）
     if (opts.mlocs && opts.mlocs.size) {
       for (const e of entries) {
         if (!/^mission_location/i.test(e.k) || e.cat === 'fill' || e.cat === 'force') continue;
         const z = (opts.mlocs.get(e.k) || ((opts.locNames || opts.biNames) && (opts.locNames || opts.biNames).get(e.k)) || '').trim(), en = (e.out || '').trim();
         if (!z || !en || CJK.test(en)) continue;
         const words = en.split(/\s+/).filter(Boolean).length;
-        const out = z.includes(en) ? z : locFmt(en, z, opts.locLayout || 'bracket'); void words;
+        const out = z.includes(en) ? z : locFmt(en, z, opts.mlocLayout || 'wrapbracket'); void words;
         stats[e.cat]--; stats.mloc = (stats.mloc || 0) + 1;
         e.from = e.cat; e.cat = 'mloc'; e.out = out;
       }
@@ -507,6 +507,7 @@ Port Tressler => 特雷斯勒空間站
   function locFmt(en, zh, layout) {
     if (layout === 'line') return en + ' ' + zh;
     if (layout === 'wrap') return en + '\\n' + zh;
+    if (layout === 'wrapbracket') return zh + '\\n[' + en + ']';
     return zh + ' [' + en + ']';
   }
   function locProposals(entries, exo, o) {
