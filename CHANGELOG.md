@@ -2,7 +2,7 @@
 
 ## 2026-12-02
 - **整包改以 Cosmo 台灣繁中為主**：新增 `tools/make_cosmo_main.py` 產生 `data/cosmo_zh.ini`（去掉 cosmo 的雙語格式與任務標籤；變數或標記對不上的不收），合併台在合併前蓋過汉化组譯文（PTU 只用英文沒改的條目；人工補譯仍優先）。船名、任務地點、地點名稱也以 cosmo 為主。每日排程一併更新。
-- **格式照 Cosmo**：裝備／物品預設「英文⏎中文」（`itemLayout` 預設 `wrap`）；地點、任務地點改成「中文[ English ]」（`locLayout` 預設 `bracket`）。
+- **格式照 Cosmo**：裝備／物品預設「英文⏎中文」（`itemLayout` 預設 `wrap`）；地點、任務地點改成「中文 [English]」（`locLayout` 預設 `bracket`）。RSI 統一譯為「羅伯特太空工業」（`nameFix`）。
 - **人工翻譯**：ExoAE 有、Cosmo 沒有的 87 條 4.10 內容（荒原護甲、ORC-mkX 異種威脅 v2、MWCH01 任務、P2M 遞送、泰拉公報…）照 Cosmo 用語翻譯，放在 `src/extra_zh.txt`。
 - **台灣用語檢查**：`TW_FIX` 擴充，簡轉繁後修正大陸用語（導彈→飛彈、炮→砲、航天→航太、集裝箱→貨櫃、黑匣子→黑盒子、手雷→手榴彈、宇航服→太空衣、航母→航艦、等離子→電漿、攝像頭→攝影機、反饋→回饋、發動機→引擎、數碼→數位、立馬→立刻）、兒化音（這兒→這裡…），以及斷詞錯誤「召整合員」→「召集成員」；OpenCC 程式術語「型別」→「類型」、「授權程式碼」→「授權碼」。
 - **對接口**：OpenCC 台灣用詞把「对接口」轉成「對介面」，轉換後改回「對接口」（`twFix`，也修「連介面」→「連接口」）。雙語版對接口標籤（dockingport_*、ui_interactor_dockingport_*、ui_category_docking_ports）改成「Docking Port 對接口 01」（英文不帶編號）；後部對接口維持中文。

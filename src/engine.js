@@ -343,7 +343,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     }
     // 地點：英文在前、中文在後
     if (opts.loc !== false) {
-      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.locLayout || 'bracket' }, opts.loc || {})  /* 地點：中文[ English ]（同一行，商店「選擇遞送位置」下拉選單才不會疊字） */);
+      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.locLayout || 'bracket' }, opts.loc || {})  /* 地點：中文 [English]（同一行，商店「選擇遞送位置」下拉選單才不會疊字） */);
       for (const e of entries) {
         const v = L.get(e.k); if (v === undefined || v === e.out) continue;
         stats[e.cat]--; stats.loc = (stats.loc || 0) + 1;
@@ -377,7 +377,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
         e.out = layout === 'line' ? one : layout === 'auto' ? (wrap > 0 && textLen(one, true) > wrap ? two : one) : two;
       }
     }
-    // 任務地點：中文[ English ]（中文以 cosmo 為主，缺的用汉化组）
+    // 任務地點：中文 [English]（中文以 cosmo 為主，缺的用汉化组）
     if (opts.mlocs && opts.mlocs.size) {
       for (const e of entries) {
         if (!/^mission_location/i.test(e.k) || e.cat === 'fill' || e.cat === 'force') continue;
@@ -503,11 +503,11 @@ Everus Harbor => 埃弗勒斯空間站
 Baijini Point => 拜基尼空間站
 Port Tressler => 特雷斯勒空間站
 `;
-  // 地點格式：bracket＝中文[ English ]（預設）；line＝English 中文；wrap＝English⏎中文
+  // 地點格式：bracket＝中文 [English]（預設）；line＝English 中文；wrap＝English⏎中文
   function locFmt(en, zh, layout) {
     if (layout === 'line') return en + ' ' + zh;
     if (layout === 'wrap') return en + '\\n' + zh;
-    return zh + '[ ' + en + ' ]';
+    return zh + ' [' + en + ']';
   }
   function locProposals(entries, exo, o) {
     // 星系名稱：有 XxxSystem / Xxx_Star 鍵，或值是「Xxx System」
