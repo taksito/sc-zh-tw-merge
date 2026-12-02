@@ -432,6 +432,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
     <h2>更新紀錄</h2>
     <dl>
       <dt><time datetime="2026-12-02">2026-12-02（晚）</time></dt>
+      <dd><b>通訊頻道亂碼</b>：無線電頻道清單裡的「小隊」顯示成「å°é」亂碼（那個位置的字型沒有中文字），頻道名稱改回英文 <code>party</code>。另外把 HUD 的武器「Group」從「小隊」改回「武器組」。</dd>
       <dd><b>地點、任務地點換行</b>：HUD 任務目標「前往 位於艾瑞爾上空的赫斯頓武器測試場地 [A Hurston Weapons Testing Site above Arial]」太長，任務地點改成中文一行、英文一行，例如 <code>瑪瑙設施 S1B4⏎[Onyx Facility S1B4]</code>。地圖、HUD 上的地點也一樣換行（商店「選擇遞送位置」下拉選單會疊字）。</dd>
       <dt><time datetime="2026-12-02">2026-12-02</time></dt>
       <dd><b>整包改以 Cosmo 台灣繁中為主</b>：任務、對話、HUD、介面、人名、地名都改用 <a href="https://github.com/cosmo-chang-1701/sc-translation-pack" target="_blank" rel="noopener">Cosmo Chang</a> 的譯文（約 8.8 萬條），Cosmo 沒有的才用漢化組；ExoAE 有、Cosmo 沒有的 4.10 新內容（荒原護甲、ORC-mkX 異種威脅、泰拉公報…）照 Cosmo 的用語人工翻譯。格式也照 Cosmo：裝備／物品與船名「英文⏎中文」（商店終端只會顯示英文那行），地點與任務地點改成 <code>中文 [English]</code>，例如 <code>摩卡哨站 [Security Post Moka]</code>；RSI 譯為「羅伯特太空工業」。全繁中版只留中文。</dd>
@@ -1089,6 +1090,9 @@ item_Desc_cds_combat_medium_arms_04_01_xenothreat=物品類型：中型護甲\n�
 item_Desc_cds_combat_medium_core_04_01_xenothreat=物品類型：中型護甲\n傷害減免：30%\n適用溫度：-61 / 91 °C\n輻射防護：26400 REM\n輻射清除率：145.8 REM/s\n攜帶容量：7.5K µSCU\n可掛載背包類型：中型，輕型\n\n這款克勞德防禦系統 ORC-mkX 戰鬥護甲經過改裝，與原始版本有所不同。Mark X 是克勞德防禦系統屢獲殊榮的全能戰鬥護甲系列的一員。這套可用於艙外活動的護甲採用全新 EdgeCore 複合編織技術，在將操作者靈活度的影響降到最低的同時，對彈丸、爆炸與惡劣環境提供最大程度的防護。
 item_Desc_cds_combat_medium_helmet_04_01_xenothreat=物品類型：中型護甲\n傷害減免：30%\n適用溫度：-61 / 93 °C\n\n這款克勞德防禦系統 ORC-mkX 戰鬥護甲經過改裝，與原始版本有所不同。Mark X 是克勞德防禦系統屢獲殊榮的全能戰鬥護甲系列的一員。這套可用於艙外活動的護甲採用全新 EdgeCore 複合編織技術，在將操作者靈活度的影響降到最低的同時，對彈丸、爆炸與惡劣環境提供最大程度的防護。面罩支援 AR 準星。
 item_Desc_cds_combat_medium_legs_04_01_xenothreat=物品類型：中型護甲\n傷害減免：30%\n適用溫度：-61 / 91 °C\n輻射防護：26400 REM\n輻射清除率：145.8 REM/s\n攜帶容量：4.5K µSCU\n\n這款克勞德防禦系統 ORC-mkX 戰鬥護甲經過改裝，與原始版本有所不同。Mark X 是克勞德防禦系統屢獲殊榮的全能戰鬥護甲系列的一員。這套可用於艙外活動的護甲採用全新 EdgeCore 複合編織技術，在將操作者靈活度的影響降到最低的同時，對彈丸、爆炸與惡劣環境提供最大程度的防護。
+# ---- 2026-12-02：cosmo 把武器「Group」譯成「小隊」，改回組 ----
+hud_ActiveGroup=武器組
+engineering_ui_rackType_Group,P=組
 
 </script>
 <script type="text/plain" id="itemNamesFull">
@@ -41290,6 +41294,8 @@ item_NameBEHR_groundturret_AA_S4_short => AAT-21 砲台
   // 一律用 ExoAE 原文、不翻譯的條目（一行一個鍵名）
   const DEFAULT_FORCE_EXO = `# 一行一個條目鍵名，這些一律用 ExoAE 原文
 comm_HackedConnection
+# 通訊頻道清單（無線電圖示那一列）的字型沒有中文字：「小隊」會變成「å°é」亂碼
+comms_suffix_*
 # HUD 萬向節模式縮寫：這個位置的字型沒有中文字，中文會變成亂碼
 hud_gimbal_mode_short_auto
 hud_gimbal_mode_short_fixed
@@ -42064,7 +42070,7 @@ const DECODE = (() => { const el = document.getElementById('decodeTable'); retur
 try { $('#decodeCount').textContent = DECODE.length.toLocaleString(); $('#addDecode').checked = LS.get('addDecode', true); } catch(e){}
 $('#addDecode').addEventListener('change', ev => LS.set('addDecode', ev.target.checked));
 // ---------- 全繁中版：只用中文，不加英文對照與附加資訊 ----------
-const KEEP_EN_PURE = /^hud_/;   // 萬向節等 HUD 字串：中文會亂碼，維持英文
+const KEEP_EN_PURE = /^(hud_|comms_suffix_)/;   // 萬向節、通訊頻道名稱：那裡的字型沒有中文，中文會亂碼，維持英文
 const hasCJK = s => /[\u3400-\u9fff]/.test(s || '');
 function pureValue(e){
   if (e.biZh) return e.biZh; // 裝備／物品：英⏎中 的中文那行

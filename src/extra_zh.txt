@@ -590,3 +590,6 @@ item_Desc_cds_combat_medium_arms_04_01_xenothreat=物品類型：中型護甲\n�
 item_Desc_cds_combat_medium_core_04_01_xenothreat=物品類型：中型護甲\n傷害減免：30%\n適用溫度：-61 / 91 °C\n輻射防護：26400 REM\n輻射清除率：145.8 REM/s\n攜帶容量：7.5K µSCU\n可掛載背包類型：中型，輕型\n\n這款克勞德防禦系統 ORC-mkX 戰鬥護甲經過改裝，與原始版本有所不同。Mark X 是克勞德防禦系統屢獲殊榮的全能戰鬥護甲系列的一員。這套可用於艙外活動的護甲採用全新 EdgeCore 複合編織技術，在將操作者靈活度的影響降到最低的同時，對彈丸、爆炸與惡劣環境提供最大程度的防護。
 item_Desc_cds_combat_medium_helmet_04_01_xenothreat=物品類型：中型護甲\n傷害減免：30%\n適用溫度：-61 / 93 °C\n\n這款克勞德防禦系統 ORC-mkX 戰鬥護甲經過改裝，與原始版本有所不同。Mark X 是克勞德防禦系統屢獲殊榮的全能戰鬥護甲系列的一員。這套可用於艙外活動的護甲採用全新 EdgeCore 複合編織技術，在將操作者靈活度的影響降到最低的同時，對彈丸、爆炸與惡劣環境提供最大程度的防護。面罩支援 AR 準星。
 item_Desc_cds_combat_medium_legs_04_01_xenothreat=物品類型：中型護甲\n傷害減免：30%\n適用溫度：-61 / 91 °C\n輻射防護：26400 REM\n輻射清除率：145.8 REM/s\n攜帶容量：4.5K µSCU\n\n這款克勞德防禦系統 ORC-mkX 戰鬥護甲經過改裝，與原始版本有所不同。Mark X 是克勞德防禦系統屢獲殊榮的全能戰鬥護甲系列的一員。這套可用於艙外活動的護甲採用全新 EdgeCore 複合編織技術，在將操作者靈活度的影響降到最低的同時，對彈丸、爆炸與惡劣環境提供最大程度的防護。
+# ---- 2026-12-02：cosmo 把武器「Group」譯成「小隊」，改回組 ----
+hud_ActiveGroup=武器組
+engineering_ui_rackType_Group,P=組

@@ -467,6 +467,8 @@ item_NameBEHR_groundturret_AA_S4_short => AAT-21 砲台
   // 一律用 ExoAE 原文、不翻譯的條目（一行一個鍵名）
   const DEFAULT_FORCE_EXO = `# 一行一個條目鍵名，這些一律用 ExoAE 原文
 comm_HackedConnection
+# 通訊頻道清單（無線電圖示那一列）的字型沒有中文字：「小隊」會變成「å°é」亂碼
+comms_suffix_*
 # HUD 萬向節模式縮寫：這個位置的字型沒有中文字，中文會變成亂碼
 hud_gimbal_mode_short_auto
 hud_gimbal_mode_short_fixed
