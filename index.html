@@ -432,7 +432,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
     <h2>更新紀錄</h2>
     <dl>
       <dt><time datetime="2026-12-02">2026-12-02</time></dt>
-      <dd><b>對接口</b>：簡轉繁時「对接口」被轉成「對介面」，改回「對接口」（雙語、全繁中都改）。雙語版的對接口標籤改成英文在前，例如 <code>Docking Port 01 對接口 01</code>。</dd>
+      <dd><b>對接口</b>：簡轉繁時「对接口」被轉成「對介面」，改回「對接口」（雙語、全繁中都改）。雙語版的對接口標籤改成英文在前，例如 <code>Docking Port 對接口 01</code>；後部對接口維持中文。</dd>
       <dt><time datetime="2026-12-01">2026-12-01</time></dt>
       <dd><b>雙語版：地點改成同一行</b>：商店「選擇遞送位置」下拉選單只有一行高，「英文一行、中文一行」的地點會疊在一起。地點、任務地點改成英文和中文放同一行，例如 <code>Gaslight 煤氣燈空間站</code>。</dd>
       <dd><b>雙語版：商店看得到中文了</b>：遊戲的商店終端只顯示物品名稱的第一行，之前「英文一行、中文一行」的裝備／物品在商店裡只剩英文。現在裝備、武器、零件、物品改成英文和中文放同一行，例如 <code>APX Fire Extinguisher APX 滅火器</code>。地點、任務地點、船名維持兩行。</dd>
@@ -42022,11 +42022,11 @@ function pureTail(s){
 
 // 拉格朗日點等縮寫保留英文：漢化組寫成「十-L1」「十 CRU L1」「派1 L1-A」，改回 CRU-L1、CRU L1、PYR1 L1-A，後面的名稱維持中文
 const LCODE = {'十':'CRU', '赫':'HUR', '弧':'ARC', '微':'MIC'};
-// 雙語版：對接口這類短標籤，英文在前、中文在後（Docking Port 01 對接口 01）
-const BI_LABEL = /^(ui_interactor_)?dockingport_\d+$|^constellation_rear_tube$|^ui_category_docking_ports(,P)?$/i;
+// 雙語版：對接口標籤英文在前、中文在後，編號只留在中文後面（Docking Port 對接口 01）
+const BI_LABEL = /^(ui_interactor_)?dockingport_\d+$|^ui_category_docking_ports(,P)?$/i;
 function biLabel(e, v){
   if (!BI_LABEL.test(e.k) || typeof v !== 'string' || !hasCJK(v)) return v;
-  const en = String(e.exo || e.van || '').trim();
+  const en = String(e.exo || e.van || '').trim().replace(/\s+\d+$/, '');
   return en && !v.startsWith(en) && !/[\u4e00-\u9fff]/.test(en) ? en + ' ' + v : v;
 }
 // 英文、中文一樣時（例如「HUR L1 HUR L1」「HUR L1⏎HUR L1」）只留一個
