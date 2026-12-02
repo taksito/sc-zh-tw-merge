@@ -431,6 +431,8 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
   <section class="changelog" aria-label="更新紀錄">
     <h2>更新紀錄</h2>
     <dl>
+      <dt><time datetime="2026-12-02">2026-12-02</time></dt>
+      <dd><b>對接口</b>：簡轉繁時「对接口」被轉成「對介面」，改回「對接口」（雙語、全繁中都改）。雙語版的對接口標籤改成英文在前，例如 <code>Docking Port 01 對接口 01</code>。</dd>
       <dt><time datetime="2026-12-01">2026-12-01</time></dt>
       <dd><b>雙語版：地點改成同一行</b>：商店「選擇遞送位置」下拉選單只有一行高，「英文一行、中文一行」的地點會疊在一起。地點、任務地點改成英文和中文放同一行，例如 <code>Gaslight 煤氣燈空間站</code>。</dd>
       <dd><b>雙語版：商店看得到中文了</b>：遊戲的商店終端只顯示物品名稱的第一行，之前「英文一行、中文一行」的裝備／物品在商店裡只剩英文。現在裝備、武器、零件、物品改成英文和中文放同一行，例如 <code>APX Fire Extinguisher APX 滅火器</code>。地點、任務地點、船名維持兩行。</dd>
@@ -41607,6 +41609,9 @@ function sigOf(t){ let h=2166136261>>>0; for(let i=0;i<t.length;i+=97){ h^=t.cha
 } })();
 
 // ---------- 簡轉繁 ----------
+// OpenCC 台灣用詞會把「接口」轉成「介面」，「对接口」就變成「對介面」：改回來
+const TW_FIX = [[/對介面/g, '對接口'], [/連介面/g, '連接口']];
+const twFix = v => typeof v === 'string' ? TW_FIX.reduce((s, [a, b]) => s.replace(a, b), v) : v;
 async function convertAll(map, mode){
   if (!window.OpenCC) throw new Error('簡繁轉換元件（OpenCC）沒有載入成功，請確認網路連線後重新整理頁面。');
   const conv = OpenCC.Converter({from:'cn', to:mode});
@@ -41615,8 +41620,8 @@ async function convertAll(map, mode){
   const out = new Map(map), CH = 1500;
   for (let i=0;i<vals.length;i+=CH){
     const part = vals.slice(i,i+CH), joined = conv(part.join('\n')).split('\n');
-    if (joined.length === part.length) for (let j=0;j<part.length;j++) out.set(keys[i+j], joined[j]);
-    else for (let j=0;j<part.length;j++) out.set(keys[i+j], conv(part[j]));
+    if (joined.length === part.length) for (let j=0;j<part.length;j++) out.set(keys[i+j], twFix(joined[j]));
+    else for (let j=0;j<part.length;j++) out.set(keys[i+j], twFix(conv(part[j])));
     prog(0.1 + 0.75*(i+CH)/vals.length); await tick();
   }
   return out;
@@ -41658,7 +41663,7 @@ function convertMap(raw, mode){
   if (!window.OpenCC || !raw.size) return new Map(raw);
   const conv = OpenCC.Converter({from:'cn', to:mode}); const keys = [...raw.keys()];
   const vals = conv([...raw.values()].join('\n')).split('\n');
-  const out = new Map(); keys.forEach((k, i) => out.set(k, vals.length === keys.length ? vals[i] : raw.get(k))); return out;
+  const out = new Map(); keys.forEach((k, i) => out.set(k, vals.length === keys.length ? twFix(vals[i]) : raw.get(k))); return out;
 }
 // 雙語名稱的中文：cosmo 優先，缺的用汉化组全汉化（物品、地名）
 let BI_SRC = new Map();
@@ -42017,6 +42022,13 @@ function pureTail(s){
 
 // 拉格朗日點等縮寫保留英文：漢化組寫成「十-L1」「十 CRU L1」「派1 L1-A」，改回 CRU-L1、CRU L1、PYR1 L1-A，後面的名稱維持中文
 const LCODE = {'十':'CRU', '赫':'HUR', '弧':'ARC', '微':'MIC'};
+// 雙語版：對接口這類短標籤，英文在前、中文在後（Docking Port 01 對接口 01）
+const BI_LABEL = /^(ui_interactor_)?dockingport_\d+$|^constellation_rear_tube$|^ui_category_docking_ports(,P)?$/i;
+function biLabel(e, v){
+  if (!BI_LABEL.test(e.k) || typeof v !== 'string' || !hasCJK(v)) return v;
+  const en = String(e.exo || e.van || '').trim();
+  return en && !v.startsWith(en) && !/[\u4e00-\u9fff]/.test(en) ? en + ' ' + v : v;
+}
 // 英文、中文一樣時（例如「HUR L1 HUR L1」「HUR L1⏎HUR L1」）只留一個
 const dedupe = (v, e) => typeof v !== 'string' ? v : v.replace(/^([^\n\\]+?)\\n\1$/, '$1')
   .replace(e && (e.cat === 'loc' || e.cat === 'mloc') ? /^([^\n\\]+?) \1$/ : /(?!)/, '$1');  // 同一行的「X X」只處理地點，避免動到「%s %s」這類
@@ -42063,7 +42075,7 @@ $('#pIni').onclick = async () => { toast('正在產生全繁中版…'); await t
 
 function buildOutput(){
   const eol = parsed.exo.crlf ? '\r\n' : '\n';
-  let out = M.buildIni(result.entries, e => dedupe(lcode(finalValue(e)), e), eol);
+  let out = M.buildIni(result.entries, e => biLabel(e, dedupe(lcode(finalValue(e)), e)), eol);
   if ($('#addDecode').checked && DECODE.length) {
     const have = byKey;
     const extra = DECODE.filter(l => !have.has(l.slice(0, l.indexOf('='))));

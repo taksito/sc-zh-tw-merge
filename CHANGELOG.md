@@ -1,5 +1,8 @@
 # 更新紀錄
 
+## 2026-12-02
+- **對接口**：OpenCC 台灣用詞把「对接口」轉成「對介面」，轉換後改回「對接口」（`twFix`，也修「連介面」→「連接口」）。雙語版對接口標籤（dockingport_*、ui_interactor_dockingport_*、constellation_rear_tube、ui_category_docking_ports）改成「英文 中文」。
+
 ## 2026-12-01
 - **雙語版：地點改成同一行**：商店「選擇遞送位置」下拉選單只有一行高，兩行的地點會疊在一起。地點、任務地點改成「英文 中文」同一行（`opts.locLayout` 預設 `line`）。
 - **雙語版：商店看得到中文**：商店終端只顯示物品名稱第一行，裝備／物品改成英文、中文同一行（`opts.itemLayout` 預設 `line`，設 `wrap` 才分兩行）。地點、任務地點、船名維持兩行。
