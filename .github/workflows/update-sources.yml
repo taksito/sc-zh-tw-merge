@@ -1,4 +1,4 @@
-name: 檢查 ExoAE、PTU 與 cosmo 更新
+name: 檢查來源更新
 
 # 漢化（data/chinese.ini）是固定版本，不再自動下載。
 # 這裡只追蹤 ExoAE Remix2；有新版就更新 data/exocomp.ini。

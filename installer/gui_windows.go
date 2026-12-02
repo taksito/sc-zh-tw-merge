@@ -37,6 +37,7 @@ var (
 	pMessageBoxW           = user32.NewProc("MessageBoxW")
 	pEnableWindow          = user32.NewProc("EnableWindow")
 	pShowWindow            = user32.NewProc("ShowWindow")
+	pPostMessageW          = user32.NewProc("PostMessageW")
 	pUpdateWindow          = user32.NewProc("UpdateWindow")
 	pLoadCursorW           = user32.NewProc("LoadCursorW")
 	pLoadIconW             = user32.NewProc("LoadIconW")
@@ -67,6 +68,7 @@ const (
 	wmSetFont   = 0x0030
 	wmCommand   = 0x0111
 	wmDropFiles = 0x0233
+	wmApp       = 0x8000 // 背景檢查自動更新完成
 
 	wsOverlapped = 0x00000000
 	wsCaption    = 0x00C00000
@@ -116,6 +118,8 @@ const (
 	idLog
 	idStatus
 	idPackInfo
+	idAutoKind
+	idAutoUpdate
 )
 
 type wndClassEx struct {
@@ -203,6 +207,9 @@ func u16(s string) *uint16 { p, _ := syscall.UTF16PtrFromString(s); return p }
 var (
 	hInst, hMain, hFont                                               uintptr
 	hCombo, hPackEdit, hStatus, hPackInfo, hLog, hInstall, hUninstall uintptr
+	hAutoKind, hAuto                                                  uintptr
+	autoRes                                                           *autoInfo
+	autoErr                                                           error
 	dpi                                                               uintptr = 96
 	folders                                                           []string
 	curPack                                                           *pack
@@ -463,7 +470,7 @@ func onDrop(hDrop uintptr) {
 
 // ---------- 視窗 ----------
 
-const clientW, clientH = 600, 486
+const clientW, clientH = 600, 532
 
 func buildUI() {
 	control("STATIC", "遊戲資料夾", 0, 0, 16, 14, 568, 20, 0)
@@ -480,9 +487,16 @@ func buildUI() {
 	hUninstall = control("BUTTON", "移除中文化（變回英文）", wsTabStop, 0, 214, 194, 190, 38, idUninstall)
 	control("BUTTON", "開啟備份資料夾", wsTabStop, 0, 412, 194, 172, 38, idOpenBackup)
 
-	control("STATIC", "訊息", 0, 0, 16, 246, 568, 20, 0)
-	hLog = control("EDIT", "", esMultiline|esAutoVScroll|esReadOnly|wsVScroll|wsTabStop, wsExClient, 16, 268, 568, 170, idLog)
-	control("STATIC", "安裝前請先關閉遊戲。可以把下載的 zip 或遊戲資料夾直接拖進這個視窗。", 0, 0, 16, 448, 568, 20, 0)
+	control("STATIC", "自動更新版", 0, 0, 16, 248, 84, 20, 0)
+	hAutoKind = control("COMBOBOX", "", cbsDropDownList|wsTabStop|wsVScroll, 0, 104, 244, 150, 200, idAutoKind)
+	send(hAutoKind, cbAddString, 0, uintptr(unsafe.Pointer(u16("雙語版"))))
+	send(hAutoKind, cbAddString, 0, uintptr(unsafe.Pointer(u16("全繁中版"))))
+	send(hAutoKind, cbSetCurSel, 0, 0)
+	hAuto = control("BUTTON", "自動更新（下載最新版並安裝）", wsTabStop, 0, 262, 240, 322, 32, idAutoUpdate)
+
+	control("STATIC", "訊息", 0, 0, 16, 292, 568, 20, 0)
+	hLog = control("EDIT", "", esMultiline|esAutoVScroll|esReadOnly|wsVScroll|wsTabStop, wsExClient, 16, 314, 568, 170, idLog)
+	control("STATIC", "安裝前請先關閉遊戲。可以把下載的 zip 或遊戲資料夾直接拖進這個視窗。", 0, 0, 16, 494, 568, 20, 0)
 
 	logLine(appName + " v" + version)
 	logLine("正在尋找 Star Citizen…")
@@ -498,6 +512,87 @@ func buildUI() {
 	}
 	fillFolders("")
 	setPack(p)
+	// 背景檢查自動更新版（不卡住視窗）
+	go func() {
+		autoRes, autoErr = fetchAutoInfo()
+		pPostMessageW.Call(hMain, wmApp, 0, 0)
+	}()
+}
+
+func shortTime(t string) string {
+	t = strings.Replace(t, "T", " ", 1)
+	if len(t) > 16 {
+		t = t[:16]
+	}
+	return t
+}
+
+func autoKind() string {
+	if send(hAutoKind, cbGetCurSel, 0, 0) == 1 {
+		return "pure"
+	}
+	return "bi"
+}
+
+// 背景檢查完成：告訴使用者遊戲裡的語言包是不是最新的
+func onAutoChecked() {
+	if autoErr != nil {
+		logLine("（無法檢查自動更新版：" + autoErr.Error() + "）")
+		return
+	}
+	live := selectedFolder()
+	if live == "" || autoRes == nil {
+		return
+	}
+	if k := installedKind(live, autoRes); k != "" {
+		if k == "pure" {
+			send(hAutoKind, cbSetCurSel, 1, 0)
+		}
+		logLine("✔ 遊戲裡的語言包已經是最新的自動更新版（" + kindName(k) + "）。")
+	} else if installedSha(live) != "" {
+		logLine("ℹ 有新的自動更新版（" + shortTime(autoRes.Built) + " UTC 產生）。想更新就選版本，按「自動更新」。")
+	}
+}
+
+func doAutoUpdate() {
+	live := selectedFolder()
+	if live == "" {
+		msgBox("請先選擇遊戲資料夾。", mbOK|mbIconWarn)
+		return
+	}
+	kind := autoKind()
+	logLine("── 自動更新（" + strings.ToUpper(channelOf(live)) + " " + kindName(kind) + "）──")
+	logLine("正在檢查最新版本…")
+	a, err := fetchAutoInfo()
+	if err != nil {
+		logLine("✘ " + err.Error())
+		msgBox("無法檢查自動更新版：\n"+err.Error(), mbOK|mbIconWarn)
+		return
+	}
+	autoRes = a
+	if f, ok := a.Files[channelOf(live)+"_"+kind]; ok && f.Sha256 != "" && f.Sha256 == installedSha(live) {
+		logLine("✔ 已經是最新版，不用更新。")
+		msgBox("遊戲裡的語言包已經是最新的自動更新版（"+kindName(kind)+"），不用更新。", mbOK|mbIconInfo)
+		return
+	}
+	p, err := downloadAutoPack(live, kind, a, logLine)
+	if err != nil {
+		logLine("✘ " + err.Error())
+		msgBox("下載失敗：\n"+err.Error(), mbOK|mbIconWarn)
+		return
+	}
+	setPack(p)
+	q := fmt.Sprintf("要安裝最新的自動更新版嗎？\n\n遊戲資料夾：%s\n版本：%s（%s）\n\n舊檔案會先備份到「%s」。\n請先關閉遊戲。", live, kindName(kind), p.Version, backupDir)
+	if msgBox(q, mbYesNo|mbIconQ) != idYes {
+		return
+	}
+	if err := install(live, p, logLine); err != nil {
+		logLine("✘ " + err.Error())
+		offerElevate(err)
+	} else {
+		msgBox("更新完成！啟動遊戲就會是最新的繁體中文。", mbOK|mbIconInfo)
+	}
+	refreshStatus()
 }
 
 func wndProc(hwnd, msg, wParam, lParam uintptr) uintptr {
@@ -523,7 +618,12 @@ func wndProc(hwnd, msg, wParam, lParam uintptr) uintptr {
 			doUninstall()
 		case idOpenBackup:
 			doOpenBackup()
+		case idAutoUpdate:
+			doAutoUpdate()
 		}
+		return 0
+	case wmApp:
+		onAutoChecked()
 		return 0
 	case wmDropFiles:
 		onDrop(wParam)

@@ -17,7 +17,7 @@ import (
 
 const (
 	appName    = "SC 繁中語言包安裝器"
-	version    = "2.0.0"
+	version    = "2.1.0"
 	langFolder = "chinese_(traditional)"
 	backupDir  = "語言包備份"
 )

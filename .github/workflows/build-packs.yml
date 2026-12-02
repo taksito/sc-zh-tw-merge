@@ -1,0 +1,67 @@
+name: 產生自動更新版語言包
+
+# 用合併台網頁本身（預設設定）產生 LIVE／PTU 的雙語版與全繁中版，
+# 上傳到 GitHub Releases 的「auto-latest」：網頁的「自動更新版」下載按鈕與安裝器的「自動更新」都抓這裡。
+on:
+  workflow_run:
+    workflows: ['檢查來源更新']
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'data/**'
+      - 'tools/build_packs.js'
+      - '.github/workflows/build-packs.yml'
+  schedule:
+    - cron: '47 21 * * *'   # 每天一次（台灣時間 05:47），以防漏掉
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-packs
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 產生語言包
+        run: |
+          npm i --no-save --no-package-lock playwright-core@1
+          node tools/build_packs.js dist
+
+      - name: 打包成 zip
+        run: |
+          cd dist
+          for f in global_zh-TW*.ini; do
+            n="${f%.ini}"
+            mkdir -p "z_$n" && cp "$f" "z_$n/global.ini" && cp 安裝說明.txt "z_$n/"
+            (cd "z_$n" && zip -q -9 "../$n.zip" global.ini 安裝說明.txt)
+          done
+          ls -la
+
+      - name: 上傳到 Releases（auto-latest）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          if ! gh release view auto-latest >/dev/null 2>&1; then
+            gh release create auto-latest --title '自動更新版語言包' --latest=false \
+              --notes '每天自動產生的預設設定語言包（LIVE／PTU × 雙語版／全繁中版）。網頁「自動更新版」按鈕與安裝器「自動更新」會抓這裡的檔案。自訂設定請到合併台網頁自己產生。'
+          fi
+          cd dist
+          # 先上傳 zip，最後才換 version.json，安裝器才不會看到還沒上傳好的新版本
+          gh release upload auto-latest global_zh-TW*.zip --clobber
+          gh release upload auto-latest version.json --clobber

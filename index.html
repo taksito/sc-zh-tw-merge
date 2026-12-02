@@ -149,7 +149,7 @@ nav.cats .none{font-size:13px;color:var(--ok);padding:4px 10px 6px}
 .pure{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--r);padding:18px;display:grid;gap:12px;min-width:0}
 .pure.ready{border-color:var(--accent)}
 .purehead{display:grid;gap:6px}
-.purehead .tag{font:600 12px/1 var(--f-mono);color:var(--accent);letter-spacing:.06em}
+.auto .tag,.purehead .tag{font:600 12px/1 var(--f-mono);color:var(--accent);letter-spacing:.06em}
 .purehead h2{font-size:18px;letter-spacing:0;text-transform:none;color:var(--fg);margin:0}
 .purehead a{color:var(--accent)}
 .purehead p,.pure .qstat{margin:0;color:var(--muted);font-size:13.5px}
@@ -159,6 +159,9 @@ nav.cats .none{font-size:13px;color:var(--ok);padding:4px 10px 6px}
 .purecmp td:first-child{color:var(--muted);width:22%}
 .purecmp td:last-child{color:var(--fg);font-weight:600}
 .purecmp p{margin:0}
+.auto{margin:18px 0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:10px}
+.auto h2{font-size:18px;margin:4px 0}.auto p{margin:0;color:var(--muted);font-size:13.5px}
+.autogrid{display:flex;flex-wrap:wrap;gap:12px}.autogrid>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.autogrid b{min-width:7em}.autogrid .btn{padding:7px 16px}
 .step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;display:grid;gap:8px;align-content:start;min-width:0}
 .step .num{font:600 13px/1 var(--f-mono);color:var(--accent);letter-spacing:.06em}
 .step .num::before{content:"STEP "}
@@ -248,6 +251,23 @@ nav.cats .grp{font-size:11.5px;letter-spacing:.06em;color:var(--muted);padding:1
       <a class="btn big" id="qExe" href="https://taksito.github.io/sc-zh-tw-merge/download/SC-zhTW-Installer.exe" target="_blank" rel="noopener">下載 SC-zhTW-Installer.exe</a>
       <p class="qstat">只需下載一次。關閉遊戲後執行，會自動抓「下載」資料夾裡最新的 zip。已安裝過中文時，可選「更新中文化」或「移除中文化（變回英文）」。</p>
     </div>
+  </section>
+
+  <section class="auto" id="auto" aria-label="自動更新版">
+    <div>
+      <span class="tag">免合併</span>
+      <h2>自動更新版</h2>
+      <p>每天自動用預設設定產生好的語言包，不用按合併，直接下載就能裝。安裝器按「自動更新」會自己比對、下載最新版。要用「自訂介面」調整的話，請照上面的步驟自己產生。</p>
+    </div>
+    <div class="autogrid">
+      <div><b>LIVE（正式版）</b>
+        <a class="btn" href="https://github.com/taksito/sc-zh-tw-merge/releases/download/auto-latest/global_zh-TW.zip">雙語版</a>
+        <a class="btn" href="https://github.com/taksito/sc-zh-tw-merge/releases/download/auto-latest/global_zh-TW_pure.zip">全繁中版</a></div>
+      <div><b>PTU（測試版）</b>
+        <a class="btn" href="https://github.com/taksito/sc-zh-tw-merge/releases/download/auto-latest/global_zh-TW_PTU.zip">雙語版</a>
+        <a class="btn" href="https://github.com/taksito/sc-zh-tw-merge/releases/download/auto-latest/global_zh-TW_pure_PTU.zip">全繁中版</a></div>
+    </div>
+    <p class="qstat">檔案在 <a href="https://github.com/taksito/sc-zh-tw-merge/releases/tag/auto-latest" target="_blank" rel="noopener">GitHub Releases</a>，每天台灣時間早上自動更新。</p>
   </section>
 
   <section class="pure" id="pure" aria-label="全繁中版">
@@ -432,6 +452,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
     <h2>更新紀錄</h2>
     <dl>
       <dt><time datetime="2026-12-02">2026-12-02（晚）</time></dt>
+      <dd><b>自動更新版</b>：每天自動用預設設定產生 LIVE／PTU 的雙語版與全繁中版，網頁上新增「自動更新版」下載按鈕（原本的合併、下載都還在）。安裝器 v2.1 新增「自動更新」按鈕：會比對遊戲裡的 global.ini 是不是最新版，不是的話自動下載、備份舊檔再安裝；打開安裝器時也會自動檢查並提示。</dd>
       <dd><b>通訊頻道亂碼</b>：無線電頻道清單裡的「小隊」顯示成「å°é」亂碼（那個位置的字型沒有中文字），頻道名稱改回英文 <code>party</code>。另外把 HUD 的武器「Group」從「小隊」改回「武器組」。</dd>
       <dd><b>地點、任務地點換行</b>：HUD 任務目標「前往 位於艾瑞爾上空的赫斯頓武器測試場地 [A Hurston Weapons Testing Site above Arial]」太長，任務地點改成中文一行、英文一行，例如 <code>瑪瑙設施 S1B4⏎[Onyx Facility S1B4]</code>。地圖、HUD 上的地點也一樣換行（商店「選擇遞送位置」下拉選單會疊字）。</dd>
       <dt><time datetime="2026-12-02">2026-12-02</time></dt>
@@ -490,7 +511,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
 </div>
 <footer class="foot">
   <div class="wrap2">
-    <p><b>資料來源</b>：漢化 — <a href="https://citizenwiki.cn/index.php?title=Localization&amp;variant=zh-tw" target="_blank" rel="noopener">CitizenWiki 中文社群（42kit 半漢化包）</a>・零件等級 — <a href="https://github.com/ExoAE/ScCompLangPack" target="_blank" rel="noopener">ExoAE ScCompLangPack</a>・任務藍圖／聲望／採礦資訊 — <a href="https://github.com/MrKraken/StarStrings" target="_blank" rel="noopener">MrKraken StarStrings</a>・飛船與任務地點中文名 — <a href="https://starcitizenzw.com/" target="_blank" rel="noopener">星際公民汉化组</a>・裝備／物品／地點名稱中文 — <a href="https://github.com/cosmo-chang-1701/sc-translation-pack" target="_blank" rel="noopener">Cosmo Chang 台灣繁體中文化</a>（<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh_TW" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>，因此本工具輸出的語言包也依此授權提供、不得商用）・簡轉繁 — <a href="https://github.com/BYVoid/OpenCC" target="_blank" rel="noopener">OpenCC</a></p>
+    <p><b>資料來源</b>：漢化 — <a href="https://citizenwiki.cn/index.php?title=Localization&amp;variant=zh-tw" target="_blank" rel="noopener">CitizenWiki 中文社群（42kit 半漢化包）</a>・零件等級 — <a href="https://github.com/ExoAE/ScCompLangPack" target="_blank" rel="noopener">ExoAE ScCompLangPack</a>・任務藍圖／聲望／採礦資訊 — <a href="https://github.com/MrKraken/StarStrings" target="_blank" rel="noopener">MrKraken StarStrings</a>・飛船與任務地點中文名 — <a href="https://starcitizenzw.com/" target="_blank" rel="noopener">星際公民汉化组</a>・台灣繁中譯文 — <a href="https://github.com/cosmo-chang-1701/sc-translation-pack" target="_blank" rel="noopener">Cosmo Chang 台灣繁體中文化</a>（<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh_TW" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>，因此本工具輸出的語言包也依此授權提供、不得商用）・簡轉繁 — <a href="https://github.com/BYVoid/OpenCC" target="_blank" rel="noopener">OpenCC</a></p>
     <p>非官方 Star Citizen 粉絲專案，與 Cloud Imperium Games 無關。Star Citizen® 為 Cloud Imperium Rights LLC 的註冊商標。語言包內容著作權屬於各原作者。</p>
     <p><a href="https://github.com/taksito/sc-zh-tw-merge/blob/main/TERMS.md" target="_blank" rel="noopener">使用者協議</a>・<a href="https://github.com/taksito/sc-zh-tw-merge/blob/main/CREDITS.md" target="_blank" rel="noopener">完整致謝</a>・<a href="https://github.com/taksito/sc-zh-tw-merge" target="_blank" rel="noopener">GitHub 原始碼</a></p>
   </div>
@@ -42221,6 +42242,8 @@ async function makeZip(text, name){
   zip.file('安裝說明.txt', INSTALL_TXT);
   offer(name, await zip.generateAsync({type:'blob', compression:'DEFLATE', compressionOptions:{level:6}}));
 }
+// 給 GitHub Actions 每天產生「自動更新版」用（tools/build_packs.js）
+window.SCZH = { ready: () => !!(result && result.entries.length > 1000), buildOutput: () => buildOutput(), buildPureOutput: () => buildPureOutput(), installTxt: () => INSTALL_TXT };
 $('#pZip').onclick = async () => { toast('正在產生全繁中版…'); await tick(); await makeZip(buildPureOutput(), 'global_zh-TW_pure' + SUFFIX + '.zip'); };
 $('#pIni').onclick = async () => { toast('正在產生全繁中版…'); await tick(); offer(MODE === 'ptu' ? 'global_PTU.ini' : 'global.ini', new Blob([buildPureOutput()], {type:'text/plain;charset=utf-8'})); };
 
@@ -42265,8 +42288,7 @@ const INSTALL_TXT = [
     '',
     '【變回英文】把 user.cfg 那一行改成 g_language = english',
     '',
-    '【授權】裝備、物品、地點名稱的中文部分取自 Cosmo Chang《星際公民》台灣繁體中文化語言包',
-    '　https://github.com/cosmo-chang-1701/sc-translation-pack （CC BY-NC-SA 4.0），本語言包依同一授權提供，不得用於商業目的。',
+    '【授權】本語言包依 CC BY-NC-SA 4.0 提供，不得用於商業目的；來源見合併台網頁頁尾。',
   ].join('\r\n') + '\r\n';
 $('#btnZip').onclick = async ()=>{ toast('正在產生檔案…'); await tick(); await makeZip(buildOutput(), 'global_zh-TW' + SUFFIX + '.zip'); };
 $('#btnTxt').onclick = async ()=>{ toast('正在產生檔案…'); await tick(); offer('global.ini.txt', new Blob([buildOutput()], {type:'text/plain;charset=utf-8'})); };

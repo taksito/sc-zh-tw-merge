@@ -1,6 +1,8 @@
 # 更新紀錄
 
 ## 2026-12-02
+- **自動更新版**：新增 `tools/build_packs.js`（用合併台網頁本身、預設設定產生 LIVE／PTU × 雙語／全繁中）與 `.github/workflows/build-packs.yml`（來源更新後、每天一次），上傳到 Releases `auto-latest`（4 個 zip＋`version.json`，含 global.ini 去掉 BOM 的 SHA-256）。網頁新增「自動更新版」下載區。安裝器 v2.1：新增「自動更新」按鈕與啟動時檢查（`installer/autoupdate.go`）。
+- **來源標示**：只保留網頁頁尾一處。
 - **通訊頻道亂碼**：`comms_suffix_*` 加進一律用英文（頻道清單字型沒有中文，「小隊」變成 `å°é`）；`hud_ActiveGroup`、`engineering_ui_rackType_Group` 改回「武器組／組」（原本譯成「小隊」）。
 - **任務地點換行**：HUD 任務目標一行太長，任務地點改成「中文⏎[English]」（`mlocLayout` 預設 `wrapbracket`）；一般地點也改成「中文⏎[English]」（`locLayout` 預設 `wrapbracket`，商店遞送位置下拉選單會疊字）。
 - **譯文改用台灣用語**：參考網路上各版本的繁中漢化，新增 `tools/make_cosmo_main.py` 產生 `data/cosmo_zh.ini`（去掉雙語格式與任務標籤；變數或標記對不上的不收），合併台在合併前蓋過汉化组譯文（PTU 只用英文沒改的條目；人工補譯仍優先）。船名、任務地點、地點名稱也一樣。每日排程一併更新。
