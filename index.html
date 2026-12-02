@@ -363,7 +363,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
             <option value="zh">中文在前</option>
           </select></label>
         <label class="inl"><input type="checkbox" id="mlocOn"> 任務地點加上中文</label>
-        <label class="inl"><input type="checkbox" id="biOn"> 裝備、物品、零件名稱：英文、中文同一行（中文以 cosmo 為主）</label>
+        <label class="inl"><input type="checkbox" id="biOn"> 裝備、物品、零件名稱：英文一行、中文一行（中文以 cosmo 為主）</label>
         <label class="inl"><input type="checkbox" id="rankOn"> 聲望等級加上 LV.1～LV.6（中立／申請者不加）</label>
         <label class="inl">飛船版面
           <select id="shipLayout">
@@ -432,6 +432,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
     <h2>更新紀錄</h2>
     <dl>
       <dt><time datetime="2026-12-02">2026-12-02</time></dt>
+      <dd><b>整包改以 Cosmo 台灣繁中為主</b>：任務、對話、HUD、介面、人名、地名都改用 <a href="https://github.com/cosmo-chang-1701/sc-translation-pack" target="_blank" rel="noopener">Cosmo Chang</a> 的譯文（約 8.8 萬條），Cosmo 沒有的才用漢化組；ExoAE 有、Cosmo 沒有的 4.10 新內容（荒原護甲、ORC-mkX 異種威脅、泰拉公報…）照 Cosmo 的用語人工翻譯。格式也照 Cosmo：裝備／物品與船名「英文⏎中文」（商店終端只會顯示英文那行），地點與任務地點改成 <code>中文[ English ]</code>，例如 <code>摩卡哨站[ Security Post Moka ]</code>。全繁中版只留中文。</dd>
       <dd><b>台灣用語檢查</b>：簡轉繁後再修正 OpenCC 沒處理到的大陸用語：導彈→飛彈、加農炮／炮塔→加農砲／砲塔、航天→航太（鐵砧航太）、集裝箱→貨櫃、黑匣子→黑盒子、手雷→手榴彈、宇航服→太空衣、航母→航艦、等離子→電漿、攝像頭→攝影機、反饋→回饋、發動機→引擎、數碼→數位、立馬→立刻；北方兒化音（這兒、哪兒、一會兒、事兒…）改成台灣說法；並修正斷詞錯誤「召整合員」→「召集成員」，以及 OpenCC 把「類型」轉成程式術語「型別」（3,300 多處，例如「合約型別」→「合約類型」）。雙語、全繁中都適用。</dd>
       <dd><b>對接口</b>：簡轉繁時「对接口」被轉成「對介面」，改回「對接口」（雙語、全繁中都改）。雙語版的對接口標籤改成英文在前，例如 <code>Docking Port 對接口 01</code>；後部對接口維持中文。</dd>
       <dt><time datetime="2026-12-01">2026-12-01</time></dt>
@@ -998,6 +999,94 @@ item_Name_hdtc_shirt_03_01_01,P=貝拉托 襯衫 燕尾服
 item_Name_hdtc_shirt_04_01_01,P=貝拉托 襯衫與背心 燕尾服
 item_Desc_hdtc_shirt_03_01_01,P=傷害減免：20%\n\n時尚、實用又致命：貝拉托服飾系列無論在晚宴還是槍戰中都能從容應對。這件襯衫搭配奢華的絲質領帶，衣料中精細編織的多層石墨烯纖維可提供一定的戰鬥防護。\n\n燕尾服版為白色襯衫搭配黑色領結。
 item_Desc_hdtc_shirt_04_01_01,P=傷害減免：20%\n\n時尚、實用又致命：貝拉托服飾系列無論在晚宴還是槍戰中都能從容應對。這件襯衫搭配奢華的絲質領帶與合身的背心，衣料中精細編織的多層石墨烯纖維可提供一定的戰鬥防護。\n\n燕尾服版為黑色背心、白色襯衫搭配黑色領結。
+# ---- 2026-12-02：ExoAE 有、Cosmo 沒有的條目（4.10 新內容），照 Cosmo 的用語與格式人工翻譯 ----
+FreightElevator_TransferingToWarehouse,P=正在送至倉庫
+Journal_General_FrontendNewspaperHeadlines_From=泰拉公報
+Journal_General_FrontendNewspaperHeadlines_Title=泰拉公報 - 4.10.0
+Journal_General_FrontendNewspaperHeadlines_Content=泰拉公報\n發行版本：4.10.0\n\n九尾襲擊後 奧里森陷入動盪\n十字軍正全力奪回遭這個惡名昭彰的不法組織佔領的數座重要平台。\n\n今天凌晨，九尾幫成員突破十字軍的保全系統，控制了奧里森的數座浮空平台。不法份子的動機目前仍不明朗，多次奪回平台的行動都遭遇猛烈抵抗。十字軍官員宣布，已向私人保全公司北岩服務集團請求支援，並開始組織更大規模的救援行動，協助受這場悲劇影響的居民。\n\n這是斯坦頓星系近期一連串襲擊事件中的最新一起。泰拉 III 的吳參議員表示：「我對十字軍上受到這起惡劣襲擊影響的人們深表同情，但只要軍方繼續把心力放在無謂的戰爭上，而不是保護人民免受不法份子威脅，這類事件就會一再發生。」\n\n\n西安談判代表拒絕強制援助條款\n皇帝 Kr.ē 拒絕捲入梵杜爾戰爭，外界對即將到來的胡夏條約續約憂心加劇。\n\n儘管參議院內有不少議員表達疑慮，地球聯合帝國仍在今天的胡夏條約續約會談中，向西安政府提出了充滿爭議的《互助條款》。經過一番討論，皇帝 Kr.ē 明確表示，雖然他與他的人民認為胡夏條約目前對雙方同樣有利，但他們不會為了人類對抗梵杜爾而承諾提供軍事援助。雖然目前預期會談將維持現有的胡夏條約安排，但許多帝國政府官員私下表示擔憂，認為這項提案已經影響了西安人對人類的信任，並指出一旦失去這個盟友，對我們經濟的衝擊將是災難性的。\n\n再生技術雇用限制訴訟持續進行\n最高法官將裁定企業能否要求員工具備印記相容性。\n\n由於只有一小部分人口能使用再生技術，最高法院被要求裁決傭兵公會成員企業埃克哈特保全是否有權要求其員工與承包商擁有正常運作的印記。最初提起訴訟的斯帕蘭托·利馬聲稱，當公司發現他們在替埃克哈特工作時若遭殺害將無法再生後，他們的合約就遭到不公平終止。\n\n神射手西瑪·克朗贏得海德比經典賽\n西瑪·克朗打破自己先前的速度與精準度紀錄，在三條賽道上全數奪冠，贏得今年海德比經典神射手挑戰賽，成功衛冕冠軍頭銜。\n\n帝國製圖中心週年壁畫揭曉\n方舟將舉辦一場獨家展覽，由四位藝術家同時現場繪製星圖在帝國製圖中心四個世紀悠久歷史中的演變。\n
+MWCH01_Exit_Long,P=離開化合物處理廠
+MWCH01_Exit_Short,P=離開化合物處理廠
+MWCH01_Investigate_Long,P=調查電梯停擺的原因
+MWCH01_Investigate_Short,P=調查電梯停擺
+MWCH01_LiftLock_Long,P=解除主電梯上的手動鎖
+MWCH01_LiftLock_Short,P=解除手動鎖
+MWCH01_LocateElevator_Long,P=找到主電梯
+MWCH01_LocateElevator_Short,P=找到主電梯
+MWCH01_ReactivateElevator_Long,P=重新啟動主電梯
+MWCH01_ReactivateElevator_Short,P=重新啟動主電梯
+MWCH01_SteamRoomTerminal_Long,P=使用蒸汽室終端執行診斷
+MWCH01_SteamRoomTerminal_Short,P=使用蒸汽室終端
+MWCH01_TakeStairs_Long,P=走樓梯前往蒸氣泵站
+MWCH01_TakeStairs_Short,P=前往蒸氣泵站
+Name_PotentialMarokLocation,P=可能有啼笑鳥的地點
+P2M1_delivery_dropoff_long=將能量異常資料遞送至位於 ~mission(Destination|Address) 的貨運電梯。
+P2M1_delivery_dropoff_objectivedisplay=將能量異常資料遞送至 ~mission(Destination) 的貨運電梯
+P2M1_delivery_dropoff_short=將能量異常資料遞送至 ~mission(Destination) 的貨運電梯
+P2M2_delivery_dropoff_long=將保全資料遞送至位於 ~mission(Destination|Address) 的貨運電梯。
+P2M2_delivery_dropoff_objectivedisplay=將保全資料遞送至 ~mission(Destination) 的貨運電梯
+P2M2_delivery_dropoff_short=將保全資料遞送至 ~mission(Destination) 的貨運電梯
+P2M3_delivery_dropoff_long=將地震資料遞送至位於 ~mission(Destination|Address) 的貨運電梯。
+P2M3_delivery_dropoff_objectivedisplay=將地震資料遞送至 ~mission(Destination) 的貨運電梯
+P2M3_delivery_dropoff_short=將地震資料遞送至 ~mission(Destination) 的貨運電梯
+P2M4_delivery_dropoff_long=將電力使用資料遞送至位於 ~mission(Destination|Address) 的貨運電梯。
+P2M4_delivery_dropoff_objectivedisplay=將電力使用資料遞送至 ~mission(Destination) 的貨運電梯
+P2M4_delivery_dropoff_short=將電力使用資料遞送至 ~mission(Destination) 的貨運電梯
+Temp_CovalexShipping_Inaction=由於閒置過久，物品已被沒收
+Temp_CovalexShipping_Remove=錯誤！請移除不正確的物品
+hauling_deliver_resource_objective=將 ~mission(amount)/~mission(total) SCU 的 ~mission(item) 運送至 ~mission(Destination|Address|ListAll)。
+pause_OptionsPlanetTerrainVirtualTextures=行星地形虛擬紋理
+item_Name_srvl_utility_light_arms_01_01_01=荒原 臂甲
+item_Name_srvl_utility_light_arms_01_01_07=荒原 臂甲 污漬藍
+item_Name_srvl_utility_light_arms_01_01_11=荒原 臂甲 冰霰
+item_Name_srvl_utility_light_arms_01_01_13=荒原 臂甲 熔岩
+item_Name_srvl_utility_light_arms_01_01_15=荒原 臂甲 鼴丘棕
+item_Name_cds_combat_medium_arms_04_01_xenothreat=ORC-mkX 臂甲（異種威脅 v2）
+item_Name_srvl_utility_light_core_01_01_01=荒原 胸甲
+item_Name_srvl_utility_light_core_01_01_07=荒原 胸甲 污漬藍
+item_Name_srvl_utility_light_core_01_01_11=荒原 胸甲 冰霰
+item_Name_srvl_utility_light_core_01_01_13=荒原 胸甲 熔岩
+item_Name_srvl_utility_light_core_01_01_15=荒原 胸甲 鼴丘棕
+item_Name_cds_combat_medium_core_04_01_xenothreat=ORC-mkX 胸甲（異種威脅 v2）
+item_Name_srvl_utility_light_helmet_01_01_01=荒原 頭盔
+item_Name_srvl_utility_light_helmet_01_01_07=荒原 頭盔 污漬藍
+item_Name_srvl_utility_light_helmet_01_01_11=荒原 頭盔 冰霰
+item_Name_srvl_utility_light_helmet_01_01_13=荒原 頭盔 熔岩
+item_Name_srvl_utility_light_helmet_01_01_15=荒原 頭盔 鼴丘棕
+item_Name_cds_combat_medium_helmet_04_01_xenothreat=ORC-mkX 頭盔（異種威脅 v2）
+item_Name_srvl_utility_light_legs_01_01_01=荒原 腿甲
+item_Name_srvl_utility_light_legs_01_01_07=荒原 腿甲 污漬藍
+item_Name_srvl_utility_light_legs_01_01_11=荒原 腿甲 冰霰
+item_Name_srvl_utility_light_legs_01_01_13=荒原 腿甲 熔岩
+item_Name_srvl_utility_light_legs_01_01_15=荒原 腿甲 鼴丘棕
+item_Name_cds_combat_medium_legs_04_01_xenothreat=ORC-mkX 腿甲（異種威脅 v2）
+item_Name_srvl_utility_light_armor_01_short=荒原
+item_Name_rrs_combat_light_backpack_01_03_01=阿爾登-CL 背包 白霜
+item_Name_rrs_combat_light_backpack_01_04_01=阿爾登-CL 背包 大天使
+item_Name_slaver_armor_light_core_01_01_15=棉布 胸甲 沙漠
+item_Desc_srvl_utility_light_arms_01_01_07=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n\n厚實皮革搭配金屬鍍層護腕、肩甲與背面帶刺的手套，展現你的態度。「污漬藍」版本染成暗沉的藍色，低調卻不失美觀。
+item_Desc_srvl_utility_light_arms_01_01_11=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n\n厚實皮革搭配金屬鍍層護腕、肩甲與背面帶刺的手套，展現你的態度。「冰霰」版本染成久經風霜的灰色，低調卻不失美觀。
+item_Desc_srvl_utility_light_arms_01_01_13=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n\n厚實皮革搭配金屬鍍層護腕、肩甲與背面帶刺的手套，展現你的態度。「熔岩」版本染成深紅色，低調卻不失美觀。
+item_Desc_srvl_utility_light_arms_01_01_15=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n\n厚實皮革搭配金屬鍍層護腕、肩甲與背面帶刺的手套，展現你的態度。「鼴丘棕」版本染成中性的棕色，低調卻不失美觀。
+item_Desc_srvl_utility_light_arms_01_01_01=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n\n厚實皮革搭配金屬鍍層護腕、肩甲與背面帶刺的手套，展現你的態度。
+item_Desc_srvl_utility_light_core_01_01_07=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n攜帶容量：2k µSCU\n可掛載背包類型：輕型\n\n邊疆的人都知道，生存才是第一要務。堅韌又帶著使用痕跡的荒原護甲以強化皮革製成，配有厚重的連帽圍領與層疊的裙甲。就算裝備齊全，也無法保證你能活著看到明天，但至少現在你有了一搏的機會。「污漬藍」版本染成暗沉的藍色，低調卻不失美觀。
+item_Desc_srvl_utility_light_core_01_01_11=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n攜帶容量：2k µSCU\n可掛載背包類型：輕型\n\n邊疆的人都知道，生存才是第一要務。堅韌又帶著使用痕跡的荒原護甲以強化皮革製成，配有厚重的連帽圍領與層疊的裙甲。就算裝備齊全，也無法保證你能活著看到明天，但至少現在你有了一搏的機會。「冰霰」版本染成久經風霜的灰色，低調卻不失美觀。
+item_Desc_srvl_utility_light_core_01_01_13=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n攜帶容量：2k µSCU\n可掛載背包類型：輕型\n\n邊疆的人都知道，生存才是第一要務。堅韌又帶著使用痕跡的荒原護甲以強化皮革製成，配有厚重的連帽圍領與層疊的裙甲。就算裝備齊全，也無法保證你能活著看到明天，但至少現在你有了一搏的機會。「熔岩」版本染成深紅色，低調卻不失美觀。
+item_Desc_srvl_utility_light_core_01_01_15=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n攜帶容量：2k µSCU\n可掛載背包類型：輕型\n\n邊疆的人都知道，生存才是第一要務。堅韌又帶著使用痕跡的荒原護甲以強化皮革製成，配有厚重的連帽圍領與層疊的裙甲。就算裝備齊全，也無法保證你能活著看到明天，但至少現在你有了一搏的機會。「鼴丘棕」版本染成中性的棕色，低調卻不失美觀。
+item_Desc_srvl_utility_light_core_01_01_01=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n攜帶容量：2k µSCU\n可掛載背包類型：輕型\n\n邊疆的人都知道，生存才是第一要務。堅韌又帶著使用痕跡的荒原護甲以強化皮革製成，配有厚重的連帽圍領與層疊的裙甲。就算裝備齊全，也無法保證你能活著看到明天，但至少現在你有了一搏的機會。
+item_Desc_srvl_utility_light_helmet_01_01_07=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n攜帶容量：2k µSCU\n\n這款全罩式強化皮革頭盔配有深色護目鏡與重型呼吸器，適合在低氧環境中使用。面罩支援 AR 準星。「污漬藍」版本染成暗沉的藍色，低調卻不失美觀。
+item_Desc_srvl_utility_light_helmet_01_01_11=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n攜帶容量：2k µSCU\n\n這款全罩式強化皮革頭盔配有深色護目鏡與重型呼吸器，適合在低氧環境中使用。面罩支援 AR 準星。「冰霰」版本染成久經風霜的灰色，低調卻不失美觀。
+item_Desc_srvl_utility_light_helmet_01_01_13=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n攜帶容量：2k µSCU\n\n這款全罩式強化皮革頭盔配有深色護目鏡與重型呼吸器，適合在低氧環境中使用。面罩支援 AR 準星。「熔岩」版本染成深紅色，低調卻不失美觀。
+item_Desc_srvl_utility_light_helmet_01_01_15=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n攜帶容量：2k µSCU\n\n這款全罩式強化皮革頭盔配有深色護目鏡與重型呼吸器，適合在低氧環境中使用。面罩支援 AR 準星。「鼴丘棕」版本染成中性的棕色，低調卻不失美觀。
+item_Desc_srvl_utility_light_helmet_01_01_01=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n攜帶容量：2k µSCU\n\n這款全罩式強化皮革頭盔配有深色護目鏡與重型呼吸器，適合在低氧環境中使用。面罩支援 AR 準星。
+item_Desc_srvl_utility_light_legs_01_01_07=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n攜帶容量：2k µSCU\n\n這條耐用的強化皮革長褲不只適合穿越險惡的地帶，金屬鍍層的靴子也能在漫長的旅途中保護你。「污漬藍」版本染成暗沉的藍色，低調卻不失美觀。
+item_Desc_srvl_utility_light_legs_01_01_11=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n攜帶容量：2k µSCU\n\n這條耐用的強化皮革長褲不只適合穿越險惡的地帶，金屬鍍層的靴子也能在漫長的旅途中保護你。「冰霰」版本染成久經風霜的灰色，低調卻不失美觀。
+item_Desc_srvl_utility_light_legs_01_01_13=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n攜帶容量：2k µSCU\n\n這條耐用的強化皮革長褲不只適合穿越險惡的地帶，金屬鍍層的靴子也能在漫長的旅途中保護你。「熔岩」版本染成深紅色，低調卻不失美觀。
+item_Desc_srvl_utility_light_legs_01_01_15=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n攜帶容量：2k µSCU\n\n這條耐用的強化皮革長褲不只適合穿越險惡的地帶，金屬鍍層的靴子也能在漫長的旅途中保護你。「鼴丘棕」版本染成中性的棕色，低調卻不失美觀。
+item_Desc_srvl_utility_light_legs_01_01_01=物品類型：輕型護甲\n傷害減免：20%\n適用溫度：-65 / 61 °C\n輻射防護：26000 REM\n輻射清除率：145.8 REM/s\n攜帶容量：2k µSCU\n\n這條耐用的強化皮革長褲不只適合穿越險惡的地帶，金屬鍍層的靴子也能在漫長的旅途中保護你。
+item_Desc_cds_combat_medium_arms_04_01_xenothreat=物品類型：中型護甲\n傷害減免：30%\n適用溫度：-61 / 91 °C\n輻射防護：26400 REM\n輻射清除率：145.8 REM/s\n\n這款克勞德防禦系統 ORC-mkX 戰鬥護甲經過改裝，與原始版本有所不同。Mark X 是克勞德防禦系統屢獲殊榮的全能戰鬥護甲系列最新款式。這套可用於艙外活動的護甲採用全新 EdgeCore 複合編織技術，在將操作者靈活度的影響降到最低的同時，對彈丸、爆炸與惡劣環境提供最大程度的防護。
+item_Desc_cds_combat_medium_core_04_01_xenothreat=物品類型：中型護甲\n傷害減免：30%\n適用溫度：-61 / 91 °C\n輻射防護：26400 REM\n輻射清除率：145.8 REM/s\n攜帶容量：7.5K µSCU\n可掛載背包類型：中型，輕型\n\n這款克勞德防禦系統 ORC-mkX 戰鬥護甲經過改裝，與原始版本有所不同。Mark X 是克勞德防禦系統屢獲殊榮的全能戰鬥護甲系列的一員。這套可用於艙外活動的護甲採用全新 EdgeCore 複合編織技術，在將操作者靈活度的影響降到最低的同時，對彈丸、爆炸與惡劣環境提供最大程度的防護。
+item_Desc_cds_combat_medium_helmet_04_01_xenothreat=物品類型：中型護甲\n傷害減免：30%\n適用溫度：-61 / 93 °C\n\n這款克勞德防禦系統 ORC-mkX 戰鬥護甲經過改裝，與原始版本有所不同。Mark X 是克勞德防禦系統屢獲殊榮的全能戰鬥護甲系列的一員。這套可用於艙外活動的護甲採用全新 EdgeCore 複合編織技術，在將操作者靈活度的影響降到最低的同時，對彈丸、爆炸與惡劣環境提供最大程度的防護。面罩支援 AR 準星。
+item_Desc_cds_combat_medium_legs_04_01_xenothreat=物品類型：中型護甲\n傷害減免：30%\n適用溫度：-61 / 91 °C\n輻射防護：26400 REM\n輻射清除率：145.8 REM/s\n攜帶容量：4.5K µSCU\n\n這款克勞德防禦系統 ORC-mkX 戰鬥護甲經過改裝，與原始版本有所不同。Mark X 是克勞德防禦系統屢獲殊榮的全能戰鬥護甲系列的一員。這套可用於艙外活動的護甲採用全新 EdgeCore 複合編織技術，在將操作者靈活度的影響降到最低的同時，對彈丸、爆炸與惡劣環境提供最大程度的防護。
 
 </script>
 <script type="text/plain" id="itemNamesFull">
@@ -41075,7 +41164,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     }
     // 地點：英文在前、中文在後
     if (opts.loc !== false) {
-      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.locLayout || 'line' }, opts.loc || {})  /* 地點英文、中文同一行：商店「選擇遞送位置」下拉選單只有一行高，兩行會疊在一起 */);
+      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.locLayout || 'bracket' }, opts.loc || {})  /* 地點：中文[ English ]（同一行，商店「選擇遞送位置」下拉選單才不會疊字） */);
       for (const e of entries) {
         const v = L.get(e.k); if (v === undefined || v === e.out) continue;
         stats[e.cat]--; stats.loc = (stats.loc || 0) + 1;
@@ -41109,23 +41198,23 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
         e.out = layout === 'line' ? one : layout === 'auto' ? (wrap > 0 && textLen(one, true) > wrap ? two : one) : two;
       }
     }
-    // 任務地點：英文一行、中文一行（中文名來自星際公民汉化组，缺的用 cosmo）
+    // 任務地點：中文[ English ]（中文以 cosmo 為主，缺的用汉化组）
     if (opts.mlocs && opts.mlocs.size) {
       for (const e of entries) {
         if (!/^mission_location/i.test(e.k) || e.cat === 'fill' || e.cat === 'force') continue;
         const z = (opts.mlocs.get(e.k) || ((opts.locNames || opts.biNames) && (opts.locNames || opts.biNames).get(e.k)) || '').trim(), en = (e.out || '').trim();
         if (!z || !en || CJK.test(en)) continue;
         const words = en.split(/\s+/).filter(Boolean).length;
-        const out = z.includes(en) ? z : en + ((opts.locLayout || 'line') === 'line' ? ' ' : '\\n') + z; void words;
+        const out = z.includes(en) ? z : locFmt(en, z, opts.locLayout || 'bracket'); void words;
         stats[e.cat]--; stats.mloc = (stats.mloc || 0) + 1;
         e.from = e.cat; e.cat = 'mloc'; e.out = out;
       }
     }
-    // 裝備／物品名稱：英文、中文放同一行（中文：cosmo 優先，缺的用汉化组全汉化）
-    // 遊戲的商店終端只顯示名稱的第一行，所以預設不換行；opts.itemLayout = 'wrap' 才分兩行
+    // 裝備／物品名稱：英文一行、中文一行（照 cosmo 的格式；中文 cosmo 優先，缺的用汉化组全汉化）
+    // 注意：遊戲的商店終端只顯示名稱的第一行（英文）；opts.itemLayout = 'line' 改成同一行
     // 零件保留等級與尺寸：MIL-1B "Delphi RS-10" 軍規1B-德爾菲 RS-10
     if (opts.biNames && opts.biNames.size && opts.biItems !== false) {
-      const SEP = (opts.itemLayout || 'line') === 'wrap' ? '\\n' : ' ';
+      const SEP = (opts.itemLayout || 'wrap') === 'wrap' ? '\\n' : ' ';
       const cmap = Object.assign({}, DEFAULT_CLASS_MAP, (opts.ore && opts.ore.classMap) || {});
       for (const e of entries) {
         if (!/^(item_?name|items_)/i.test(e.k) || ['ore', 'force', 'fill', 'ship', 'loc', 'mloc', 'rank'].includes(e.cat)) continue;
@@ -41235,8 +41324,13 @@ Everus Harbor => 埃弗勒斯空間站
 Baijini Point => 拜基尼空間站
 Port Tressler => 特雷斯勒空間站
 `;
+  // 地點格式：bracket＝中文[ English ]（預設）；line＝English 中文；wrap＝English⏎中文
+  function locFmt(en, zh, layout) {
+    if (layout === 'line') return en + ' ' + zh;
+    if (layout === 'wrap') return en + '\\n' + zh;
+    return zh + '[ ' + en + ' ]';
+  }
   function locProposals(entries, exo, o) {
-    const SEP = o.layout === 'wrap' ? '\\n' : ' ';   // 預設英文、中文同一行（layout: 'wrap' 才分兩行）
     // 星系名稱：有 XxxSystem / Xxx_Star 鍵，或值是「Xxx System」
     const sys = new Set();
     for (const k of exo.keys) {
@@ -41258,10 +41352,10 @@ Port Tressler => 特雷斯勒空間站
       if (CJK.test(zh)) {
         zh = zh.replace(new RegExp('\\s*[（(]\\s*' + esc(en) + '\\s*[)）]\\s*', 'g'), '').trim();   // 艾若(Aero) → 艾若
         if (!zh || zh.includes(en)) continue;
-        out.set(e.k, en + SEP + zh);
+        out.set(e.k, locFmt(en, zh, o.layout));
       } else {
         const z = dict.get(en) || (o.biNames && o.biNames.get(e.k));
-        if (z && CJK.test(z)) out.set(e.k, en + SEP + z);
+        if (z && CJK.test(z)) out.set(e.k, locFmt(en, z, o.layout));
       }
     }
     return out;
@@ -41429,10 +41523,10 @@ const CATS = [
   {id:'check',  name:'需人工確認', hint:SRC+' 有額外標記但接不上，採用繁中', auto:true},
   {id:'fill',   name:'補充翻譯', hint:'漢化包漏翻、在詞彙表補上的條目（如量子信標）', auto:true},
   {id:'force',  name:'固定用 '+SRC, hint:'詞彙表裡指定不翻譯的條目', auto:true},
-  {id:'bi',     name:'裝備／物品（英 中）', hint:'英文、中文同一行（商店終端只顯示第一行）；中文以 cosmo 為主，缺的用汉化组。零件保留等級尺寸：MIL-1B "Delphi RS-10" 軍規1B-德爾菲 RS-10', auto:true},
-  {id:'mloc',   name:'任務地點（英 中）', hint:'英文、中文同一行（中文：汉化组，缺的用 cosmo）', auto:true},
+  {id:'bi',     name:'裝備／物品（英⏎中）', hint:'英文一行、中文一行（照 cosmo 的格式；商店終端只會顯示英文那行）；中文以 cosmo 為主，缺的用汉化组', auto:true},
+  {id:'mloc',   name:'任務地點（中[ 英 ]）', hint:'中文[ English ]（中文以 cosmo 為主，缺的用汉化组）', auto:true},
   {id:'ship',   name:'飛船（英＋中）', hint:'英文一行、中文在下一行（如 Drake Cutlass Black ⏎ 德雷克 黑彎刀），遊戲清單照廠商英文排序', auto:true},
-  {id:'loc',    name:'地點（英 中）', hint:'英文、中文同一行（如 Lorville 羅威爾）；中文依序用漢化包、汉化组，兩邊都沒有才用 cosmo；CRU-L1 等縮寫保留英文', auto:true},
+  {id:'loc',    name:'地點（中[ 英 ]）', hint:'中文[ English ]（如 羅威爾[ Lorville ]）；中文以 cosmo 為主，缺的用漢化包、汉化组；CRU-L1 等縮寫保留英文', auto:true},
   {id:'comp',   name:'零件等級', hint:'MIL-1C "Bracer" → 軍規1C-Bracer', auto:true},
   {id:'en_exo', name:'未中文化 → '+SRC, hint:'漢化包本來就是英文，直接用 '+SRC, auto:true},
   {id:'title',  name:'標題標籤', hint:'任務標題的 [聲望] [藍圖] 與貨運路線', auto:true},
@@ -41665,11 +41759,34 @@ function extraAll(){
     const k = p ? k0.slice(p[0].length) : k0;
     if (!NAME_ONLY_KEY.test(k)) m.set(k, v);
   }
-  if (MODE !== 'ptu' && missT) for (const [k, v] of missT) if (!/^(vehicle_name|item_name)/i.test(k)) m.set(k, v);
+  if (MODE !== 'ptu' && missT) for (const [k, v] of missT) if (!/^(vehicle_name|item_name)/i.test(k) && !COSMO_ALL.has(k)) m.set(k, v);
   for (const [k, v] of EXTRA_ZH) m.set(k, v);
   return m;
 }
 let fullT = null;
+// 整包以 Cosmo Chang 台灣繁中為主：data/cosmo_zh.ini（已去掉 cosmo 的雙語格式，只有中文）
+let COSMO_ALL = new Map();
+async function loadCosmo(){
+  if (COSMO_ALL.size) return;
+  try {
+    const t = await getText('data/cosmo_zh.ini');
+    for (const l of t.split(/\r?\n/)) { const i = l.indexOf('='); if (i > 0 && !l.startsWith(';')) COSMO_ALL.set(l.slice(0, i), l.slice(i + 1)); }
+    log(`Cosmo 台灣繁中：${COSMO_ALL.size.toLocaleString()} 條（譯文以 Cosmo 為主）`);
+  } catch(e) { log('Cosmo 台灣繁中讀取失敗，改用漢化組譯文：' + e.message); }
+}
+// 把 Cosmo 放進漢化資料、蓋過汉化组譯文（名稱類另外處理）；PTU 只用英文沒改的條目
+function withCosmo(zhRaw, zhT){
+  if (!COSMO_ALL.size) return [zhRaw, zhT];
+  const map = new Map(zhRaw.map), keys = zhRaw.keys.slice(), t = new Map(zhT), exo = parsed.exo.map, base = parsed.base && parsed.base.map;
+  for (const [k, v] of COSMO_ALL) {
+    if (NAME_ONLY_KEY.test(k) || EXTRA_ZH.has(k)) continue;
+    if (!exo.has(k) && !(MODE !== 'ptu' && MISS_EN.has(k))) continue;
+    if (MODE === 'ptu' && !(base && base.get(k) === exo.get(k))) continue;   // PTU 英文改過的，cosmo（正式版）譯文可能過時
+    if (!map.has(k)) keys.push(k);
+    map.set(k, v); t.set(k, v);
+  }
+  return [Object.assign({}, zhRaw, { map, keys }), t];
+}
 // ExoAE 漏掉的鍵：英文（StarStrings）與中文（汉化组，簡體）
 const MISS_EN = readEmbedded('missEn'), MISS_RAW = readEmbedded('missZh');
 let missT = null;
@@ -41682,17 +41799,20 @@ function convertMap(raw, mode){
   const vals = conv([...raw.values()].join('\n')).split('\n');
   const out = new Map(); keys.forEach((k, i) => out.set(k, vals.length === keys.length ? twFix(vals[i]) : raw.get(k))); return out;
 }
+// 名稱表：cosmo 有的用 cosmo
+function cosmoFirst(m, re){ for (const [k, v] of COSMO_NAMES) if (re.test(k)) m.set(k, v); return m; }
 // 雙語名稱的中文：cosmo 優先，缺的用汉化组全汉化（物品、地名）
 let BI_SRC = new Map();
 function biNameMap(){
   const m = new Map(); BI_SRC = new Map();
   for (const [src, map] of [['汉化组', fullT], ['汉化组', itemsT], ['cosmo', COSMO_NAMES]]) if (map) for (const [k, v] of map) { m.set(k, v); BI_SRC.set(k, src); }
-  // 地點：沿用你原本的譯名（漢化包 → 汉化组），cosmo 只補兩邊都沒有的；拉格朗日點縮寫另由 lcode() 保留英文（CRU-L1，不是「十-L1」）
-  LOC_NAMES = new Map(COSMO_NAMES); if (fullT) for (const [k, v] of fullT) LOC_NAMES.set(k, v);
+  for (const [k, v] of EXTRA_ZH) if (/^item_?name/i.test(k) && hasCJK(v)) { m.set(k, v); BI_SRC.set(k, '人工補譯'); }   // 人工補譯的物品名稱最優先
+  // 地點：以 cosmo 為主，cosmo 沒有的用汉化组；拉格朗日點縮寫另由 lcode() 保留英文（CRU-L1，不是「十-L1」）
+  LOC_NAMES = new Map(fullT || []); for (const [k, v] of COSMO_NAMES) LOC_NAMES.set(k, v);   // 地名以 cosmo 為主
   return m;
 }
 let LOC_NAMES = null;
-function convertShips(mode){ shipsT = convertMap(SHIPS_RAW, mode); mlocsT = convertMap(MLOCS_RAW, mode); itemsT = convertMap(ITEMS_RAW, mode); fullT = convertMap(FULLN_RAW, mode); missT = convertMap(MISS_RAW, mode); }
+function convertShips(mode){ shipsT = cosmoFirst(convertMap(SHIPS_RAW, mode), /^vehicle_name/i); mlocsT = cosmoFirst(convertMap(MLOCS_RAW, mode), /^mission_location/i); itemsT = convertMap(ITEMS_RAW, mode); fullT = convertMap(FULLN_RAW, mode); missT = convertMap(MISS_RAW, mode); }
 function applyTerms(map){
   const d = M.parseDict(dictTerm.value);
   if (!d.length) return map;
@@ -41723,6 +41843,7 @@ async function run(resumed){
       idbPut('conv', {sig, pairs:[...zhT0]});
     }
     convertShips(mode);
+    await loadCosmo();
     remerge();
     idbPut('last', {zh:files.zh, exo:files.exo, van:files.van, base:files.base||null});
     log('完成。'); updateQuick();
@@ -41732,8 +41853,8 @@ async function run(resumed){
 function remerge(){
   LS.set('dictTail', dictTail.value); LS.set('dictTerm', dictTerm.value);
   LS.set('oreZh2', $('#oreZh').value); LS.set('oreAbbr2', $('#oreAbbr').value); LS.set('forceExo', $('#forceExo').value); LS.set('locZh', $('#locZh').value); LS.set('fillZh', $('#fillZh').value); LS.set('locOn', $('#locOn').checked); LS.set('shipOn', $('#shipOn').checked); LS.set('mlocOn', $('#mlocOn').checked); LS.set('rankOn', $('#rankOn').checked); LS.set('biOn', $('#biOn').checked); LS.set('shipWrap', +$('#shipWrap').value); LS.set('shipLayout', $('#shipLayout').value); LS.set('shipOrder', $('#shipOrder').value); LS.set('oreLimit', +$('#oreLimit').value||14); LS.set('oreHalf', $('#oreHalf').checked);
-  const zhT = applyTerms(zhT0);
-  result = M.merge(parsed.zh, zhT, parsed.exo, parsed.van, {tailDict: dictTail.value, ore: oreOpts(), exoBase: parsed.base, forceExo: $('#forceExo').value, fill: $('#fillZh').value, loc: $('#locOn').checked ? {zhNames: $('#locZh').value} : false, ships: $('#shipOn').checked ? shipsT : null, mlocs: $('#mlocOn').checked ? mlocsT : null, rankLv: $('#rankOn').checked, biNames: biNameMap(), locNames: LOC_NAMES, biSrc: BI_SRC, biItems: $('#biOn').checked, shipWrap: +$('#shipWrap').value, shipLayout: $('#shipLayout').value, shipOrder: $('#shipOrder').value, zhExtra: extraAll(), exoFill: MODE === 'ptu' ? null : MISS_EN});
+  const [zhSrc, zhT] = withCosmo(parsed.zh, applyTerms(zhT0));
+  result = M.merge(zhSrc, zhT, parsed.exo, parsed.van, {tailDict: dictTail.value, ore: oreOpts(), exoBase: parsed.base, forceExo: $('#forceExo').value, fill: $('#fillZh').value, loc: $('#locOn').checked ? {zhNames: $('#locZh').value} : false, ships: $('#shipOn').checked ? shipsT : null, mlocs: $('#mlocOn').checked ? mlocsT : null, rankLv: $('#rankOn').checked, biNames: biNameMap(), locNames: LOC_NAMES, biSrc: BI_SRC, biItems: $('#biOn').checked, shipWrap: +$('#shipWrap').value, shipLayout: $('#shipLayout').value, shipOrder: $('#shipOrder').value, zhExtra: extraAll(), exoFill: MODE === 'ptu' ? null : MISS_EN});
   for (const e of result.entries) if (!e.zhSrc && (AUTO_ZH.has(e.k) || AUTO_ZH.has((MODE === 'ptu' ? 'ptu:' : 'live:') + e.k)) && !EXTRA_ZH.has(e.k) && /^tr_/.test(e.cat)) e.zhSrc = 'cosmo（自動補）';
   byKey = new Map(result.entries.map(e=>[e.k,e]));
   $('#sumPanel').hidden=false; $('#reviewPanel').hidden=false;
@@ -41957,9 +42078,10 @@ function pureBase(e){
     case 'force': return KEEP_EN_PURE.test(e.k) ? e.out : (zh ?? e.out);
     case 'ship':  return (shipsT && shipsT.get(e.k)) || zh || e.out;
     case 'mloc':  return (mlocsT && mlocsT.get(e.k)) || zh || e.out;
-    case 'loc': { // 漢化包本身留英文的地名（Hurston、Area18…）：拿掉雙語版「英文 中文」的英文
+    case 'loc': { // 漢化包本身留英文的地名（Hurston、Area18…）：拿掉雙語版的英文
       if (hasCJK(zh)) return zh;
       const o = String(e.out), en = String(e.exo || '');
+      if (en && o.endsWith('[ ' + en + ' ]')) { const r = o.slice(0, -(en.length + 4)).trim(); if (hasCJK(r)) return r; }
       if (en && o.startsWith(en)) { const r = o.slice(en.length).replace(/^(?:\s|\\n)+/, ''); if (hasCJK(r)) return r; }
       return zh ?? e.out;
     }
@@ -42048,13 +42170,13 @@ function biLabel(e, v){
 }
 // 英文、中文一樣時（例如「HUR L1 HUR L1」「HUR L1⏎HUR L1」）只留一個
 const dedupe = (v, e) => typeof v !== 'string' ? v : v.replace(/^([^\n\\]+?)\\n\1$/, '$1')
-  .replace(e && (e.cat === 'loc' || e.cat === 'mloc') ? /^([^\n\\]+?) \1$/ : /(?!)/, '$1');  // 同一行的「X X」只處理地點，避免動到「%s %s」這類
+  .replace(e && (e.cat === 'loc' || e.cat === 'mloc') ? /^([^\n\\]+?)(?: |\[ )\1(?: \])?$/ : /(?!)/, '$1');  // 同一行的「X X」只處理地點，避免動到「%s %s」這類
 function lcode(v){
   const s = String(v ?? '');
   if (!/[十赫弧微派]/.test(s)) return v;
   return s.replace(/[十赫弧微] ?(CRU|HUR|ARC|MIC) (?=L\d)/g, '$1 ')
           .replace(/([十赫弧微])-L(\d)/g, (m, a, n) => LCODE[a] + '-L' + n)
-          .replace(/派(\d) L(\d)/g, 'PYR$1 L$2');
+          .replace(/派 ?(\d) L(\d)/g, 'PYR$1 L$2');
 }
 function buildPureOutput(){
   EN2ZH = null;

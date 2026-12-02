@@ -343,7 +343,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     }
     // 地點：英文在前、中文在後
     if (opts.loc !== false) {
-      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.locLayout || 'line' }, opts.loc || {})  /* 地點英文、中文同一行：商店「選擇遞送位置」下拉選單只有一行高，兩行會疊在一起 */);
+      const L = locProposals(entries, exo, Object.assign({ biNames: opts.locNames || opts.biNames, layout: opts.locLayout || 'bracket' }, opts.loc || {})  /* 地點：中文[ English ]（同一行，商店「選擇遞送位置」下拉選單才不會疊字） */);
       for (const e of entries) {
         const v = L.get(e.k); if (v === undefined || v === e.out) continue;
         stats[e.cat]--; stats.loc = (stats.loc || 0) + 1;
@@ -377,23 +377,23 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
         e.out = layout === 'line' ? one : layout === 'auto' ? (wrap > 0 && textLen(one, true) > wrap ? two : one) : two;
       }
     }
-    // 任務地點：英文一行、中文一行（中文名來自星際公民汉化组，缺的用 cosmo）
+    // 任務地點：中文[ English ]（中文以 cosmo 為主，缺的用汉化组）
     if (opts.mlocs && opts.mlocs.size) {
       for (const e of entries) {
         if (!/^mission_location/i.test(e.k) || e.cat === 'fill' || e.cat === 'force') continue;
         const z = (opts.mlocs.get(e.k) || ((opts.locNames || opts.biNames) && (opts.locNames || opts.biNames).get(e.k)) || '').trim(), en = (e.out || '').trim();
         if (!z || !en || CJK.test(en)) continue;
         const words = en.split(/\s+/).filter(Boolean).length;
-        const out = z.includes(en) ? z : en + ((opts.locLayout || 'line') === 'line' ? ' ' : '\\n') + z; void words;
+        const out = z.includes(en) ? z : locFmt(en, z, opts.locLayout || 'bracket'); void words;
         stats[e.cat]--; stats.mloc = (stats.mloc || 0) + 1;
         e.from = e.cat; e.cat = 'mloc'; e.out = out;
       }
     }
-    // 裝備／物品名稱：英文、中文放同一行（中文：cosmo 優先，缺的用汉化组全汉化）
-    // 遊戲的商店終端只顯示名稱的第一行，所以預設不換行；opts.itemLayout = 'wrap' 才分兩行
+    // 裝備／物品名稱：英文一行、中文一行（照 cosmo 的格式；中文 cosmo 優先，缺的用汉化组全汉化）
+    // 注意：遊戲的商店終端只顯示名稱的第一行（英文）；opts.itemLayout = 'line' 改成同一行
     // 零件保留等級與尺寸：MIL-1B "Delphi RS-10" 軍規1B-德爾菲 RS-10
     if (opts.biNames && opts.biNames.size && opts.biItems !== false) {
-      const SEP = (opts.itemLayout || 'line') === 'wrap' ? '\\n' : ' ';
+      const SEP = (opts.itemLayout || 'wrap') === 'wrap' ? '\\n' : ' ';
       const cmap = Object.assign({}, DEFAULT_CLASS_MAP, (opts.ore && opts.ore.classMap) || {});
       for (const e of entries) {
         if (!/^(item_?name|items_)/i.test(e.k) || ['ore', 'force', 'fill', 'ship', 'loc', 'mloc', 'rank'].includes(e.cat)) continue;
@@ -503,8 +503,13 @@ Everus Harbor => 埃弗勒斯空間站
 Baijini Point => 拜基尼空間站
 Port Tressler => 特雷斯勒空間站
 `;
+  // 地點格式：bracket＝中文[ English ]（預設）；line＝English 中文；wrap＝English⏎中文
+  function locFmt(en, zh, layout) {
+    if (layout === 'line') return en + ' ' + zh;
+    if (layout === 'wrap') return en + '\\n' + zh;
+    return zh + '[ ' + en + ' ]';
+  }
   function locProposals(entries, exo, o) {
-    const SEP = o.layout === 'wrap' ? '\\n' : ' ';   // 預設英文、中文同一行（layout: 'wrap' 才分兩行）
     // 星系名稱：有 XxxSystem / Xxx_Star 鍵，或值是「Xxx System」
     const sys = new Set();
     for (const k of exo.keys) {
@@ -526,10 +531,10 @@ Port Tressler => 特雷斯勒空間站
       if (CJK.test(zh)) {
         zh = zh.replace(new RegExp('\\s*[（(]\\s*' + esc(en) + '\\s*[)）]\\s*', 'g'), '').trim();   // 艾若(Aero) → 艾若
         if (!zh || zh.includes(en)) continue;
-        out.set(e.k, en + SEP + zh);
+        out.set(e.k, locFmt(en, zh, o.layout));
       } else {
         const z = dict.get(en) || (o.biNames && o.biNames.get(e.k));
-        if (z && CJK.test(z)) out.set(e.k, en + SEP + z);
+        if (z && CJK.test(z)) out.set(e.k, locFmt(en, z, o.layout));
       }
     }
     return out;
