@@ -1,6 +1,7 @@
 # 更新紀錄
 
 ## 2026-12-02
+- **除錯名稱開關**：下載區新增「任務說明保留『除錯名稱』」勾選（`keepDbg`，預設保留）；取消時輸出前用 `dbg()` 拿掉 StarStrings 加的 `除錯名稱：…`／`Debug Name(s):` 那一行，雙語版、全繁中版都適用。
 - **自動更新版**：新增 `tools/build_packs.js`（用合併台網頁本身、預設設定產生 LIVE／PTU × 雙語／全繁中）與 `.github/workflows/build-packs.yml`（來源更新後、每天一次），上傳到 Releases `auto-latest`（4 個 zip＋`version.json`，含 global.ini 去掉 BOM 的 SHA-256）。網頁新增「自動更新版」下載區。安裝器 v2.1：新增「自動更新」按鈕與啟動時檢查（`installer/autoupdate.go`）。
 - **來源標示**：只保留網頁頁尾一處。
 - **通訊頻道亂碼**：`comms_suffix_*` 加進一律用英文（頻道清單字型沒有中文，「小隊」變成 `å°é`）；`hud_ActiveGroup`、`engineering_ui_rackType_Group` 改回「武器組／組」（原本譯成「小隊」）。

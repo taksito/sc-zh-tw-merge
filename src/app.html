@@ -413,6 +413,8 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
     <div class="decode">
       <label class="inl"><input type="checkbox" id="addDecode" checked> <b>在 global.ini 最後加上「中文輸入解碼表」</b></label>
       <p class="muted">產生的 global.ini 最後面會自動加入 <span id="decodeCount" class="mono">7,020</span> 條對照（<span class="mono">00=一</span>、<span class="mono">01=乙</span> … <span class="mono">4EZ=龠</span>），遊戲才能正確顯示其他玩家在聊天、名稱裡輸入的中文。已存在的同名條目不會重複加入。</p>
+      <label class="inl"><input type="checkbox" id="keepDbg" checked> <b>任務說明保留「除錯名稱」</b></label>
+      <p class="muted">任務說明最底下那行「除錯名稱：Adagio_RG_…」是任務在遊戲資料裡的內部代號，可以拿去 Wiki、scmdb 查任務，或回報 Bug 時附上。一般玩任務用不到，取消勾選就會拿掉這一行（雙語版、全繁中版都適用）。</p>
     </div>
   </section>
 
@@ -444,6 +446,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
     <h2>更新紀錄</h2>
     <dl>
       <dt><time datetime="2026-12-02">2026-12-02（晚）</time></dt>
+      <dd><b>除錯名稱可以選擇拿掉</b>：任務說明最底下的「除錯名稱：…」（任務內部代號，查資料、回報 Bug 用）現在可以在下載區取消勾選「任務說明保留『除錯名稱』」把它拿掉；預設保留，自動更新版也保留。</dd>
       <dd><b>自動更新版</b>：每天自動用預設設定產生 LIVE／PTU 的雙語版與全繁中版，網頁上新增「自動更新版」下載按鈕（原本的合併、下載都還在）。安裝器 v2.1 新增「自動更新」按鈕：會比對遊戲裡的 global.ini 是不是最新版，不是的話自動下載、備份舊檔再安裝；打開安裝器時也會自動檢查並提示。</dd>
       <dd><b>通訊頻道亂碼</b>：無線電頻道清單裡的「小隊」顯示成「å°é」亂碼（那個位置的字型沒有中文字），頻道名稱改回英文 <code>party</code>。另外把 HUD 的武器「Group」從「小隊」改回「武器組」。</dd>
       <dd><b>地點、任務地點換行</b>：HUD 任務目標「前往 位於艾瑞爾上空的赫斯頓武器測試場地 [A Hurston Weapons Testing Site above Arial]」太長，任務地點改成中文一行、英文一行，例如 <code>瑪瑙設施 S1B4⏎[Onyx Facility S1B4]</code>。地圖、HUD 上的地點也一樣換行（商店「選擇遞送位置」下拉選單會疊字）。</dd>
@@ -1111,6 +1114,11 @@ function renderAll(){ updateQuick(); if (AUTO.has(view.cat) && view.st==='todo')
 const DECODE = (() => { const el = document.getElementById('decodeTable'); return el ? el.textContent.replace(/^\s+|\s+$/g,'').split(/\r?\n/).filter(l => /^[^=\s]+=/.test(l)) : []; })();
 try { $('#decodeCount').textContent = DECODE.length.toLocaleString(); $('#addDecode').checked = LS.get('addDecode', true); } catch(e){}
 $('#addDecode').addEventListener('change', ev => LS.set('addDecode', ev.target.checked));
+$('#keepDbg').checked = LS.get('keepDbg', true);
+$('#keepDbg').addEventListener('change', ev => LS.set('keepDbg', ev.target.checked));
+// 「除錯名稱」：StarStrings 在任務說明最後加的內部代號；使用者可選擇拿掉
+const DBG_RE = /(?:\\n)*(?:<EM\d>)?(?:除錯名稱：|Debug Name\(s\):)(?:<\/EM\d>)?[^\\]*/g;
+function dbg(v){ return $('#keepDbg').checked ? v : String(v).replace(DBG_RE, ''); }
 // ---------- 全繁中版：只用中文，不加英文對照與附加資訊 ----------
 const KEEP_EN_PURE = /^(hud_|comms_suffix_)/;   // 萬向節、通訊頻道名稱：那裡的字型沒有中文，中文會亂碼，維持英文
 const hasCJK = s => /[\u3400-\u9fff]/.test(s || '');
@@ -1235,7 +1243,7 @@ function lcode(v){
 function buildPureOutput(){
   EN2ZH = null;
   const eol = parsed.exo.crlf ? '\r\n' : '\n';
-  let out = M.buildIni(result.entries, e => nameFix(dedupe(lcode(pureValue(e)), e)), eol);
+  let out = M.buildIni(result.entries, e => dbg(nameFix(dedupe(lcode(pureValue(e)), e))), eol);
   if ($('#addDecode').checked && DECODE.length) out += DECODE.filter(l => !byKey.has(l.slice(0, l.indexOf('=')))).join(eol) + eol;
   return out;
 }
@@ -1270,7 +1278,7 @@ $('#pIni').onclick = async () => { toast('正在產生全繁中版…'); await t
 
 function buildOutput(){
   const eol = parsed.exo.crlf ? '\r\n' : '\n';
-  let out = M.buildIni(result.entries, e => nameFix(biLabel(e, dedupe(lcode(finalValue(e)), e))), eol);
+  let out = M.buildIni(result.entries, e => dbg(nameFix(biLabel(e, dedupe(lcode(finalValue(e)), e)))), eol);
   if ($('#addDecode').checked && DECODE.length) {
     const have = byKey;
     const extra = DECODE.filter(l => !have.has(l.slice(0, l.indexOf('='))));
