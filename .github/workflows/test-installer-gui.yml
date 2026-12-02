@@ -97,6 +97,19 @@ jobs:
           Note "── 移除後 user.cfg ──"
           Get-Content "$live\user.cfg" | ForEach-Object { Note $_ }
           Get-ChildItem -Recurse -File "$live\語言包備份" -ErrorAction SilentlyContinue | ForEach-Object { Note $_.FullName }
+          # 自動更新：按鈕 → 下載 → 確認「是」→ 完成「確定」；再按一次應該是「已經是最新版」
+          Shot '6-before-auto'
+          [W]::Click([W]::Child($main, '自動更新（下載最新版並安裝）'))
+          Start-Sleep 25; Shot '7-auto-confirm'
+          [W]::Click((DlgButton @(6)))
+          Start-Sleep 4; Shot '8-auto-done'
+          [W]::Click((DlgButton @(2, 1)))
+          Start-Sleep 2
+          if (Test-Path $ini) { $h = (Get-FileHash $ini -Algorithm SHA256).Hash; Note "自動更新後 global.ini bytes=$((Get-Item $ini).Length) sha(含BOM)=$h" }
+          [W]::Click([W]::Child($main, '自動更新（下載最新版並安裝）'))
+          Start-Sleep 8; Shot '9-auto-again'
+          [W]::Click((DlgButton @(2, 1)))
+          Start-Sleep 1
           Stop-Process -Id $p.Id -ErrorAction SilentlyContinue
       - name: 把截圖存到 ci-shots 分支
         if: always()
