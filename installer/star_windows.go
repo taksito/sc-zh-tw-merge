@@ -225,7 +225,7 @@ func evalJS(fn string, args ...interface{}) {
 	wv.Dispatch(func() { wv.Eval(js) })
 }
 
-func uiLog(s string) { evalJS("STAR.log", s) }
+func uiLog(s string) { log.Println(s); evalJS("STAR.log", s) }
 
 func isAccessDenied(err error) bool {
 	m := err.Error()
@@ -395,6 +395,7 @@ func bindAll(marker string) {
 		job(id, func() (interface{}, error) { return translateEN(text) })
 	})
 	wv.Bind("goDict", func() string { return decodeTxt })
+	wv.Bind("goLog", func(s string) { log.Println(s) })
 	wv.Bind("goCopy", func(text string) bool { return setClipboard(text) })
 	wv.Bind("goPin", func(on bool) { setTopmost(on) })
 	wv.Bind("goOpen", func(what, path string) error {

@@ -368,6 +368,7 @@ function dialog(title, body, buttons){
 const confirmBox = (t, b) => dialog(t, b, [['取消', false], ['確定', true, 'gold']]);
 const alertBox = (t, b) => dialog(t, b, [['好', true, 'gold']]);
 function addLog(s){
+  try { goLog(s); } catch(e){}
   const cls = /^✔/.test(s) ? 'ok' : /^✘/.test(s) ? 'err' : /^──/.test(s) ? 'sec' : '';
   const time = new Date().toLocaleTimeString('zh-TW', {hour12: false});
   const html = `<div><span class="t">${time}</span> <span class="${cls}">${esc(s)}</span></div>`;

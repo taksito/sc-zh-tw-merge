@@ -89,6 +89,7 @@ jobs:
           Note "剪貼簿：$(Get-Clipboard)"
           try { $r = Invoke-WebRequest -UseBasicParsing 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=%E4%BD%A0%E5%A5%BD'; Note "翻譯測試：$($r.StatusCode) $($r.Content)" } catch { Note "翻譯測試失敗：$_" }
           Stop-Process -Id $s.Id -ErrorAction SilentlyContinue; Start-Sleep 2
+          Get-Content "$env:LOCALAPPDATA\StarProject\webview.log" -ErrorAction SilentlyContinue | ForEach-Object { Note "webview.log: $_" }
           # ── 傳統介面 ──
           $p = Start-Process -FilePath .\SC-zhTW-Installer.exe -ArgumentList '--classic' -PassThru
           Start-Sleep -Seconds 6; Shot '1-open'
