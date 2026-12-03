@@ -292,7 +292,7 @@ func bindAll(marker string) {
 			}
 		}
 		return map[string]interface{}{
-			"page": page, "version": version, "folders": fs, "prefs": pr, "pack": packInfoOf(starPk), "admin": isAdmin(),
+			"selftest": hasArg("--selftest-hotkey"), "page": page, "version": version, "folders": fs, "prefs": pr, "pack": packInfoOf(starPk), "admin": isAdmin(),
 		}
 	})
 	wv.Bind("goSavePrefs", func(p prefs) {
