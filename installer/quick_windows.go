@@ -47,6 +47,12 @@ var (
 	pProcess32FirstW         = kernel32.NewProc("Process32FirstW")
 	pProcess32NextW          = kernel32.NewProc("Process32NextW")
 	pCreateSolidBrush        = gdi32.NewProc("CreateSolidBrush")
+	pGetWindowLongPtrW       = user32.NewProc("GetWindowLongPtrW")
+	pEnumWindows             = user32.NewProc("EnumWindows")
+	pIsIconic                = user32.NewProc("IsIconic")
+	pSHQueryUserNotifState   = shell32.NewProc("SHQueryUserNotificationState")
+	gameMode                 string // windowed／borderless／fullscreen／空字串＝不知道
+	lastFullWarn             time.Time
 	pSetTextColor            = gdi32.NewProc("SetTextColor")
 	pSetBkColor              = gdi32.NewProc("SetBkColor")
 	pSetBkMode               = gdi32.NewProc("SetBkMode")
@@ -216,19 +222,85 @@ func gameRunning() bool {
 	return false
 }
 
-// 每 3 秒告訴介面遊戲有沒有在跑
+// 前景是「獨佔全螢幕」的 Direct3D 程式時，Windows 會回報 QUNS_RUNNING_D3D_FULL_SCREEN (3)
+func exclusiveFullscreen() bool {
+	if pSHQueryUserNotifState.Find() != nil {
+		return false
+	}
+	var st int32
+	if r, _, _ := pSHQueryUserNotifState.Call(uintptr(unsafe.Pointer(&st))); r != 0 {
+		return false
+	}
+	return st == 3
+}
+
+// 找遊戲最大的那個主視窗（callback 只建立一次，Windows 的 callback 數量有上限）
+var enumBest uintptr
+var enumArea int32
+var enumCB = syscall.NewCallback(func(h, _ uintptr) uintptr {
+	if v, _, _ := pIsWindowVisible.Call(h); v == 0 {
+		return 1
+	}
+	if !isTargetWindow(h) {
+		return 1
+	}
+	var r rect
+	pGetWindowRect.Call(h, uintptr(unsafe.Pointer(&r)))
+	if a := (r.right - r.left) * (r.bottom - r.top); a > enumArea {
+		enumBest, enumArea = h, a
+	}
+	return 1
+})
+
+func gameWindow() uintptr {
+	enumBest, enumArea = 0, 0
+	pEnumWindows.Call(enumCB, 0)
+	return enumBest
+}
+
+// 遊戲的顯示模式：有標題列＝視窗；沒有標題列＝無邊框；獨佔全螢幕另外判斷
+func windowMode(h uintptr) string {
+	if h == 0 {
+		return ""
+	}
+	fg, _, _ := pGetForegroundWindow.Call()
+	if fg == h && exclusiveFullscreen() {
+		return "fullscreen"
+	}
+	if ic, _, _ := pIsIconic.Call(h); ic != 0 {
+		// 獨佔全螢幕切到別的程式時遊戲會被縮小；沿用上次看到的模式
+		return gameMode
+	}
+	style, _, _ := pGetWindowLongPtrW.Call(h, ^uintptr(15)) // GWL_STYLE (-16)
+	if style&0x00C00000 == 0x00C00000 { // WS_CAPTION
+		return "windowed"
+	}
+	return "borderless"
+}
+
+// 每 2 秒告訴介面遊戲有沒有在跑、用什麼顯示模式
 func watchGame() {
-	last := -1
+	lastRun, lastMode := -1, "?"
 	for {
-		cur := 0
+		run := 0
+		mode := ""
 		if gameRunning() {
-			cur = 1
+			run = 1
+			mode = windowMode(gameWindow())
 		}
-		if cur != last {
-			last = cur
-			evalJS("STAR.game", cur == 1, quickTarget)
+		quickMu.Lock()
+		if run == 0 {
+			gameMode = ""
+		} else if mode != "" {
+			gameMode = mode
 		}
-		time.Sleep(3 * time.Second)
+		mode = gameMode
+		quickMu.Unlock()
+		if run != lastRun || mode != lastMode {
+			lastRun, lastMode = run, mode
+			evalJS("STAR.game", run == 1, quickTarget, mode)
+		}
+		time.Sleep(2 * time.Second)
 	}
 }
 
@@ -241,6 +313,20 @@ var hookCB = syscall.NewCallback(func(code int, wParam uintptr, lParam *kbdLL) u
 			if s, _, _ := pGetAsyncKeyState.Call(0x11); s&0x8000 != 0 { // Ctrl
 				fg, _, _ := pGetForegroundWindow.Call()
 				if isTargetWindow(fg) {
+					if exclusiveFullscreen() { // 獨佔全螢幕：不叫出輸入框，按鍵照常交給遊戲
+						quickMu.Lock()
+						gameMode = "fullscreen"
+						warn := time.Since(lastFullWarn) > 10*time.Second
+						if warn {
+							lastFullWarn = time.Now()
+						}
+						quickMu.Unlock()
+						if warn {
+							evalJS("STAR.fullWarn")
+						}
+						r, _, _ := pCallNextHookEx.Call(0, uintptr(code), wParam, uintptr(unsafe.Pointer(lParam)))
+						return r
+					}
 					quickGame = fg
 					pPostMessageW.Call(quickPopup, wmQuickShow, 0, 0)
 					return 1 // 吃掉這次 Ctrl+Enter，遊戲收不到

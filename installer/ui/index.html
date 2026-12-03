@@ -307,7 +307,7 @@ kbd{display:inline-block;font:600 12px var(--hud);color:var(--gold2);border:1px 
             <label class="sw"><input type="checkbox" id="optQuickTr"><i></i>送出時附上英文翻譯</label>
           </div>
         </div>
-        <p class="hint">遊戲請用「無邊框視窗」模式；繁星計畫要保持開著（可以縮小）。遊戲若以系統管理員身分執行，繁星計畫也要用管理員身分開。只模擬按鍵與貼上，不讀取或修改遊戲。</p>
+        <p class="hint">遊戲要用「無邊框視窗」或「視窗」模式，偵測到「全螢幕」時不會啟動；繁星計畫要保持開著（可以縮小）。遊戲若以系統管理員身分執行，繁星計畫也要用管理員身分開。只模擬按鍵與貼上，不讀取或修改遊戲。</p>
       </div>
       <div class="grid g2 mt">
         <div class="card">
@@ -354,15 +354,22 @@ const STAR = {
   call(fn, ...a){ const id = ++this._id; return new Promise((res, rej) => { this._p[id] = {res, rej}; window[fn](id, ...a); }); },
   done(id, err, data){ const p = this._p[id]; delete this._p[id]; if (!p) return; err ? p.rej(err) : p.res(data); },
   log(s){ addLog(s); },
-  game(on, name){ gameOn = on; renderGame(name); },
+  game(on, name, mode){ gameOn = on; gameMode = mode || ''; gameName = name; renderGame(); },
+  fullWarn(){ addLog('✘ 遊戲是「全螢幕」模式，快速輸入不會啟動；請到遊戲設定改成「無邊框視窗」或「視窗」'); toast('遊戲是全螢幕模式，請改成無邊框視窗'); },
   quickSent(src, out){ addHist(src, out); showOut(out); addLog('✔ 已送到遊戲：' + src); },
   qt(id, text){ translateWeb(text).then(en => goQuickTr(id, en)).catch(() => goQuickTr(id, '')); }
 };
-let gameOn = false;
-function renderGame(name){
+let gameOn = false, gameMode = '', gameName = 'StarCitizen.exe';
+const MODE = {windowed: '視窗', borderless: '無邊框視窗', fullscreen: '全螢幕'};
+function renderGame(){
   const on = $('#optQuick') && $('#optQuick').checked;
-  $('#gState').innerHTML = gameOn ? `<span class="led ok"></span><span>${esc(name || 'Star Citizen')} 執行中${on ? ' · 待命' : ''}</span>` : `<span class="led"></span><span>沒有偵測到遊戲</span>`;
-  document.querySelector('.quick').classList.toggle('live', gameOn && on);
+  const name = /^starcitizen\.exe$/i.test(gameName) ? 'Star Citizen' : gameName;
+  let html;
+  if (!gameOn) html = `<span class="led"></span><span>沒有偵測到遊戲</span>`;
+  else if (gameMode === 'fullscreen') html = `<span class="led warn"></span><span>${esc(name)} · 全螢幕：快速輸入不會啟動，請改成無邊框視窗</span>`;
+  else html = `<span class="led ok"></span><span>${esc(name)} 執行中${gameMode ? ' · ' + MODE[gameMode] : ''}${on ? ' · 待命' : ''}</span>`;
+  $('#gState').innerHTML = html;
+  document.querySelector('.quick').classList.toggle('live', gameOn && on && gameMode !== 'fullscreen');
 }
 
 /* ---------- 星空 ---------- */
