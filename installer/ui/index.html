@@ -38,11 +38,22 @@ nav button.on{background:linear-gradient(90deg,rgba(95,216,255,.16),rgba(95,216,
 nav button.on::before{content:"";position:absolute;left:-16px;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
 nav button .dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);display:none}
 nav button .dot.show{display:block}
-.side-foot{margin-top:auto;font-size:12px;color:var(--dim);display:flex;flex-direction:column;gap:8px;padding:0 6px}
+.side-foot{font-size:12px;color:var(--dim);display:flex;flex-direction:column;gap:8px;padding:0 6px}
 .side-foot a{color:var(--mut);cursor:pointer;text-decoration:none}
 .side-foot a:hover{color:var(--cyan2)}
 .ver{font:600 11px var(--hud);letter-spacing:.2em;color:var(--dim)}
 .badge-admin{display:inline-block;font-size:11px;color:var(--gold);border:1px solid rgba(246,200,106,.4);border-radius:6px;padding:0 6px;margin-left:6px}
+
+.launchbox{margin-top:auto;margin-bottom:18px;padding:0 2px}
+.playbtn{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:13px;
+  background:linear-gradient(135deg,rgba(255,214,138,.22),rgba(95,216,255,.12));border:1px solid rgba(246,200,106,.55);box-shadow:0 0 22px rgba(246,200,106,.15);transition:.18s}
+.playbtn:hover{box-shadow:0 0 30px rgba(246,200,106,.35);border-color:var(--gold)}
+.playbtn:active{transform:translateY(1px)}
+.playbtn svg{width:26px;height:26px;color:var(--gold2);flex:none;filter:drop-shadow(0 0 6px rgba(246,200,106,.6))}
+.playbtn b{display:block;font-size:15px;letter-spacing:.12em;color:#fff}
+.playbtn small{display:block;font-size:11.5px;color:var(--mut)}
+.playbtn.busy{opacity:.6;pointer-events:none}
+.playstate{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--dim);margin:8px 4px 0}
 
 /* ---------- 主畫面 ---------- */
 main{overflow-y:auto;padding:26px 30px 28px;scroll-behavior:smooth}
@@ -204,6 +215,10 @@ kbd{display:inline-block;font:600 12px var(--hud);color:var(--gold2);border:1px 
       <button data-p="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>中文輸入</button>
       <button data-p="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>紀錄與說明</button>
     </nav>
+    <div class="launchbox">
+      <button class="playbtn" id="btnPlay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span><b>啟動遊戲</b><small id="playSub">開啟 RSI Launcher</small></span></button>
+      <div class="playstate" id="playState"><span class="led"></span><span>Launcher 偵測中…</span></div>
+    </div>
     <div class="side-foot">
       <a id="lnkSite">合併台網站 ↗</a>
       <a id="lnkGuide">新手入門網站 ↗</a>
@@ -573,6 +588,26 @@ addEventListener('drop', async e => {
   catch(err){ alertBox('無法使用這個檔案', esc(err)); }
 });
 
+/* ---------- 啟動遊戲 ---------- */
+function renderPlay(st){
+  const el = $('#playState');
+  if (!st) return;
+  if (st.game) { el.innerHTML = '<span class="led ok"></span><span>遊戲執行中</span>'; $('#playSub').textContent = '切到 RSI Launcher'; }
+  else if (st.running) { el.innerHTML = '<span class="led info"></span><span>RSI Launcher 已開啟</span>'; $('#playSub').textContent = '切到 RSI Launcher'; }
+  else if (st.path) { el.innerHTML = '<span class="led"></span><span>RSI Launcher 未開啟</span>'; $('#playSub').textContent = '開啟 RSI Launcher'; }
+  else { el.innerHTML = '<span class="led warn"></span><span>找不到 RSI Launcher</span>'; $('#playSub').textContent = '開啟 RSI Launcher'; }
+}
+async function refreshPlay(){ try { renderPlay(await STAR.call('goLauncher', S.folders)); } catch(e){} }
+$('#btnPlay').onclick = async () => {
+  const b = $('#btnPlay'); b.classList.add('busy');
+  try {
+    const st = await STAR.call('goLaunch', S.folders);
+    addLog(st.running ? '已切到 RSI Launcher' : '✔ 已開啟 RSI Launcher：' + st.path);
+    toast(st.running ? 'RSI Launcher 已經開著，已切到前面' : '正在開啟 RSI Launcher… 祝飛行愉快 ✦');
+  } catch(e){ addLog('✘ ' + e); alertBox('無法啟動', esc(e)); }
+  finally { b.classList.remove('busy'); setTimeout(refreshPlay, 3000); }
+};
+
 /* ---------- 中文輸入轉換（跟網站的中文字元轉換器一樣） ---------- */
 const charMap = {};
 let hist = [];
@@ -649,6 +684,7 @@ $('#btnHotkey').onclick = () => {
   }, 'gold');
   function onKey(e){
     e.preventDefault(); e.stopPropagation();
+    try { goLog('capture key code=' + e.code + ' keyCode=' + e.keyCode); } catch(_){}
     if (MOD_CODES.test(e.code)) { $('#capShow').textContent = [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift'].filter(Boolean).join('+') + '+…'; return; }
     const vk = e.keyCode;
     if (!vk) return;
@@ -659,6 +695,8 @@ $('#btnHotkey').onclick = () => {
   }
   addEventListener('keydown', onKey, true);
   $('#mask').classList.add('on');
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  window.focus();
 };
 $('#optPin').onchange = e => { goPin(e.target.checked); S.prefs.pin = e.target.checked; savePrefs(); toast(e.target.checked ? '視窗會保持在最上層' : '已取消置頂'); };
 
@@ -677,7 +715,9 @@ $('#optPin').onchange = e => { goPin(e.target.checked); S.prefs.pin = e.target.c
     if (init.pack) addLog('語言包：' + init.pack.path);
     fillFolders(S.prefs.folder); await selectFolder(curFolder());
     goReady();
+    refreshPlay(); setInterval(refreshPlay, 5000);
     if (S.prefs.quick) applyQuick();
+    if (init.selftestLaunch) setTimeout(() => $('#btnPlay').click(), 3000);
     if (init.selftest) setTimeout(() => { $('#btnHotkey').click(); setTimeout(() => { addLog('selftest capShow=' + $('#capShow').textContent); [...$('#dlgBt').children].pop().click(); setTimeout(() => addLog('selftest hk=' + hkLabel()), 500); }, 6000); }, 1500);
     if (init.page) { const b = document.querySelector(`nav button[data-p="${init.page}"]`); if (b) b.click(); }
     checkAuto();

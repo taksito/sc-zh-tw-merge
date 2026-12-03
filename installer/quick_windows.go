@@ -199,21 +199,7 @@ func isTargetWindow(h uintptr) bool {
 	return strings.EqualFold(procName(pid), quickTarget)
 }
 
-func gameRunning() bool {
-	snap, _, _ := pCreateToolhelp32Snap.Call(2, 0) // TH32CS_SNAPPROCESS
-	if snap == ^uintptr(0) {
-		return false
-	}
-	defer pCloseHandle.Call(snap)
-	var e procEntry
-	e.size = uint32(unsafe.Sizeof(e))
-	for r, _, _ := pProcess32FirstW.Call(snap, uintptr(unsafe.Pointer(&e))); r != 0; r, _, _ = pProcess32NextW.Call(snap, uintptr(unsafe.Pointer(&e))) {
-		if strings.EqualFold(syscall.UTF16ToString(e.exe[:]), quickTarget) {
-			return true
-		}
-	}
-	return false
-}
+func gameRunning() bool { return procRunning(quickTarget) }
 
 // 前景是「獨佔全螢幕」的 Direct3D 程式時，Windows 會回報 QUNS_RUNNING_D3D_FULL_SCREEN (3)
 func exclusiveFullscreen() bool {
@@ -265,7 +251,7 @@ func windowMode(h uintptr) string {
 		return gameMode
 	}
 	style, _, _ := pGetWindowLongPtrW.Call(h, ^uintptr(15)) // GWL_STYLE (-16)
-	if style&0x00C00000 == 0x00C00000 { // WS_CAPTION
+	if style&0x00C00000 == 0x00C00000 {                     // WS_CAPTION
 		return "windowed"
 	}
 	return "borderless"
@@ -508,7 +494,9 @@ func createQuick() {
 	send(quickEdit, 0x00D3, 3, m|m<<16) // EM_SETMARGINS
 }
 
-func quickTipText() string { return "✦ 繁星計畫　輸入中文，按 Enter 送到遊戲聊天（Esc 取消）" }
+func quickTipText() string {
+	return "✦ 繁星計畫　輸入中文，按 Enter 送到遊戲聊天（Esc 取消）"
+}
 
 // 把自己的視窗拉到最前面（遊戲在前景時，Windows 預設不讓別的程式搶焦點）
 func forceForeground(h, focus uintptr) {

@@ -176,11 +176,11 @@ type packInfo struct {
 }
 
 type prefs struct {
-	Kind       string `json:"kind"`
-	Folder     string `json:"folder"`
-	Pin        bool   `json:"pin"`
-	Quick      bool   `json:"quick"`
-	Hotkey     hotkey `json:"hotkey"`
+	Kind   string `json:"kind"`
+	Folder string `json:"folder"`
+	Pin    bool   `json:"pin"`
+	Quick  bool   `json:"quick"`
+	Hotkey hotkey `json:"hotkey"`
 }
 
 func prefsPath() string { return filepath.Join(starDir(), "prefs.json") }
@@ -292,7 +292,7 @@ func bindAll(marker string) {
 			}
 		}
 		return map[string]interface{}{
-			"selftest": hasArg("--selftest-hotkey"), "page": page, "version": version, "folders": fs, "prefs": pr, "pack": packInfoOf(starPk), "admin": isAdmin(),
+			"selftest": hasArg("--selftest-hotkey"), "selftestLaunch": hasArg("--selftest-launch"), "page": page, "version": version, "folders": fs, "prefs": pr, "pack": packInfoOf(starPk), "admin": isAdmin(),
 		}
 	})
 	wv.Bind("goSavePrefs", func(p prefs) {
@@ -402,6 +402,12 @@ func bindAll(marker string) {
 		job(id, func() (interface{}, error) { return translateEN(text) })
 	})
 	wv.Bind("goDict", func() string { return decodeTxt })
+	wv.Bind("goLauncher", func(id int, folders []string) {
+		job(id, func() (interface{}, error) { return launcherStatus(folders), nil })
+	})
+	wv.Bind("goLaunch", func(id int, folders []string) {
+		job(id, func() (interface{}, error) { return openLauncher(folders) })
+	})
 	wv.Bind("goQuick", func(on bool, k hotkey) bool { return setQuick(on, k) })
 	wv.Bind("goLog", func(s string) { log.Println(s) })
 	wv.Bind("goCopy", func(text string) bool { return setClipboard(text) })

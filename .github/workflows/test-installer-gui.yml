@@ -125,6 +125,17 @@ jobs:
           Start-Sleep 2
           Get-Content "$env:LOCALAPPDATA\StarProject\webview.log" -ErrorAction SilentlyContinue | Select-String 'selftest|快速鍵|已送到' | ForEach-Object { Note "webview.log: $_" }
           Remove-Item "$env:LOCALAPPDATA\StarProject\prefs.json" -ErrorAction SilentlyContinue
+          # ── 啟動遊戲：放一個假的 RSI Launcher（其實是記事本），自動按「啟動遊戲」──
+          $rl = 'C:\Program Files\Roberts Space Industries\RSI Launcher'
+          New-Item -ItemType Directory -Force -Path $rl | Out-Null
+          Copy-Item "$env:WINDIR\System32\notepad.exe" "$rl\RSI Launcher.exe"
+          $s = Start-Process -FilePath .\SC-zhTW-Installer.exe -ArgumentList '--selftest-launch' -PassThru
+          Start-Sleep -Seconds 9; Shot 'l1-launch'
+          Note "RSI Launcher 執行中：$([bool](Get-Process -Name 'RSI Launcher' -ErrorAction SilentlyContinue))"
+          Start-Sleep 5; Shot 'l2-launch-state'
+          Stop-Process -Id $s.Id -ErrorAction SilentlyContinue
+          Get-Process -Name 'RSI Launcher' -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep 2
           # ── 傳統介面 ──
           $p = Start-Process -FilePath .\SC-zhTW-Installer.exe -ArgumentList '--classic' -PassThru
           Start-Sleep -Seconds 6; Shot '1-open'
