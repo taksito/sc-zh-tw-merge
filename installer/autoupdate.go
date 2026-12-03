@@ -36,7 +36,7 @@ func httpGet(url string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", appName+"/"+version)
+	req.Header.Set("User-Agent", "StarProject/"+version)
 	resp, err := httpClient.Do(req)
 	if err != nil {
 		return nil, fmt.Errorf("連不上 GitHub：%v", err)

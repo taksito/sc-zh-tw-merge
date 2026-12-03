@@ -215,6 +215,8 @@ var (
 	curPack                                                           *pack
 )
 
+var classicNote string
+
 func s(x int) uintptr { return uintptr(x) * dpi / 96 }
 
 func send(h uintptr, m uint32, w, l uintptr) uintptr {
@@ -417,30 +419,14 @@ func doOpenBackup() {
 }
 
 func browseFolder() {
-	buf := make([]uint16, 260)
-	bi := browseInfo{hwndOwner: hMain, pszDisplayName: &buf[0], lpszTitle: u16("選擇 Star Citizen 的 LIVE 資料夾（或 StarCitizen 資料夾）"), ulFlags: 0x0001 | 0x0040}
-	pidl, _, _ := pSHBrowseForFolderW.Call(uintptr(unsafe.Pointer(&bi)))
-	if pidl == 0 {
-		return
+	if p := pickFolder(hMain); p != "" {
+		useFolderPath(p)
 	}
-	path := make([]uint16, 1024)
-	pSHGetPathFromIDListW.Call(pidl, uintptr(unsafe.Pointer(&path[0])))
-	pCoTaskMemFree.Call(pidl)
-	useFolderPath(syscall.UTF16ToString(path))
 }
 
 func browsePack() {
-	filter := utf16z("語言包 (*.zip; *.ini; *.txt)", "*.zip;*.ini;*.txt", "所有檔案", "*.*")
-	file := make([]uint16, 1024)
-	init := ""
-	if home, err := os.UserHomeDir(); err == nil {
-		init = filepath.Join(home, "Downloads")
-	}
-	ofn := openFileName{hwndOwner: hMain, lpstrFilter: &filter[0], nFilterIndex: 1, lpstrFile: &file[0], nMaxFile: uint32(len(file)),
-		lpstrInitialDir: u16(init), lpstrTitle: u16("選擇語言包（從網站下載的 zip 或 global.ini）"), flags: 0x1000 | 0x0800 | 0x00080000}
-	ofn.lStructSize = uint32(unsafe.Sizeof(ofn))
-	if r, _, _ := pGetOpenFileNameW.Call(uintptr(unsafe.Pointer(&ofn))); r != 0 {
-		usePackPath(syscall.UTF16ToString(file))
+	if p := pickPackFile(hMain); p != "" {
+		usePackPath(p)
 	}
 }
 
@@ -498,7 +484,10 @@ func buildUI() {
 	hLog = control("EDIT", "", esMultiline|esAutoVScroll|esReadOnly|wsVScroll|wsTabStop, wsExClient, 16, 314, 568, 170, idLog)
 	control("STATIC", "安裝前請先關閉遊戲。可以把下載的 zip 或遊戲資料夾直接拖進這個視窗。", 0, 0, 16, 494, 568, 20, 0)
 
-	logLine(appName + " v" + version)
+	logLine(appName + " v" + version + "（傳統介面）")
+	if classicNote != "" {
+		logLine(classicNote)
+	}
 	logLine("正在尋找 Star Citizen…")
 	folders = findGameFolders()
 	if len(folders) == 0 {
@@ -660,7 +649,8 @@ func enableVisualStyles() {
 	pInitCommonControlsEx.Call(uintptr(unsafe.Pointer(&icc)))
 }
 
-func main() {
+// 傳統介面（沒有 WebView2 時使用，或用 --classic 開啟）
+func classicMain() {
 	// 高解析度螢幕不要模糊
 	if pSetProcessDpiAwareCtx.Find() == nil {
 		pSetProcessDpiAwareCtx.Call(^uintptr(1)) // DPI_AWARENESS_CONTEXT_SYSTEM_AWARE (-2)
@@ -699,7 +689,7 @@ func main() {
 	if int(sh) < int(h) {
 		y = 0
 	}
-	hwnd, _, _ := pCreateWindowExW.Call(wsExAccept, uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16(appName+" v"+version))),
+	hwnd, _, _ := pCreateWindowExW.Call(wsExAccept, uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16(appName+" v"+version+"（傳統介面）"))),
 		style, x, y, w, h, 0, 0, hInst, 0)
 	if hwnd == 0 {
 		return

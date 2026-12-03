@@ -17,7 +17,9 @@ jobs:
           go-version: '1.22'
       - name: 編譯
         working-directory: installer
-        run: go build -trimpath -ldflags "-s -w -H=windowsgui" -o ..\SC-zhTW-Installer.exe .
+        run: |
+          go mod tidy
+          go build -trimpath -ldflags "-s -w -H=windowsgui" -o ..\SC-zhTW-Installer.exe .
       - name: 建立假的遊戲資料夾與語言包
         shell: pwsh
         run: |
@@ -59,7 +61,7 @@ jobs:
             public static void Click(IntPtr h) { PostMessageW(h, 0x00F5, IntPtr.Zero, IntPtr.Zero); }
           }
           "@
-          $title = 'SC 繁中語言包安裝器'
+          $title = '繁星計畫'
           function DlgButton($ids) {
             for ($i = 0; $i -lt 20; $i++) {
               $d = [W]::FindWindowW('#32770', $title)
@@ -71,7 +73,23 @@ jobs:
             Note "找不到對話框按鈕 $ids"; return [IntPtr]::Zero
           }
           $live = 'C:\Program Files\Roberts Space Industries\StarCitizen\LIVE'
-          $p = Start-Process -FilePath .\SC-zhTW-Installer.exe -PassThru
+          # ── 繁星計畫新介面（WebView2）──
+          $wv = Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}' -ErrorAction SilentlyContinue
+          Note "WebView2 Runtime：$($wv.pv)"
+          $s = Start-Process -FilePath .\SC-zhTW-Installer.exe -PassThru
+          Start-Sleep -Seconds 20; Shot 'a1-star-home'
+          Note "新介面視窗：$([W]::FindWindowW('webview', [NullString]::Value))  傳統視窗：$([W]::FindWindowW('SCzhTWInstaller', [NullString]::Value))"
+          Get-Content "$env:LOCALAPPDATA\StarProject\webview.log" -ErrorAction SilentlyContinue | ForEach-Object { Note "webview.log: $_" }
+          Stop-Process -Id $s.Id -ErrorAction SilentlyContinue; Start-Sleep 2
+          $s = Start-Process -FilePath .\SC-zhTW-Installer.exe -ArgumentList '--page=chat' -PassThru
+          Start-Sleep -Seconds 12; Shot 'a2-star-chat'
+          [System.Windows.Forms.SendKeys]::SendWait('有人要一起跑貨嗎 Area18')
+          Start-Sleep 1; [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+          Start-Sleep 6; Shot 'a3-star-chat-done'
+          Note "剪貼簿：$(Get-Clipboard)"
+          Stop-Process -Id $s.Id -ErrorAction SilentlyContinue; Start-Sleep 2
+          # ── 傳統介面 ──
+          $p = Start-Process -FilePath .\SC-zhTW-Installer.exe -ArgumentList '--classic' -PassThru
           Start-Sleep -Seconds 6; Shot '1-open'
           if ($p.HasExited) { Note "程式已結束，代碼 $($p.ExitCode)"; exit 0 }
           $main = [W]::FindWindowW('SCzhTWInstaller', [NullString]::Value)
