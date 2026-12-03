@@ -432,6 +432,8 @@ func bindAll(marker string) {
 			target = live
 		case "site":
 			target = "https://taksito.github.io/sc-zh-tw-merge/"
+		case "source":
+			target = "https://github.com/taksito/sc-zh-tw-merge/tree/main/installer"
 		case "guide":
 			target = "https://taksito.github.io/sc-tw/"
 		default:

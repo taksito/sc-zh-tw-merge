@@ -63,23 +63,32 @@
    ```
 5. 重新啟動遊戲。想變回英文：改成 `g_language = english`
 
-## 一鍵安裝到遊戲（Windows）
+## 繁星計畫（Windows 安裝器）
 
-下載 [`download/SC-zhTW-Installer.exe`](https://taksito.github.io/sc-zh-tw-merge/download/SC-zhTW-Installer.exe) 後雙擊，會打開安裝視窗（可選遊戲資料夾、語言包，也能把 zip 拖進視窗）：
+下載 [`download/SC-zhTW-Installer.exe`](https://taksito.github.io/sc-zh-tw-merge/download/SC-zhTW-Installer.exe) 後雙擊。
 
-1. 自動找語言包：拖曳到程式上的檔案 → 程式旁邊 → 「下載」資料夾裡最新的 `global*.zip` / `global.ini`
-2. 自動找遊戲：讀 RSI 啟動器紀錄＋各磁碟常見安裝位置，LIVE 優先；找不到可手動輸入
-3. 確認後寫入 `LIVE\Data\Localization\chinese_(traditional)\global.ini`（UTF-8 with BOM），並把 `user.cfg` 的 `g_language` 設為 `chinese_(traditional)`（其他設定保留）
-4. 舊的 `global.ini`、`user.cfg` 先備份到 `LIVE\語言包備份\日期時間\`
+- **語言包**：一鍵更新到每天自動產生的最新版（雙語版／全繁中版）；也能安裝網頁合併台做的 zip（可直接拖進視窗）、切回英文。寫入 `LIVE\Data\Localization\chinese_(traditional)\global.ini` 並設定 `user.cfg`，舊檔備份到 `LIVE\語言包備份\日期時間\`。
+- **中文輸入**：跟網站的中文字元轉換器一樣，把中文轉成遊戲聊天用的代碼，可附英文翻譯並複製。
+- **遊戲內快速輸入**（預設關閉）：Star Citizen 在前景時按快速鍵（預設 `\`，可自訂）叫出輸入框，打中文按 Enter，自動開聊天框、貼上、送出。偵測到獨佔全螢幕時不啟動。
+- **啟動遊戲**：開啟 RSI Launcher（已開著就切到前面）。
+- 電腦沒有 WebView2 時自動改用傳統介面（`--classic` 也可以強制使用）。設定與紀錄在 `%LOCALAPPDATA%\StarProject`。
 
-已經安裝過中文時（`user.cfg` 的 `g_language` 是 `chinese_(traditional)`），會先問要做哪一件事：
+### 程式碼公開與防毒誤判
 
-- **更新中文化**：照上面步驟寫入新的語言包
-- **移除中文化（變回英文）**：備份 `user.cfg` 後只把 `g_language` 改成 `english`，中文 `global.ini` 保留，之後可隨時再換回中文
+原始碼全部在 [`installer/`](installer/)（Go）：
 
-原始碼在 `installer/`（Go，只用標準函式庫與 Windows 內建視窗元件）：`core.go` 是共用邏輯、`gui_windows.go` 是視窗介面。修改後 `.github/workflows/build-installer.yml` 會自動重新編譯；`test-installer-gui.yml` 可在 Windows 上實際按安裝／移除並截圖。
+| 檔案 | 內容 |
+|---|---|
+| `core.go` | 找遊戲、讀語言包、安裝／移除、備份 |
+| `autoupdate.go` | 下載自動更新版並核對 SHA-256 |
+| `star_windows.go`、`ui/index.html` | 新介面（WebView2） |
+| `quick_windows.go` | 遊戲內快速輸入 |
+| `launcher_windows.go` | 開啟 RSI Launcher |
+| `gui_windows.go` | 傳統介面 |
 
-權限不足（遊戲裝在 Program Files）時，安裝器會詢問是否以系統管理員身分重新開啟。
+`download/SC-zhTW-Installer.exe` 由 [`.github/workflows/build-installer.yml`](.github/workflows/build-installer.yml) 在 GitHub Actions 上直接從原始碼編譯並提交，同時產生 `download/SC-zhTW-Installer.exe.sha256`，可和 VirusTotal 上的 SHA-256 比對。`test-installer-gui.yml` 會在 Windows 上實際操作（安裝、移除、自動更新、快速輸入、啟動 Launcher）並截圖。
+
+少數防毒（例如 VirusTotal 上的 ML／AI 靜態判定）可能標成「可疑」，原因是程式用到這些也常被惡意程式使用的功能：低階鍵盤監聽（快速輸入的快速鍵，只在 Star Citizen 在前景時處理那一個鍵，不記錄按鍵）、模擬按鍵與剪貼簿（貼上聊天）、從記憶體載入 WebView2Loader.dll（go-webview2 套件的做法）、要求系統管理員權限（寫入 Program Files），以及沒有付費數位簽章。程式不讀取或修改遊戲、不上傳資料；只連到 GitHub（語言包）與 Google 翻譯（按翻譯時）。
 
 ## 自動更新
 

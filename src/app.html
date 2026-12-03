@@ -166,6 +166,10 @@ nav.cats .none{font-size:13px;color:var(--ok);padding:4px 10px 6px}
 .btn{display:inline-block;text-decoration:none;font-weight:500;border:1px solid var(--accent);color:var(--accent);background:var(--panel);border-radius:4px}
 .btn:hover{background:var(--accent-soft)}
 .qstat{font-size:12.5px!important;word-break:break-all}
+.avnote{margin-top:10px;font-size:13px}
+.avnote p,.avnote li{color:var(--muted);line-height:1.65}
+.avnote ul{margin:6px 0 8px 1.2em;padding:0}
+.avnote code{font-size:11.5px;word-break:break-all}
 .adv{border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
 .adv>summary{padding:14px 16px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;cursor:pointer;color:var(--fg);font-weight:400}
 .adv>summary .muted{font-size:13px}
@@ -241,7 +245,26 @@ nav.cats .grp{font-size:11.5px;letter-spacing:.06em;color:var(--muted);padding:1
       <h2>下載安裝器「繁星計畫」</h2>
       <p>Windows 用。自動找到 StarCitizen\LIVE，放入語言包並備份舊檔；也能一鍵自動更新，還內建遊戲聊天用的中文輸入轉換。</p>
       <a class="btn big" id="qExe" href="https://taksito.github.io/sc-zh-tw-merge/download/SC-zhTW-Installer.exe" target="_blank" rel="noopener">下載 繁星計畫（SC-zhTW-Installer.exe）</a>
-      <p class="qstat">只需下載一次。關閉遊戲後執行，會自動抓「下載」資料夾裡最新的 zip。已安裝過中文時，可選「更新中文化」或「移除中文化（變回英文）」。</p>
+      <p class="qstat">只需下載一次。可以按「一鍵更新」直接裝最新版，也能安裝上面下載的 zip、切回英文、開啟 RSI Launcher。</p>
+      <details class="avnote">
+        <summary>防毒軟體或 VirusTotal 說它可疑？</summary>
+        <p>繁星計畫<b>沒有惡意程式</b>，但少數防毒會用「行為特徵」猜測而誤判（例如 VirusTotal 上 70 多家裡有 2～3 家顯示 ML／AI 判定「可疑」）。原因是它剛好用到幾個也常被惡意程式使用的功能：</p>
+        <ul>
+          <li><b>鍵盤監聽</b>：遊戲內快速輸入要偵測快速鍵（只在 Star Citizen 在前景時處理那一個鍵，不記錄任何按鍵）。</li>
+          <li><b>模擬按鍵、使用剪貼簿</b>：把轉碼後的文字貼進遊戲聊天框並送出。</li>
+          <li><b>從記憶體載入元件</b>：新介面用的 Microsoft WebView2 載入元件包在程式裡。</li>
+          <li><b>要求系統管理員權限</b>：遊戲裝在 Program Files 時才需要，用來寫入語言包。</li>
+          <li><b>沒有付費的數位簽章</b>：個人製作的程式通常沒有。</li>
+        </ul>
+        <p>程式不會讀取或修改遊戲本身、不會上傳任何資料；只會連到 GitHub（下載語言包）和 Google 翻譯（你按翻譯時）。</p>
+        <p><b>程式碼完全公開</b>，可以自己檢查：</p>
+        <ul>
+          <li>原始碼：<a href="https://github.com/taksito/sc-zh-tw-merge/tree/main/installer" target="_blank" rel="noopener">github.com/taksito/sc-zh-tw-merge/installer</a></li>
+          <li>exe 由 GitHub Actions 直接從原始碼編譯，不經過個人電腦：<a href="https://github.com/taksito/sc-zh-tw-merge/actions/workflows/build-installer.yml" target="_blank" rel="noopener">編譯紀錄</a></li>
+          <li>目前檔案的 SHA-256（可和 VirusTotal 上的比對）：<code id="exeSha">讀取中…</code></li>
+        </ul>
+        <p class="muted">不放心的話，也可以只用網頁合併台下載 zip，照下方「手動安裝步驟」自己放檔案，完全不用執行程式。</p>
+      </details>
     </div>
   </section>
 
@@ -1275,6 +1298,8 @@ async function makeZip(text, name){
   zip.file('安裝說明.txt', INSTALL_TXT);
   offer(name, await zip.generateAsync({type:'blob', compression:'DEFLATE', compressionOptions:{level:6}}));
 }
+// 安裝器的 SHA-256（GitHub Actions 編譯時一起產生）
+fetch('download/SC-zhTW-Installer.exe.sha256', {cache: 'no-store'}).then(r => r.ok ? r.text() : '').then(t => { const el = document.getElementById('exeSha'); if (el) el.textContent = (t.trim().split(/\s+/)[0] || '（暫時讀不到）').toLowerCase(); }).catch(() => {});
 // 給 GitHub Actions 每天產生「自動更新版」用（tools/build_packs.js）
 window.SCZH = { ready: () => !!(result && result.entries.length > 1000), buildOutput: () => buildOutput(), buildPureOutput: () => buildPureOutput(), installTxt: () => INSTALL_TXT };
 $('#pZip').onclick = async () => { toast('正在產生全繁中版…'); await tick(); await makeZip(buildPureOutput(), 'global_zh-TW_pure' + SUFFIX + '.zip'); };

@@ -354,6 +354,7 @@ kbd{display:inline-block;font:600 12px var(--hud);color:var(--gold2);border:1px 
         <h3>ABOUT <i>關於繁星計畫</i></h3>
         <p>繁星計畫是 Star Citizen 的台灣繁體中文語言包與工具：自動更新語言包、手動安裝網頁合併台做的客製版本，以及遊戲聊天用的中文輸入轉換。</p>
         <p>安裝時會把 <code>global.ini</code> 放到 <code>Data\Localization\chinese_(traditional)</code>，並設定 <code>user.cfg</code>；舊檔案都會備份到遊戲資料夾裡的「語言包備份」。</p>
+        <p>程式碼完全公開，exe 由 GitHub Actions 直接從原始碼編譯。少數防毒會因為鍵盤監聽（快速輸入）、模擬按鍵等功能誤判為可疑，說明請見網站。<a id="lnkSrc">原始碼 ↗</a></p>
         <p>本工具為玩家自製，與 Cloud Imperium Games 無關。<a id="lnkSite2">合併台網站 ↗</a></p>
       </div>
     </section>
@@ -570,6 +571,7 @@ $('#btnBackup').onclick = () => goOpen('backup', curFolder()).catch(e => alertBo
 $('#btnGameDir').onclick = () => goOpen('folder', curFolder()).catch(e => alertBox('開啟遊戲資料夾', esc(e)));
 $('#lnkSite').onclick = $('#lnkSite2').onclick = () => goOpen('site', '');
 $('#lnkGuide').onclick = () => goOpen('guide', '');
+$('#lnkSrc').onclick = () => goOpen('source', '');
 $('#lnkClassic').onclick = async () => { if (await confirmBox('切換到傳統介面？', '會關閉這個視窗，改開舊版的傳統介面（功能相同）。')) goClassic(); };
 
 /* 拖放檔案 */
