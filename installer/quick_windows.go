@@ -1,6 +1,6 @@
 //go:build windows
 
-// 遊戲內快速輸入：在 Star Citizen 裡按 Ctrl+Enter 叫出輸入框，打中文按 Enter
+// 遊戲內快速輸入：在 Star Citizen 裡按快速鍵（預設 Insert）叫出輸入框，打中文按 Enter
 // → 轉碼（不加翻譯，送出比較快） → 切回遊戲 → 按 Enter 開聊天框 → Ctrl+V 貼上 → Enter 送出。
 package main
 
@@ -299,36 +299,87 @@ func watchGame() {
 
 // ---------- 鍵盤鉤子 ----------
 
-var hookCB = syscall.NewCallback(func(code int, wParam uintptr, lParam *kbdLL) uintptr {
-	if code == 0 && (wParam == 0x0100 || wParam == 0x0104) && lParam.vk == 0x0D && lParam.extra != injectMark { // WM_KEYDOWN／WM_SYSKEYDOWN、Enter
-		injected := lParam.flags&0x10 != 0
-		if !injected || quickTest {
-			if s, _, _ := pGetAsyncKeyState.Call(0x11); s&0x8000 != 0 { // Ctrl
-				fg, _, _ := pGetForegroundWindow.Call()
-				if isTargetWindow(fg) {
-					if exclusiveFullscreen() { // 獨佔全螢幕：不叫出輸入框，按鍵照常交給遊戲
-						quickMu.Lock()
-						gameMode = "fullscreen"
-						warn := time.Since(lastFullWarn) > 10*time.Second
-						if warn {
-							lastFullWarn = time.Now()
-						}
-						quickMu.Unlock()
-						if warn {
-							evalJS("STAR.fullWarn")
-						}
-						r, _, _ := pCallNextHookEx.Call(0, uintptr(code), wParam, uintptr(unsafe.Pointer(lParam)))
-						return r
-					}
-					quickGame = fg
-					pPostMessageW.Call(quickPopup, wmQuickShow, 0, 0)
-					return 1 // 吃掉這次 Ctrl+Enter，遊戲收不到
-				}
-			}
-		}
+// 快速鍵：預設 Insert（Ctrl 在遊戲裡是蹲下，不適合）；可在介面自訂
+type hotkey struct {
+	VK    uint32 `json:"vk"`
+	Ctrl  bool   `json:"ctrl"`
+	Alt   bool   `json:"alt"`
+	Shift bool   `json:"shift"`
+	Label string `json:"label"`
+}
+
+var (
+	quickKey    = hotkey{VK: 0x2D, Label: "Insert"}
+	swallowUpVK uint32
+)
+
+func isModVK(vk uint32) bool {
+	switch vk {
+	case 0x10, 0x11, 0x12, 0xA0, 0xA1, 0xA2, 0xA3, 0xA4, 0xA5:
+		return true
 	}
-	r, _, _ := pCallNextHookEx.Call(0, uintptr(code), wParam, uintptr(unsafe.Pointer(lParam)))
-	return r
+	return false
+}
+
+func keyDown(vk uintptr) bool { s, _, _ := pGetAsyncKeyState.Call(vk); return s&0x8000 != 0 }
+
+// 組合鍵要剛好符合：要的修飾鍵有按、不要的沒按
+func modsMatch(k hotkey) bool {
+	if isModVK(k.VK) {
+		return true
+	}
+	return keyDown(0x11) == k.Ctrl && keyDown(0x12) == k.Alt && keyDown(0x10) == k.Shift
+}
+
+var hookCB = syscall.NewCallback(func(code int, wParam uintptr, lParam *kbdLL) uintptr {
+	next := func() uintptr {
+		r, _, _ := pCallNextHookEx.Call(0, uintptr(code), wParam, uintptr(unsafe.Pointer(lParam)))
+		return r
+	}
+	if code != 0 || lParam.extra == injectMark {
+		return next()
+	}
+	quickMu.Lock()
+	k := quickKey
+	quickMu.Unlock()
+	down := wParam == 0x0100 || wParam == 0x0104 // WM_KEYDOWN／WM_SYSKEYDOWN
+	up := wParam == 0x0101 || wParam == 0x0105
+	if up && swallowUpVK != 0 && lParam.vk == swallowUpVK { // 按下時吃掉了，放開也一起吃掉
+		swallowUpVK = 0
+		return 1
+	}
+	if !down || lParam.vk != k.VK {
+		return next()
+	}
+	if lParam.flags&0x10 != 0 && !quickTest { // 別的程式模擬的按鍵不理
+		return next()
+	}
+	if !modsMatch(k) {
+		return next()
+	}
+	fg, _, _ := pGetForegroundWindow.Call()
+	if !isTargetWindow(fg) {
+		return next()
+	}
+	if exclusiveFullscreen() { // 獨佔全螢幕：不叫出輸入框，按鍵照常交給遊戲
+		quickMu.Lock()
+		gameMode = "fullscreen"
+		warn := time.Since(lastFullWarn) > 10*time.Second
+		if warn {
+			lastFullWarn = time.Now()
+		}
+		quickMu.Unlock()
+		if warn {
+			evalJS("STAR.fullWarn")
+		}
+		return next()
+	}
+	swallowUpVK = k.VK
+	if v, _, _ := pIsWindowVisible.Call(quickPopup); v == 0 { // 按住不放的連發不要重複叫出
+		quickGame = fg
+		pPostMessageW.Call(quickPopup, wmQuickShow, 0, 0)
+	}
+	return 1 // 吃掉快速鍵，遊戲收不到
 })
 
 func startHook() {
@@ -365,9 +416,12 @@ func stopHook() {
 	}
 }
 
-func setQuick(on bool) bool {
+func setQuick(on bool, k hotkey) bool {
 	quickMu.Lock()
 	quickOn = on
+	if k.VK != 0 {
+		quickKey = k
+	}
 	quickMu.Unlock()
 	if on {
 		if quickPopup == 0 {

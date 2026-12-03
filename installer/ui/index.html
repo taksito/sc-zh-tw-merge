@@ -160,6 +160,8 @@ kbd{display:inline-block;font:600 12px var(--hud);color:var(--gold2);border:1px 
 .qopts{display:flex;flex-direction:column;gap:10px}
 .quick.live{box-shadow:0 0 0 1px rgba(94,230,168,.35),0 10px 30px rgba(0,0,0,.35)}
 
+.capture{font-size:26px;letter-spacing:.06em;color:var(--gold2);text-align:center;padding:18px 0 6px;min-height:64px}
+
 /* 紀錄 */
 .log{font:12.5px/1.6 var(--mono);color:#b9c6de;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:12px;padding:12px 14px;height:320px;overflow-y:auto;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
 .log .ok{color:var(--ok)}.log .err{color:var(--err)}.log .sec{color:var(--gold)}.log .t{color:var(--dim)}
@@ -298,12 +300,13 @@ kbd{display:inline-block;font:600 12px var(--hud);color:var(--gold2);border:1px 
         <h3>IN-GAME <i>遊戲內快速輸入</i><span class="gstate" id="gState"><span class="led"></span><span>偵測中…</span></span></h3>
         <div class="qrow">
           <div class="qsteps">
-            <div><kbd>Ctrl</kbd>+<kbd>Enter</kbd><span>在遊戲裡叫出輸入框</span></div>
+            <div><span id="hkShow"><kbd>Insert</kbd></span><span>在遊戲裡叫出輸入框</span></div>
             <div><b>打中文</b><span>注音、倉頡都可以</span></div>
             <div><kbd>Enter</kbd><span>自動開聊天框、貼上、送出（只送中文轉碼，不加翻譯）</span></div>
           </div>
           <div class="qopts">
             <label class="sw"><input type="checkbox" id="optQuick"><i></i>開啟遊戲內快速輸入</label>
+            <button class="btn" id="btnHotkey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>設定快速鍵</button>
           </div>
         </div>
         <p class="hint">遊戲要用「無邊框視窗」或「視窗」模式，偵測到「全螢幕」時不會啟動；繁星計畫要保持開著（可以縮小）。遊戲若以系統管理員身分執行，繁星計畫也要用管理員身分開。只模擬按鍵與貼上，不讀取或修改遊戲。</p>
@@ -609,11 +612,54 @@ $('#cTrans').onclick = async () => {
 $('#chatIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ($('#optEnter').checked ? $('#cTrans') : $('#cCopy')).click(); } });
 async function applyQuick(){
   S.prefs.quick = $('#optQuick').checked; savePrefs();
-  const ok = await goQuick(S.prefs.quick);
+  const ok = await goQuick(S.prefs.quick, hk());
   if (S.prefs.quick && !ok) { addLog('✘ 無法開啟遊戲內快速輸入（鍵盤監聽失敗）'); toast('無法開啟遊戲內快速輸入'); }
   renderGame();
 }
-$('#optQuick').onchange = async () => { await applyQuick(); if (S.prefs.quick) { addLog('遊戲內快速輸入：已開啟（在遊戲裡按 Ctrl+Enter）'); toast('已開啟：在遊戲裡按 Ctrl+Enter'); } else addLog('遊戲內快速輸入：已關閉'); };
+$('#optQuick').onchange = async () => { await applyQuick(); if (S.prefs.quick) { addLog(`遊戲內快速輸入：已開啟（在遊戲裡按 ${hkLabel()}）`); toast(`已開啟：在遊戲裡按 ${hkLabel()}`); } else addLog('遊戲內快速輸入：已關閉'); };
+
+/* 快速鍵設定 */
+const DEFAULT_HK = {vk: 0x2D, ctrl: false, alt: false, shift: false, label: 'Insert'};
+const hk = () => (S.prefs.hotkey && S.prefs.hotkey.vk) ? S.prefs.hotkey : DEFAULT_HK;
+function hkLabel(k){ k = k || hk(); return [k.ctrl && 'Ctrl', k.alt && 'Alt', k.shift && 'Shift', k.label].filter(Boolean).join('+'); }
+function renderHk(){ $('#hkShow').innerHTML = hkLabel().split('+').map(x => `<kbd>${esc(x)}</kbd>`).join('+'); }
+const CODE_NAME = {Backquote: '`', Minus: '-', Equal: '=', BracketLeft: '[', BracketRight: ']', Backslash: '\\', Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/', PageUp: 'PgUp', PageDown: 'PgDn', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', NumpadEnter: 'Num Enter', ScrollLock: 'Scroll Lock', Pause: 'Pause', ContextMenu: 'Menu'};
+function keyName(e){
+  if (CODE_NAME[e.code]) return CODE_NAME[e.code];
+  if (/^Key[A-Z]$/.test(e.code)) return e.code.slice(3);
+  if (/^Digit\d$/.test(e.code)) return e.code.slice(5);
+  if (/^Numpad/.test(e.code)) return 'Num ' + e.code.slice(6).replace('Decimal', '.').replace('Add', '+').replace('Subtract', '-').replace('Multiply', '*').replace('Divide', '/');
+  return e.code || e.key;
+}
+const MOD_CODES = /^(Shift|Control|Alt|Meta)(Left|Right)$/;
+function isTypingKey(vk){ return (vk >= 0x30 && vk <= 0x39) || (vk >= 0x41 && vk <= 0x5A) || [0x20, 0x0D, 0x08, 0x09, 0x1B].includes(vk) || (vk >= 0xBA && vk <= 0xC0) || (vk >= 0xDB && vk <= 0xDF); }
+$('#btnHotkey').onclick = () => {
+  $('#dlgT').textContent = '設定遊戲內快速鍵';
+  $('#dlgB').innerHTML = '<div class="capture" id="capShow">請按下想用的按鍵…</div><p class="hint" style="text-align:center">建議用 Insert、Home、Pause、F 鍵這類打字用不到的鍵。可以加 Alt 或 Shift 組合；Ctrl 在遊戲裡是蹲下，盡量不要用。</p>';
+  const bt = $('#dlgBt'); bt.innerHTML = '';
+  let picked = null;
+  const close = () => { removeEventListener('keydown', onKey, true); $('#mask').classList.remove('on'); };
+  const mk = (label, fn, cls) => { const b = document.createElement('button'); b.className = 'btn ' + (cls||''); b.textContent = label; b.onclick = fn; b.tabIndex = -1; bt.appendChild(b); return b; };
+  mk('還原預設（Insert）', () => { picked = Object.assign({}, DEFAULT_HK); $('#capShow').textContent = 'Insert'; });
+  mk('取消', close);
+  const ok = mk('使用這個鍵', async () => {
+    if (!picked) return;
+    close(); S.prefs.hotkey = picked; savePrefs(); renderHk(); await applyQuick();
+    addLog('快速鍵改成 ' + hkLabel()); toast('快速鍵：' + hkLabel());
+  }, 'gold');
+  function onKey(e){
+    e.preventDefault(); e.stopPropagation();
+    if (MOD_CODES.test(e.code)) { $('#capShow').textContent = [e.ctrlKey && 'Ctrl', e.altKey && 'Alt', e.shiftKey && 'Shift'].filter(Boolean).join('+') + '+…'; return; }
+    const vk = e.keyCode;
+    if (!vk) return;
+    const k = {vk, ctrl: e.ctrlKey, alt: e.altKey, shift: e.shiftKey, label: keyName(e)};
+    if (isTypingKey(vk) && !k.ctrl && !k.alt) { picked = null; $('#capShow').innerHTML = `<span style="color:var(--err)">${esc(hkLabel(k))} 打字時會用到，請換一個</span>`; return; }
+    picked = k;
+    $('#capShow').innerHTML = esc(hkLabel(k)) + (k.ctrl ? '<div class="hint" style="color:var(--warn)">含 Ctrl：按下時角色可能會蹲下</div>' : '');
+  }
+  addEventListener('keydown', onKey, true);
+  $('#mask').classList.add('on');
+};
 $('#optPin').onchange = e => { goPin(e.target.checked); S.prefs.pin = e.target.checked; savePrefs(); toast(e.target.checked ? '視窗會保持在最上層' : '已取消置頂'); };
 
 /* ---------- 啟動 ---------- */
@@ -625,7 +671,7 @@ $('#optPin').onchange = e => { goPin(e.target.checked); S.prefs.pin = e.target.c
     S.folders = init.folders || []; S.prefs = Object.assign(S.prefs, init.prefs || {}); if (!KIND[S.prefs.kind]) S.prefs.kind = 'bi';
     S.pack = init.pack; renderPack(); renderKind();
     $('#optPin').checked = !!S.prefs.pin;
-    $('#optQuick').checked = !!S.prefs.quick;
+    $('#optQuick').checked = !!S.prefs.quick; renderHk();
     addLog('繁星計畫 v' + init.version + ' 啟動');
     addLog(S.folders.length ? `找到 ${S.folders.length} 個遊戲資料夾` : '沒有自動找到遊戲資料夾，請按「瀏覽…」選擇 StarCitizen\\LIVE');
     if (init.pack) addLog('語言包：' + init.pack.path);

@@ -180,6 +180,7 @@ type prefs struct {
 	Folder     string `json:"folder"`
 	Pin        bool   `json:"pin"`
 	Quick      bool   `json:"quick"`
+	Hotkey     hotkey `json:"hotkey"`
 }
 
 func prefsPath() string { return filepath.Join(starDir(), "prefs.json") }
@@ -401,7 +402,7 @@ func bindAll(marker string) {
 		job(id, func() (interface{}, error) { return translateEN(text) })
 	})
 	wv.Bind("goDict", func() string { return decodeTxt })
-	wv.Bind("goQuick", func(on bool) bool { return setQuick(on) })
+	wv.Bind("goQuick", func(on bool, k hotkey) bool { return setQuick(on, k) })
 	wv.Bind("goLog", func(s string) { log.Println(s) })
 	wv.Bind("goCopy", func(text string) bool { return setClipboard(text) })
 	wv.Bind("goPin", func(on bool) { setTopmost(on) })
