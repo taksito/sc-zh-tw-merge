@@ -543,6 +543,13 @@ function addHist(src, out){
   $('#hist').innerHTML = hist.map((h, i) => `<div data-i="${i}" title="${esc(h.out)}"><b>${esc(h.src)}</b><span>${h.t}</span></div>`).join('');
 }
 $('#hist').onclick = async e => { const d = e.target.closest('[data-i]'); if (!d) return; const h = hist[+d.dataset.i]; showOut(h.out); if (await goCopy(h.out)) toast('已再次複製 ✦'); };
+// 跟網站上的中文字元轉換器一樣，由瀏覽器元件直接呼叫翻譯；失敗再改由程式本身呼叫
+async function translateWeb(text){
+  const r = await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=' + encodeURIComponent(text));
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return d && d[0] ? d[0].map(i => i[0]).join('').trim() : '';
+}
 const raw = () => $('#chatIn').value.replace(/\s*\n\s*/g, ' ').trim();
 async function copyOut(s, src){
   if (await goCopy(s)) { toast('已複製，回遊戲按 Ctrl+V 貼上 ✦'); addHist(src, s); if ($('#optClear').checked) $('#chatIn').value = ''; }
@@ -553,7 +560,7 @@ $('#cCopy').onclick = () => { const r = raw(); if (!r) return; const s = '[zh]' 
 $('#cTrans').onclick = async () => {
   const r = raw(); if (!r) return; const b = $('#cTrans'), old = b.textContent;
   b.disabled = true; b.textContent = '⏳ 翻譯中…';
-  try { const en = await STAR.call('goTranslate', r); const s = `[zh]${encodeText(r).trim()}  [en]${en}`; showOut(s); await copyOut(s, r); }
+  try { const en = await translateWeb(r).catch(() => STAR.call('goTranslate', r)); const s = `[zh]${encodeText(r).trim()}  [en]${en}`; showOut(s); await copyOut(s, r); }
   catch(e){ addLog('✘ 翻譯失敗：' + e); toast('翻譯失敗：' + e + '，先只複製轉碼'); const s = '[zh]' + encodeText(r).trim(); showOut(s); copyOut(s, r); }
   finally { b.disabled = false; b.textContent = old; }
 };
