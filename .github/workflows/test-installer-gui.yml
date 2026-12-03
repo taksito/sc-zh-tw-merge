@@ -137,6 +137,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           Remove-Item -Force SC-zhTW-Installer.exe -ErrorAction SilentlyContinue
+          git reset --hard -q
           git switch --orphan ci-shots
           git rm -rf --quiet . 2>$null
           Get-ChildItem -Force | Where-Object { $_.Name -ne '.git' } | Remove-Item -Recurse -Force
