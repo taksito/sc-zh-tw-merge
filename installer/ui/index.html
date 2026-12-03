@@ -300,7 +300,7 @@ kbd{display:inline-block;font:600 12px var(--hud);color:var(--gold2);border:1px 
         <h3>IN-GAME <i>遊戲內快速輸入</i><span class="gstate" id="gState"><span class="led"></span><span>偵測中…</span></span></h3>
         <div class="qrow">
           <div class="qsteps">
-            <div><span id="hkShow"><kbd>Insert</kbd></span><span>在遊戲裡叫出輸入框</span></div>
+            <div><span id="hkShow"><kbd>\</kbd></span><span>在遊戲裡叫出輸入框</span></div>
             <div><b>打中文</b><span>注音、倉頡都可以</span></div>
             <div><kbd>Enter</kbd><span>自動開聊天框、貼上、送出（只送中文轉碼，不加翻譯）</span></div>
           </div>
@@ -619,7 +619,7 @@ async function applyQuick(){
 $('#optQuick').onchange = async () => { await applyQuick(); if (S.prefs.quick) { addLog(`遊戲內快速輸入：已開啟（在遊戲裡按 ${hkLabel()}）`); toast(`已開啟：在遊戲裡按 ${hkLabel()}`); } else addLog('遊戲內快速輸入：已關閉'); };
 
 /* 快速鍵設定 */
-const DEFAULT_HK = {vk: 0x2D, ctrl: false, alt: false, shift: false, label: 'Insert'};
+const DEFAULT_HK = {vk: 0xDC, ctrl: false, alt: false, shift: false, label: '\\'};
 const hk = () => (S.prefs.hotkey && S.prefs.hotkey.vk) ? S.prefs.hotkey : DEFAULT_HK;
 function hkLabel(k){ k = k || hk(); return [k.ctrl && 'Ctrl', k.alt && 'Alt', k.shift && 'Shift', k.label].filter(Boolean).join('+'); }
 function renderHk(){ $('#hkShow').innerHTML = hkLabel().split('+').map(x => `<kbd>${esc(x)}</kbd>`).join('+'); }
@@ -632,15 +632,15 @@ function keyName(e){
   return e.code || e.key;
 }
 const MOD_CODES = /^(Shift|Control|Alt|Meta)(Left|Right)$/;
-function isTypingKey(vk){ return (vk >= 0x30 && vk <= 0x39) || (vk >= 0x41 && vk <= 0x5A) || [0x20, 0x0D, 0x08, 0x09, 0x1B].includes(vk) || (vk >= 0xBA && vk <= 0xC0) || (vk >= 0xDB && vk <= 0xDF); }
+function isTypingKey(vk){ if (vk === 0xDC) return false; return (vk >= 0x30 && vk <= 0x39) || (vk >= 0x41 && vk <= 0x5A) || [0x20, 0x0D, 0x08, 0x09, 0x1B].includes(vk) || (vk >= 0xBA && vk <= 0xC0) || (vk >= 0xDB && vk <= 0xDF); }
 $('#btnHotkey').onclick = () => {
   $('#dlgT').textContent = '設定遊戲內快速鍵';
-  $('#dlgB').innerHTML = '<div class="capture" id="capShow">請按下想用的按鍵…</div><p class="hint" style="text-align:center">建議用 Insert、Home、Pause、F 鍵這類打字用不到的鍵。可以加 Alt 或 Shift 組合；Ctrl 在遊戲裡是蹲下，盡量不要用。</p>';
+  $('#dlgB').innerHTML = '<div class="capture" id="capShow">請按下想用的按鍵…</div><p class="hint" style="text-align:center">預設是 \\。也可以用 Insert、Home、Pause、F 鍵這類打字很少用到的鍵。可以加 Alt 或 Shift 組合；Ctrl 在遊戲裡是蹲下，盡量不要用。</p>';
   const bt = $('#dlgBt'); bt.innerHTML = '';
   let picked = null;
   const close = () => { removeEventListener('keydown', onKey, true); $('#mask').classList.remove('on'); };
   const mk = (label, fn, cls) => { const b = document.createElement('button'); b.className = 'btn ' + (cls||''); b.textContent = label; b.onclick = fn; b.tabIndex = -1; bt.appendChild(b); return b; };
-  mk('還原預設（Insert）', () => { picked = Object.assign({}, DEFAULT_HK); $('#capShow').textContent = 'Insert'; });
+  mk('還原預設（\\）', () => { picked = Object.assign({}, DEFAULT_HK); $('#capShow').textContent = '\\'; });
   mk('取消', close);
   const ok = mk('使用這個鍵', async () => {
     if (!picked) return;

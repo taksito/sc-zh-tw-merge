@@ -96,7 +96,7 @@ jobs:
           Start-Sleep -Seconds 12; Shot 'q0-quick-ui'
           $ws = New-Object -ComObject WScript.Shell
           $null = $ws.AppActivate($np.Id); Start-Sleep 1
-          [System.Windows.Forms.SendKeys]::SendWait('{INSERT}')
+          [System.Windows.Forms.SendKeys]::SendWait('\')
           Start-Sleep 2; Shot 'q1-popup'
           [System.Windows.Forms.SendKeys]::SendWait('有人要一起跑貨嗎 Area18')
           Start-Sleep 1; Shot 'q2-typed'

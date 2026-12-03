@@ -1,6 +1,6 @@
 //go:build windows
 
-// 遊戲內快速輸入：在 Star Citizen 裡按快速鍵（預設 Insert）叫出輸入框，打中文按 Enter
+// 遊戲內快速輸入：在 Star Citizen 裡按快速鍵（預設 \）叫出輸入框，打中文按 Enter
 // → 轉碼（不加翻譯，送出比較快） → 切回遊戲 → 按 Enter 開聊天框 → Ctrl+V 貼上 → Enter 送出。
 package main
 
@@ -299,7 +299,7 @@ func watchGame() {
 
 // ---------- 鍵盤鉤子 ----------
 
-// 快速鍵：預設 Insert（Ctrl 在遊戲裡是蹲下，不適合）；可在介面自訂
+// 快速鍵：預設 \（Ctrl 在遊戲裡是蹲下，不適合）；可在介面自訂
 type hotkey struct {
 	VK    uint32 `json:"vk"`
 	Ctrl  bool   `json:"ctrl"`
@@ -309,7 +309,7 @@ type hotkey struct {
 }
 
 var (
-	quickKey    = hotkey{VK: 0x2D, Label: "Insert"}
+	quickKey    = hotkey{VK: 0xDC, Label: "\\"}
 	swallowUpVK uint32
 )
 
