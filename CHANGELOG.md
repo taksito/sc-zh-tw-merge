@@ -1,5 +1,8 @@
 # 更新紀錄
 
+## 2026-12-03
+- **繁星計畫 v3.0**（安裝器改名）：新介面用 WebView2（`installer/star_windows.go`＋`installer/ui/index.html`，Go 套件 `github.com/jchv/go-webview2`，不需 cgo）。語言包頁：一鍵自動更新、手動安裝（可拖放 zip）、切回英文、開備份／遊戲資料夾；中文輸入頁：與 sc-tw 的「中文字元轉換器」相同的轉碼（`installer/ui/decode.txt` = `src/chinesedecode.txt`）＋英文翻譯＋複製、視窗置頂、最近紀錄。沒有 WebView2、上次新介面沒能啟動、或加 `--classic` 時改用傳統介面（`classicMain`）。設定與紀錄放在 `%LOCALAPPDATA%\StarProject`。
+
 ## 2026-12-02
 - **除錯名稱開關**：下載區新增「任務說明保留『除錯名稱』」勾選（`keepDbg`，預設保留）；取消時輸出前用 `dbg()` 拿掉 StarStrings 加的 `除錯名稱：…`／`Debug Name(s):` 那一行，雙語版、全繁中版都適用。
 - **自動更新版**：新增 `tools/build_packs.js`（用合併台網頁本身、預設設定產生 LIVE／PTU × 雙語／全繁中）與 `.github/workflows/build-packs.yml`（來源更新後、每天一次），上傳到 Releases `auto-latest`（4 個 zip＋`version.json`，含 global.ini 去掉 BOM 的 SHA-256）。網頁新增「自動更新版」下載區。安裝器 v2.1：新增「自動更新」按鈕與啟動時檢查（`installer/autoupdate.go`）。
