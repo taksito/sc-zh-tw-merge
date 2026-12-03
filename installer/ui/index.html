@@ -718,7 +718,7 @@ $('#optPin').onchange = e => { goPin(e.target.checked); S.prefs.pin = e.target.c
     refreshPlay(); setInterval(refreshPlay, 5000);
     if (S.prefs.quick) applyQuick();
     if (init.selftestLaunch) setTimeout(() => $('#btnPlay').click(), 3000);
-    if (init.selftest) setTimeout(() => { $('#btnHotkey').click(); setTimeout(() => { addLog('selftest capShow=' + $('#capShow').textContent); [...$('#dlgBt').children].pop().click(); setTimeout(() => addLog('selftest hk=' + hkLabel()), 500); }, 6000); }, 1500);
+    if (init.selftest) setTimeout(() => { $('#btnHotkey').click(); setTimeout(() => { addLog('selftest capShow=' + $('#capShow').textContent); [...$('#dlgBt').children].pop().click(); setTimeout(() => addLog('selftest hk=' + hkLabel()), 500); }, 12000); }, 1500);
     if (init.page) { const b = document.querySelector(`nav button[data-p="${init.page}"]`); if (b) b.click(); }
     checkAuto();
     const d = await goDict();

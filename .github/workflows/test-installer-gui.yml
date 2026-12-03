@@ -111,10 +111,10 @@ jobs:
           Remove-Item "$env:LOCALAPPDATA\StarProject\prefs.json" -ErrorAction SilentlyContinue
           # ── 設定快速鍵（自動按「設定快速鍵」→ 按 F9 → 使用這個鍵）──
           $s = Start-Process -FilePath .\SC-zhTW-Installer.exe -ArgumentList '--quick-target=notepad.exe','--quick-on','--page=chat','--selftest-hotkey' -PassThru
-          Start-Sleep -Seconds 10; Shot 'h1-capture'
+          Start-Sleep -Seconds 6; Shot 'h1-capture'
           [System.Windows.Forms.SendKeys]::SendWait('{F9}')
           Start-Sleep 1; Shot 'h2-captured'
-          Start-Sleep 6; Shot 'h3-saved'
+          Start-Sleep 10; Shot 'h3-saved'
           $np = Start-Process notepad -PassThru; Start-Sleep 3
           [System.Windows.Forms.SendKeys]::SendWait('{F9}')
           Start-Sleep 2; Shot 'h4-popup-f9'
@@ -128,7 +128,7 @@ jobs:
           # ── 啟動遊戲：放一個假的 RSI Launcher（其實是記事本），自動按「啟動遊戲」──
           $rl = 'C:\Program Files\Roberts Space Industries\RSI Launcher'
           New-Item -ItemType Directory -Force -Path $rl | Out-Null
-          Copy-Item "$env:WINDIR\System32\notepad.exe" "$rl\RSI Launcher.exe"
+          Copy-Item "$env:WINDIR\System32\cmd.exe" "$rl\RSI Launcher.exe"
           $s = Start-Process -FilePath .\SC-zhTW-Installer.exe -ArgumentList '--selftest-launch' -PassThru
           Start-Sleep -Seconds 9; Shot 'l1-launch'
           Note "RSI Launcher 執行中：$([bool](Get-Process -Name 'RSI Launcher' -ErrorAction SilentlyContinue))"
