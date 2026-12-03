@@ -284,6 +284,9 @@ func bindAll(marker string) {
 		if hasArg("--quick-on") {
 			pr.Quick = true
 		}
+		if hasArg("--quick-trans") {
+			pr.QuickTrans = true
+		}
 		go watchGame()
 		page := ""
 		for _, a := range os.Args[1:] {

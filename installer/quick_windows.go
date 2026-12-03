@@ -62,6 +62,8 @@ var (
 	brBg, brEdit, brGold     uintptr
 	quickFontBig, quickFontS uintptr
 	quickTrWait              = map[int]chan string{}
+	quickPending             = map[int][2]string{}
+	quickEn                  = map[int]string{}
 	quickTrID                int
 	reCJKAlnum               = regexp.MustCompile(`([\x{4e00}-\x{9fa5}])([a-zA-Z0-9])`)
 	reAlnumCJK               = regexp.MustCompile(`([a-zA-Z0-9])([\x{4e00}-\x{9fa5}])`)
@@ -69,6 +71,43 @@ var (
 )
 
 const injectMark = 0x53544152 // "STAR"：自己送出的按鍵，鉤子不要處理
+
+const (
+	wmQuickShow = 0x8001 // WM_APP+1：叫出輸入框
+	wmQuickTr   = 0x8002 // WM_APP+2：翻譯完成
+)
+
+var quickShownAt time.Time
+
+// 輸入框有自己的執行緒和訊息迴圈（用 W 版本的 API，中文輸入才不會變亂碼）
+func startQuickThread() {
+	ready := make(chan bool)
+	go func() {
+		runtime.LockOSThread()
+		createQuick()
+		ready <- quickPopup != 0
+		var m msgT
+		for {
+			r, _, _ := pGetMessageW.Call(uintptr(unsafe.Pointer(&m)), 0, 0, 0)
+			if int32(r) <= 0 {
+				break
+			}
+			if m.message == 0x0100 && m.hwnd == quickEdit { // WM_KEYDOWN
+				switch m.wParam {
+				case 0x0D: // Enter
+					submitQuick()
+					continue
+				case 0x1B: // Esc
+					hideQuick(true)
+					continue
+				}
+			}
+			pTranslateMessage.Call(uintptr(unsafe.Pointer(&m)))
+			pDispatchMessageW.Call(uintptr(unsafe.Pointer(&m)))
+		}
+	}()
+	<-ready
+}
 
 type kbdLL struct {
 	vk, scan, flags, time uint32
@@ -203,7 +242,7 @@ var hookCB = syscall.NewCallback(func(code int, wParam uintptr, lParam *kbdLL) u
 				fg, _, _ := pGetForegroundWindow.Call()
 				if isTargetWindow(fg) {
 					quickGame = fg
-					wv.Dispatch(showQuick)
+					pPostMessageW.Call(quickPopup, wmQuickShow, 0, 0)
 					return 1 // 吃掉這次 Ctrl+Enter，遊戲收不到
 				}
 			}
@@ -252,6 +291,9 @@ func setQuick(on, trans bool) bool {
 	quickOn, quickTrans = on, trans
 	quickMu.Unlock()
 	if on {
+		if quickPopup == 0 {
+			startQuickThread()
+		}
 		startHook()
 		return hookThread != 0
 	}
@@ -280,16 +322,14 @@ var quickProc = syscall.NewCallback(func(hwnd, msg, wParam, lParam uintptr) uint
 		pSetTextColor.Call(wParam, rgb(246, 200, 106))
 		pSetBkMode.Call(wParam, 1)
 		return brBg
-	case 0x0111: // WM_COMMAND：對話框訊息處理會把 Enter 轉成 IDOK、Esc 轉成 IDCANCEL
-		switch wParam & 0xFFFF {
-		case 1:
-			submitQuick()
-		case 2:
-			hideQuick(true)
-		}
+	case wmQuickShow:
+		showQuick()
 		return 0
-	case 0x0006: // WM_ACTIVATE：切到別的視窗就收起來
-		if wParam&0xFFFF == 0 && !quickBusy {
+	case wmQuickTr:
+		finishTranslate(int(wParam))
+		return 0
+	case 0x0006: // WM_ACTIVATE：切到別的視窗就收起來（剛叫出來時切換焦點的過程不算）
+		if wParam&0xFFFF == 0 && !quickBusy && time.Since(quickShownAt) > 800*time.Millisecond {
 			hideQuick(false)
 		}
 		return 0
@@ -364,7 +404,6 @@ func forceForeground(h, focus uintptr) {
 }
 
 func showQuick() {
-	createQuick()
 	if quickBusy {
 		return
 	}
@@ -380,6 +419,7 @@ func showQuick() {
 	w := wr.right - wr.left
 	x := mi.rcMonitor.left + (mi.rcMonitor.right-mi.rcMonitor.left-w)/2
 	y := mi.rcMonitor.top + (mi.rcMonitor.bottom-mi.rcMonitor.top)*62/100
+	quickShownAt = time.Now()
 	pSetWindowPos.Call(quickPopup, ^uintptr(0), uintptr(x), uintptr(y), 0, 0, 0x0001|0x0040) // HWND_TOPMOST、NOSIZE|SHOWWINDOW
 	forceForeground(quickPopup, quickEdit)
 }
@@ -416,34 +456,57 @@ func submitQuick() {
 	}
 	quickBusy = true
 	setText(quickTip, "✦ 翻譯中…")
-	ch := make(chan string, 1)
+	quickMu.Lock()
 	quickTrID++
 	id := quickTrID
+	ch := make(chan string, 1)
 	quickTrWait[id] = ch
+	quickPending[id] = [2]string{text, out}
+	quickMu.Unlock()
 	b, _ := json.Marshal(text)
-	wv.Eval(fmt.Sprintf("STAR.qt(%d,%s)", id, b))
+	js := fmt.Sprintf("STAR.qt(%d,%s)", id, b)
+	wv.Dispatch(func() { wv.Eval(js) })
 	go func() {
-		en := ""
 		select {
-		case en = <-ch:
+		case en := <-ch:
+			quickMu.Lock()
+			quickEn[id] = en
+			quickMu.Unlock()
 		case <-time.After(5 * time.Second):
 		}
-		wv.Dispatch(func() {
-			delete(quickTrWait, id)
-			quickBusy = false
-			o := out
-			if en != "" {
-				o += "  [en]" + en
-			}
-			deliver(text, o)
-		})
+		pPostMessageW.Call(quickPopup, wmQuickTr, uintptr(id), 0)
 	}()
+}
+
+func finishTranslate(id int) {
+	quickMu.Lock()
+	p, ok := quickPending[id]
+	en := quickEn[id]
+	delete(quickPending, id)
+	delete(quickEn, id)
+	delete(quickTrWait, id)
+	quickMu.Unlock()
+	quickBusy = false
+	if !ok {
+		return
+	}
+	o := p[1]
+	if en != "" {
+		o += "  [en]" + en
+	}
+	deliver(p[0], o)
 }
 
 // 介面那邊翻譯完回來
 func quickTranslated(id int, en string) {
-	if ch, ok := quickTrWait[id]; ok {
-		ch <- en
+	quickMu.Lock()
+	ch, ok := quickTrWait[id]
+	quickMu.Unlock()
+	if ok {
+		select {
+		case ch <- en:
+		default:
+		}
 	}
 }
 
