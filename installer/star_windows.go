@@ -524,7 +524,7 @@ func pickPackFile(owner uintptr) string {
 func translateEN(text string) (string, error) {
 	b, err := httpGet("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=" + url.QueryEscape(text))
 	if err != nil {
-		return "", errors.New("翻譯服務連不上")
+		return "", fmt.Errorf("翻譯服務連不上（%v）", err)
 	}
 	var d []interface{}
 	if err := json.Unmarshal(b, &d); err != nil || len(d) == 0 {

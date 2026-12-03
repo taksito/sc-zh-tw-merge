@@ -29,7 +29,7 @@ aside{display:flex;flex-direction:column;padding:22px 16px 16px;border-right:1px
 .brand{display:flex;align-items:center;gap:12px;padding:4px 6px 22px}
 .brand svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 0 10px rgba(246,200,106,.55))}
 .brand b{display:block;font-size:22px;letter-spacing:.18em;font-weight:700;background:linear-gradient(90deg,var(--gold2),var(--gold) 45%,var(--cyan2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand small{display:block;font:600 9.5px/1.3 var(--hud);letter-spacing:.32em;color:var(--mut);margin-top:3px}
+.brand small{display:block;white-space:nowrap;font:600 9.5px/1.3 var(--hud);letter-spacing:.26em;color:var(--mut);margin-top:3px}
 nav{display:flex;flex-direction:column;gap:6px}
 nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:11px;color:var(--mut);font-size:14.5px;position:relative;transition:.18s}
 nav button svg{width:19px;height:19px;flex:none;opacity:.8}
@@ -183,7 +183,7 @@ option{background:#0b1222}
         <path d="M32 6 L36.2 27.8 L58 32 L36.2 36.2 L32 58 L27.8 36.2 L6 32 L27.8 27.8 Z" fill="url(#lg)"/>
         <circle cx="50" cy="13" r="2" fill="#fff"/><circle cx="12" cy="49" r="1.4" fill="#9be9ff"/><circle cx="53" cy="47" r="1" fill="#fff"/>
       </svg>
-      <div><b>繁星計畫</b><small>STAR CITIZEN 繁中</small></div>
+      <div><b>繁星計畫</b><small>STAR CITIZEN · TW</small></div>
     </div>
     <nav>
       <button data-p="pack" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>語言包<span class="dot" id="navDot"></span></button>
@@ -553,7 +553,7 @@ $('#cTrans').onclick = async () => {
   const r = raw(); if (!r) return; const b = $('#cTrans'), old = b.textContent;
   b.disabled = true; b.textContent = '⏳ 翻譯中…';
   try { const en = await STAR.call('goTranslate', r); const s = `[zh]${encodeText(r).trim()}  [en]${en}`; showOut(s); await copyOut(s, r); }
-  catch(e){ toast('翻譯失敗：' + e + '，先只複製轉碼'); const s = '[zh]' + encodeText(r).trim(); showOut(s); copyOut(s, r); }
+  catch(e){ addLog('✘ 翻譯失敗：' + e); toast('翻譯失敗：' + e + '，先只複製轉碼'); const s = '[zh]' + encodeText(r).trim(); showOut(s); copyOut(s, r); }
   finally { b.disabled = false; b.textContent = old; }
 };
 $('#chatIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ($('#optEnter').checked ? $('#cTrans') : $('#cCopy')).click(); } });

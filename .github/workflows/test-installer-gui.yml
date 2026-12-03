@@ -87,6 +87,7 @@ jobs:
           Start-Sleep 1; [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
           Start-Sleep 6; Shot 'a3-star-chat-done'
           Note "剪貼簿：$(Get-Clipboard)"
+          try { $r = Invoke-WebRequest -UseBasicParsing 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=%E4%BD%A0%E5%A5%BD'; Note "翻譯測試：$($r.StatusCode) $($r.Content)" } catch { Note "翻譯測試失敗：$_" }
           Stop-Process -Id $s.Id -ErrorAction SilentlyContinue; Start-Sleep 2
           # ── 傳統介面 ──
           $p = Start-Process -FilePath .\SC-zhTW-Installer.exe -ArgumentList '--classic' -PassThru
