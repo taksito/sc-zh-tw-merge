@@ -1,12 +1,10 @@
 //go:build windows
 
 // 遊戲內快速輸入：在 Star Citizen 裡按 Ctrl+Enter 叫出輸入框，打中文按 Enter
-// → 轉碼 → 切回遊戲 → 按 Enter 開聊天框 → Ctrl+V 貼上 → Enter 送出。
+// → 轉碼（不加翻譯，送出比較快） → 切回遊戲 → 按 Enter 開聊天框 → Ctrl+V 貼上 → Enter 送出。
 package main
 
 import (
-	"encoding/json"
-	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -57,7 +55,7 @@ var (
 	pSetBkColor              = gdi32.NewProc("SetBkColor")
 	pSetBkMode               = gdi32.NewProc("SetBkMode")
 	quickMu                  sync.Mutex
-	quickOn, quickTrans      bool
+	quickOn                  bool
 	quickTarget              = "StarCitizen.exe"
 	quickTest                bool // CI 測試：目標換成別的程式，也接受模擬按鍵
 	hookThread               uintptr
@@ -67,10 +65,6 @@ var (
 	quickBusy                bool
 	brBg, brEdit, brGold     uintptr
 	quickFontBig, quickFontS uintptr
-	quickTrWait              = map[int]chan string{}
-	quickPending             = map[int][2]string{}
-	quickEn                  = map[int]string{}
-	quickTrID                int
 	reCJKAlnum               = regexp.MustCompile(`([\x{4e00}-\x{9fa5}])([a-zA-Z0-9])`)
 	reAlnumCJK               = regexp.MustCompile(`([a-zA-Z0-9])([\x{4e00}-\x{9fa5}])`)
 	charCode                 map[rune]string
@@ -80,7 +74,6 @@ const injectMark = 0x53544152 // "STAR"：自己送出的按鍵，鉤子不要�
 
 const (
 	wmQuickShow = 0x8001 // WM_APP+1：叫出輸入框
-	wmQuickTr   = 0x8002 // WM_APP+2：翻譯完成
 )
 
 var quickShownAt time.Time
@@ -372,9 +365,9 @@ func stopHook() {
 	}
 }
 
-func setQuick(on, trans bool) bool {
+func setQuick(on bool) bool {
 	quickMu.Lock()
-	quickOn, quickTrans = on, trans
+	quickOn = on
 	quickMu.Unlock()
 	if on {
 		if quickPopup == 0 {
@@ -410,9 +403,6 @@ var quickProc = syscall.NewCallback(func(hwnd, msg, wParam, lParam uintptr) uint
 		return brBg
 	case wmQuickShow:
 		showQuick()
-		return 0
-	case wmQuickTr:
-		finishTranslate(int(wParam))
 		return 0
 	case 0x0006: // WM_ACTIVATE：切到別的視窗就收起來（剛叫出來時切換焦點的過程不算）
 		if wParam&0xFFFF == 0 && !quickBusy && time.Since(quickShownAt) > 800*time.Millisecond {
@@ -464,13 +454,7 @@ func createQuick() {
 	send(quickEdit, 0x00D3, 3, m|m<<16) // EM_SETMARGINS
 }
 
-func quickTipText() string {
-	t := "✦ 繁星計畫　輸入中文，按 Enter 送到遊戲聊天（Esc 取消）"
-	if quickTrans {
-		t = "✦ 繁星計畫　輸入中文，按 Enter 送到遊戲聊天＋英文翻譯（Esc 取消）"
-	}
-	return t
-}
+func quickTipText() string { return "✦ 繁星計畫　輸入中文，按 Enter 送到遊戲聊天（Esc 取消）" }
 
 // 把自己的視窗拉到最前面（遊戲在前景時，Windows 預設不讓別的程式搶焦點）
 func forceForeground(h, focus uintptr) {
@@ -532,68 +516,7 @@ func submitQuick() {
 		hideQuick(true)
 		return
 	}
-	out := encodeChat(text)
-	quickMu.Lock()
-	trans := quickTrans
-	quickMu.Unlock()
-	if !trans {
-		deliver(text, out)
-		return
-	}
-	quickBusy = true
-	setText(quickTip, "✦ 翻譯中…")
-	quickMu.Lock()
-	quickTrID++
-	id := quickTrID
-	ch := make(chan string, 1)
-	quickTrWait[id] = ch
-	quickPending[id] = [2]string{text, out}
-	quickMu.Unlock()
-	b, _ := json.Marshal(text)
-	js := fmt.Sprintf("STAR.qt(%d,%s)", id, b)
-	wv.Dispatch(func() { wv.Eval(js) })
-	go func() {
-		select {
-		case en := <-ch:
-			quickMu.Lock()
-			quickEn[id] = en
-			quickMu.Unlock()
-		case <-time.After(5 * time.Second):
-		}
-		pPostMessageW.Call(quickPopup, wmQuickTr, uintptr(id), 0)
-	}()
-}
-
-func finishTranslate(id int) {
-	quickMu.Lock()
-	p, ok := quickPending[id]
-	en := quickEn[id]
-	delete(quickPending, id)
-	delete(quickEn, id)
-	delete(quickTrWait, id)
-	quickMu.Unlock()
-	quickBusy = false
-	if !ok {
-		return
-	}
-	o := p[1]
-	if en != "" {
-		o += "  [en]" + en
-	}
-	deliver(p[0], o)
-}
-
-// 介面那邊翻譯完回來
-func quickTranslated(id int, en string) {
-	quickMu.Lock()
-	ch, ok := quickTrWait[id]
-	quickMu.Unlock()
-	if ok {
-		select {
-		case ch <- en:
-		default:
-		}
-	}
+	deliver(text, encodeChat(text))
 }
 
 func key(vk, scan uint16, up bool) inputT {

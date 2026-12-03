@@ -180,7 +180,6 @@ type prefs struct {
 	Folder     string `json:"folder"`
 	Pin        bool   `json:"pin"`
 	Quick      bool   `json:"quick"`
-	QuickTrans bool   `json:"quickTrans"`
 }
 
 func prefsPath() string { return filepath.Join(starDir(), "prefs.json") }
@@ -283,9 +282,6 @@ func bindAll(marker string) {
 		}
 		if hasArg("--quick-on") {
 			pr.Quick = true
-		}
-		if hasArg("--quick-trans") {
-			pr.QuickTrans = true
 		}
 		go watchGame()
 		page := ""
@@ -405,8 +401,7 @@ func bindAll(marker string) {
 		job(id, func() (interface{}, error) { return translateEN(text) })
 	})
 	wv.Bind("goDict", func() string { return decodeTxt })
-	wv.Bind("goQuick", func(on, trans bool) bool { return setQuick(on, trans) })
-	wv.Bind("goQuickTr", func(id int, en string) { quickTranslated(id, en) })
+	wv.Bind("goQuick", func(on bool) bool { return setQuick(on) })
 	wv.Bind("goLog", func(s string) { log.Println(s) })
 	wv.Bind("goCopy", func(text string) bool { return setClipboard(text) })
 	wv.Bind("goPin", func(on bool) { setTopmost(on) })

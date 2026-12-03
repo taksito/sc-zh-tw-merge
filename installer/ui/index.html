@@ -300,11 +300,10 @@ kbd{display:inline-block;font:600 12px var(--hud);color:var(--gold2);border:1px 
           <div class="qsteps">
             <div><kbd>Ctrl</kbd>+<kbd>Enter</kbd><span>在遊戲裡叫出輸入框</span></div>
             <div><b>打中文</b><span>注音、倉頡都可以</span></div>
-            <div><kbd>Enter</kbd><span>自動開聊天框、貼上、送出</span></div>
+            <div><kbd>Enter</kbd><span>自動開聊天框、貼上、送出（只送中文轉碼，不加翻譯）</span></div>
           </div>
           <div class="qopts">
             <label class="sw"><input type="checkbox" id="optQuick"><i></i>開啟遊戲內快速輸入</label>
-            <label class="sw"><input type="checkbox" id="optQuickTr"><i></i>送出時附上英文翻譯</label>
           </div>
         </div>
         <p class="hint">遊戲要用「無邊框視窗」或「視窗」模式，偵測到「全螢幕」時不會啟動；繁星計畫要保持開著（可以縮小）。遊戲若以系統管理員身分執行，繁星計畫也要用管理員身分開。只模擬按鍵與貼上，不讀取或修改遊戲。</p>
@@ -357,7 +356,6 @@ const STAR = {
   game(on, name, mode){ gameOn = on; gameMode = mode || ''; gameName = name; renderGame(); },
   fullWarn(){ addLog('✘ 遊戲是「全螢幕」模式，快速輸入不會啟動；請到遊戲設定改成「無邊框視窗」或「視窗」'); toast('遊戲是全螢幕模式，請改成無邊框視窗'); },
   quickSent(src, out){ addHist(src, out); showOut(out); addLog('✔ 已送到遊戲：' + src); },
-  qt(id, text){ translateWeb(text).then(en => goQuickTr(id, en)).catch(() => goQuickTr(id, '')); }
 };
 let gameOn = false, gameMode = '', gameName = 'StarCitizen.exe';
 const MODE = {windowed: '視窗', borderless: '無邊框視窗', fullscreen: '全螢幕'};
@@ -610,13 +608,12 @@ $('#cTrans').onclick = async () => {
 };
 $('#chatIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ($('#optEnter').checked ? $('#cTrans') : $('#cCopy')).click(); } });
 async function applyQuick(){
-  S.prefs.quick = $('#optQuick').checked; S.prefs.quickTrans = $('#optQuickTr').checked; savePrefs();
-  const ok = await goQuick(S.prefs.quick, S.prefs.quickTrans);
+  S.prefs.quick = $('#optQuick').checked; savePrefs();
+  const ok = await goQuick(S.prefs.quick);
   if (S.prefs.quick && !ok) { addLog('✘ 無法開啟遊戲內快速輸入（鍵盤監聽失敗）'); toast('無法開啟遊戲內快速輸入'); }
   renderGame();
 }
 $('#optQuick').onchange = async () => { await applyQuick(); if (S.prefs.quick) { addLog('遊戲內快速輸入：已開啟（在遊戲裡按 Ctrl+Enter）'); toast('已開啟：在遊戲裡按 Ctrl+Enter'); } else addLog('遊戲內快速輸入：已關閉'); };
-$('#optQuickTr').onchange = applyQuick;
 $('#optPin').onchange = e => { goPin(e.target.checked); S.prefs.pin = e.target.checked; savePrefs(); toast(e.target.checked ? '視窗會保持在最上層' : '已取消置頂'); };
 
 /* ---------- 啟動 ---------- */
@@ -628,7 +625,7 @@ $('#optPin').onchange = e => { goPin(e.target.checked); S.prefs.pin = e.target.c
     S.folders = init.folders || []; S.prefs = Object.assign(S.prefs, init.prefs || {}); if (!KIND[S.prefs.kind]) S.prefs.kind = 'bi';
     S.pack = init.pack; renderPack(); renderKind();
     $('#optPin').checked = !!S.prefs.pin;
-    $('#optQuick').checked = !!S.prefs.quick; $('#optQuickTr').checked = !!S.prefs.quickTrans;
+    $('#optQuick').checked = !!S.prefs.quick;
     addLog('繁星計畫 v' + init.version + ' 啟動');
     addLog(S.folders.length ? `找到 ${S.folders.length} 個遊戲資料夾` : '沒有自動找到遊戲資料夾，請按「瀏覽…」選擇 StarCitizen\\LIVE');
     if (init.pack) addLog('語言包：' + init.pack.path);
