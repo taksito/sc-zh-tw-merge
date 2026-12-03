@@ -107,7 +107,8 @@ jobs:
           # 第二輪：附英文翻譯
           $s = Start-Process -FilePath .\SC-zhTW-Installer.exe -ArgumentList '--quick-target=notepad.exe','--quick-on','--quick-trans' -PassThru
           Start-Sleep -Seconds 12
-          $null = $ws.AppActivate($np.Id); Start-Sleep 1
+          Get-Process -Name notepad -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1
+          $np = Start-Process notepad -PassThru; Start-Sleep 3
           [System.Windows.Forms.SendKeys]::SendWait('^{ENTER}')
           Start-Sleep 2; [System.Windows.Forms.SendKeys]::SendWait('晚上一起打賞金')
           Start-Sleep 1; Shot 'q4-typed-trans'
