@@ -1,6 +1,7 @@
 # 更新紀錄
 
 ## 2026-12-03
+- **小隊頻道名稱亂碼**：`chat_command_party` 是小隊頻道的名稱，顯示在通訊頻道清單、語音通訊面板（字型沒有中文），加入 `DEFAULT_FORCE_EXO` 與 `KEEP_EN_PURE`，維持英文 `party`。
 - **繁星計畫：啟動遊戲**（`installer/launcher_windows.go`）：從遊戲資料夾旁、Program Files、各磁碟常見位置找 `RSI Launcher.exe`，用 ShellExecute 開啟（已執行時再開一次會把原視窗叫出來）；側欄每 5 秒更新 Launcher／遊戲狀態。
 - **繁星計畫：遊戲內快速輸入**（`installer/quick_windows.go`）：低階鍵盤鉤子只在前景是 `StarCitizen.exe` 時攔下快速鍵（預設 `\`，可在介面錄製自訂，打字會用到的鍵不能單獨設定；按下與放開都吃掉），叫出自己執行緒上的原生輸入框（W 版訊息迴圈，中文輸入法正常）；Enter 後轉碼（不加翻譯）→ 剪貼簿 → 回遊戲 → SendInput 送 Enter、Ctrl+V、Enter。每 2 秒偵測遊戲是否執行與顯示模式（有 WS_CAPTION＝視窗、沒有＝無邊框；前景時 `SHQueryUserNotificationState`＝3 視為獨佔全螢幕，此時快速鍵照常交給遊戲、不叫出輸入框）。測試用參數 `--quick-target=`、`--quick-on`（CI 用記事本驗證）。
 - **繁星計畫 v3.0**（安裝器改名）：新介面用 WebView2（`installer/star_windows.go`＋`installer/ui/index.html`，Go 套件 `github.com/jchv/go-webview2`，不需 cgo）。語言包頁：一鍵自動更新、手動安裝（可拖放 zip）、切回英文、開備份／遊戲資料夾；中文輸入頁：與 sc-tw 的「中文字元轉換器」相同的轉碼（`installer/ui/decode.txt` = `src/chinesedecode.txt`）＋英文翻譯＋複製、視窗置頂、最近紀錄。沒有 WebView2、上次新介面沒能啟動、或加 `--classic` 時改用傳統介面（`classicMain`）。設定與紀錄放在 `%LOCALAPPDATA%\StarProject`。

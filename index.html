@@ -477,6 +477,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
     <h2>更新紀錄</h2>
     <dl>
       <dt><time datetime="2026-12-03">2026-12-03</time></dt>
+      <dd><b>修正小隊頻道名稱亂碼</b>：通訊頻道清單和語音通訊面板裡，小隊頻道顯示成「å°é」亂碼。那個位置的字型沒有中文字，小隊頻道名稱改回英文 party（雙語版、全繁中版都是）。</dd>
       <dd><b>繁星計畫：啟動遊戲</b>：側欄新增「啟動遊戲」按鈕，沒開的話會幫你開啟 RSI Launcher，已經開著就切到前面；下方會顯示 Launcher／遊戲是否執行中。</dd>
       <dd><b>繁星計畫：遊戲內快速輸入</b>：在「中文輸入」頁打開後，玩遊戲時按快速鍵（預設 <kbd>\</kbd>，可自己設定；不用 Ctrl，因為 Ctrl 在遊戲裡是蹲下）會跳出輸入框，打完中文按 Enter，就會自動轉碼、切回遊戲、按 Enter 開聊天框、貼上並送出（只送中文轉碼，不加英文翻譯）。會自動偵測 Star Citizen 有沒有在執行，以及是視窗、無邊框視窗還是全螢幕；全螢幕時不會啟動（輸入框會讓遊戲縮小），請改用無邊框視窗或視窗模式。</dd>
       <dd><b>安裝器改名「繁星計畫」v3.0</b>：全新星空風格介面。「語言包」頁可以一鍵更新到最新的自動更新版（雙語版／全繁中版）、手動安裝網頁合併台做的 zip（也能直接拖進視窗）、切回英文。新增「中文輸入」頁：跟網站的中文字元轉換器一樣，輸入中文就轉成遊戲聊天用的代碼，可一起附上英文翻譯並自動複製，還能讓視窗置頂邊玩邊打。電腦沒有 WebView2 元件時會自動改用原本的傳統介面。檔名不變，重新下載 SC-zhTW-Installer.exe 即可。</dd>
@@ -41347,6 +41348,8 @@ item_NameBEHR_groundturret_AA_S4_short => AAT-21 砲台
 comm_HackedConnection
 # 通訊頻道清單（無線電圖示那一列）的字型沒有中文字：「小隊」會變成「å°é」亂碼
 comms_suffix_*
+# 小隊頻道的名稱（頻道清單、語音通訊面板）也是同一種字型，同樣會變成「å°é」
+chat_command_party
 # HUD 萬向節模式縮寫：這個位置的字型沒有中文字，中文會變成亂碼
 hud_gimbal_mode_short_auto
 hud_gimbal_mode_short_fixed
@@ -42126,7 +42129,7 @@ $('#keepDbg').addEventListener('change', ev => LS.set('keepDbg', ev.target.check
 const DBG_RE = /(?:\\n)*(?:<EM\d>)?(?:除錯名稱：|Debug Name\(s\):)(?:<\/EM\d>)?[^\\]*/g;
 function dbg(v){ return $('#keepDbg').checked ? v : String(v).replace(DBG_RE, ''); }
 // ---------- 全繁中版：只用中文，不加英文對照與附加資訊 ----------
-const KEEP_EN_PURE = /^(hud_|comms_suffix_)/;   // 萬向節、通訊頻道名稱：那裡的字型沒有中文，中文會亂碼，維持英文
+const KEEP_EN_PURE = /^(hud_|comms_suffix_|chat_command_party$)/;   // 萬向節、通訊頻道名稱：那裡的字型沒有中文，中文會亂碼，維持英文
 const hasCJK = s => /[\u3400-\u9fff]/.test(s || '');
 function pureValue(e){
   if (e.biZh) return e.biZh; // 裝備／物品：英⏎中 的中文那行

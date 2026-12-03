@@ -469,6 +469,8 @@ item_NameBEHR_groundturret_AA_S4_short => AAT-21 砲台
 comm_HackedConnection
 # 通訊頻道清單（無線電圖示那一列）的字型沒有中文字：「小隊」會變成「å°é」亂碼
 comms_suffix_*
+# 小隊頻道的名稱（頻道清單、語音通訊面板）也是同一種字型，同樣會變成「å°é」
+chat_command_party
 # HUD 萬向節模式縮寫：這個位置的字型沒有中文字，中文會變成亂碼
 hud_gimbal_mode_short_auto
 hud_gimbal_mode_short_fixed
