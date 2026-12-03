@@ -148,6 +148,18 @@ option{background:#0b1222}
 .hist div span{color:var(--dim);font-size:11.5px}
 .empty-note{color:var(--dim);font-size:12.5px}
 
+/* 遊戲內快速輸入 */
+.gstate{margin-left:auto;display:flex;align-items:center;gap:7px;font:13px var(--zh);letter-spacing:0;color:var(--mut)}
+.qrow{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.qsteps{display:flex;gap:10px;flex:1;min-width:380px}
+.qsteps div{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;position:relative}
+.qsteps div:not(:last-child)::after{content:"›";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--cyan);font-size:18px}
+.qsteps span{color:var(--mut);font-size:12px}
+.qsteps b{color:var(--gold2);font-size:14px}
+kbd{display:inline-block;font:600 12px var(--hud);color:var(--gold2);border:1px solid rgba(246,200,106,.5);border-bottom-width:2px;border-radius:6px;padding:1px 7px;background:rgba(246,200,106,.08);margin:0 2px}
+.qopts{display:flex;flex-direction:column;gap:10px}
+.quick.live{box-shadow:0 0 0 1px rgba(94,230,168,.35),0 10px 30px rgba(0,0,0,.35)}
+
 /* 紀錄 */
 .log{font:12.5px/1.6 var(--mono);color:#b9c6de;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:12px;padding:12px 14px;height:320px;overflow-y:auto;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
 .log .ok{color:var(--ok)}.log .err{color:var(--err)}.log .sec{color:var(--gold)}.log .t{color:var(--dim)}
@@ -282,6 +294,21 @@ option{background:#0b1222}
           <label class="sw"><input type="checkbox" id="optClear" checked><i></i>複製後清空輸入</label>
         </div>
       </div>
+      <div class="card mt quick">
+        <h3>IN-GAME <i>遊戲內快速輸入</i><span class="gstate" id="gState"><span class="led"></span><span>偵測中…</span></span></h3>
+        <div class="qrow">
+          <div class="qsteps">
+            <div><kbd>Ctrl</kbd>+<kbd>Enter</kbd><span>在遊戲裡叫出輸入框</span></div>
+            <div><b>打中文</b><span>注音、倉頡都可以</span></div>
+            <div><kbd>Enter</kbd><span>自動開聊天框、貼上、送出</span></div>
+          </div>
+          <div class="qopts">
+            <label class="sw"><input type="checkbox" id="optQuick"><i></i>開啟遊戲內快速輸入</label>
+            <label class="sw"><input type="checkbox" id="optQuickTr"><i></i>送出時附上英文翻譯</label>
+          </div>
+        </div>
+        <p class="hint">遊戲請用「無邊框視窗」模式；繁星計畫要保持開著（可以縮小）。遊戲若以系統管理員身分執行，繁星計畫也要用管理員身分開。只模擬按鍵與貼上，不讀取或修改遊戲。</p>
+      </div>
       <div class="grid g2 mt">
         <div class="card">
           <h3>HISTORY <i>最近轉換</i></h3>
@@ -326,8 +353,17 @@ const STAR = {
   _id: 0, _p: {},
   call(fn, ...a){ const id = ++this._id; return new Promise((res, rej) => { this._p[id] = {res, rej}; window[fn](id, ...a); }); },
   done(id, err, data){ const p = this._p[id]; delete this._p[id]; if (!p) return; err ? p.rej(err) : p.res(data); },
-  log(s){ addLog(s); }
+  log(s){ addLog(s); },
+  game(on, name){ gameOn = on; renderGame(name); },
+  quickSent(src, out){ addHist(src, out); showOut(out); addLog('✔ 已送到遊戲：' + src); },
+  qt(id, text){ translateWeb(text).then(en => goQuickTr(id, en)).catch(() => goQuickTr(id, '')); }
 };
+let gameOn = false;
+function renderGame(name){
+  const on = $('#optQuick') && $('#optQuick').checked;
+  $('#gState').innerHTML = gameOn ? `<span class="led ok"></span><span>${esc(name || 'Star Citizen')} 執行中${on ? ' · 待命' : ''}</span>` : `<span class="led"></span><span>沒有偵測到遊戲</span>`;
+  document.querySelector('.quick').classList.toggle('live', gameOn && on);
+}
 
 /* ---------- 星空 ---------- */
 (() => {
@@ -565,6 +601,14 @@ $('#cTrans').onclick = async () => {
   finally { b.disabled = false; b.textContent = old; }
 };
 $('#chatIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ($('#optEnter').checked ? $('#cTrans') : $('#cCopy')).click(); } });
+async function applyQuick(){
+  S.prefs.quick = $('#optQuick').checked; S.prefs.quickTrans = $('#optQuickTr').checked; savePrefs();
+  const ok = await goQuick(S.prefs.quick, S.prefs.quickTrans);
+  if (S.prefs.quick && !ok) { addLog('✘ 無法開啟遊戲內快速輸入（鍵盤監聽失敗）'); toast('無法開啟遊戲內快速輸入'); }
+  renderGame();
+}
+$('#optQuick').onchange = async () => { await applyQuick(); if (S.prefs.quick) { addLog('遊戲內快速輸入：已開啟（在遊戲裡按 Ctrl+Enter）'); toast('已開啟：在遊戲裡按 Ctrl+Enter'); } else addLog('遊戲內快速輸入：已關閉'); };
+$('#optQuickTr').onchange = applyQuick;
 $('#optPin').onchange = e => { goPin(e.target.checked); S.prefs.pin = e.target.checked; savePrefs(); toast(e.target.checked ? '視窗會保持在最上層' : '已取消置頂'); };
 
 /* ---------- 啟動 ---------- */
@@ -576,11 +620,13 @@ $('#optPin').onchange = e => { goPin(e.target.checked); S.prefs.pin = e.target.c
     S.folders = init.folders || []; S.prefs = Object.assign(S.prefs, init.prefs || {}); if (!KIND[S.prefs.kind]) S.prefs.kind = 'bi';
     S.pack = init.pack; renderPack(); renderKind();
     $('#optPin').checked = !!S.prefs.pin;
+    $('#optQuick').checked = !!S.prefs.quick; $('#optQuickTr').checked = !!S.prefs.quickTrans;
     addLog('繁星計畫 v' + init.version + ' 啟動');
     addLog(S.folders.length ? `找到 ${S.folders.length} 個遊戲資料夾` : '沒有自動找到遊戲資料夾，請按「瀏覽…」選擇 StarCitizen\\LIVE');
     if (init.pack) addLog('語言包：' + init.pack.path);
     fillFolders(S.prefs.folder); await selectFolder(curFolder());
     goReady();
+    if (S.prefs.quick) applyQuick();
     if (init.page) { const b = document.querySelector(`nav button[data-p="${init.page}"]`); if (b) b.click(); }
     checkAuto();
     const d = await goDict();

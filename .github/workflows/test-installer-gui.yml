@@ -90,6 +90,24 @@ jobs:
           try { $r = Invoke-WebRequest -UseBasicParsing 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=%E4%BD%A0%E5%A5%BD'; Note "翻譯測試：$($r.StatusCode) $($r.Content)" } catch { Note "翻譯測試失敗：$_" }
           Stop-Process -Id $s.Id -ErrorAction SilentlyContinue; Start-Sleep 2
           Get-Content "$env:LOCALAPPDATA\StarProject\webview.log" -ErrorAction SilentlyContinue | ForEach-Object { Note "webview.log: $_" }
+          # ── 遊戲內快速輸入（用記事本假裝是遊戲）──
+          $np = Start-Process notepad -PassThru; Start-Sleep 3
+          $s = Start-Process -FilePath .\SC-zhTW-Installer.exe -ArgumentList '--quick-target=notepad.exe','--quick-on','--page=chat' -PassThru
+          Start-Sleep -Seconds 12; Shot 'q0-quick-ui'
+          $ws = New-Object -ComObject WScript.Shell
+          $null = $ws.AppActivate($np.Id); Start-Sleep 1
+          [System.Windows.Forms.SendKeys]::SendWait('^{ENTER}')
+          Start-Sleep 2; Shot 'q1-popup'
+          [System.Windows.Forms.SendKeys]::SendWait('有人要一起跑貨嗎 Area18')
+          Start-Sleep 1; Shot 'q2-typed'
+          [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+          Start-Sleep 3; Shot 'q3-sent'
+          Note "快速輸入剪貼簿：$(Get-Clipboard)"
+          Stop-Process -Id $s.Id -ErrorAction SilentlyContinue
+          Get-Process -Name notepad -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep 2
+          Get-Content "$env:LOCALAPPDATA\StarProject\webview.log" -ErrorAction SilentlyContinue | Select-Object -Last 5 | ForEach-Object { Note "webview.log: $_" }
+          Remove-Item "$env:LOCALAPPDATA\StarProject\prefs.json" -ErrorAction SilentlyContinue
           # ── 傳統介面 ──
           $p = Start-Process -FilePath .\SC-zhTW-Installer.exe -ArgumentList '--classic' -PassThru
           Start-Sleep -Seconds 6; Shot '1-open'

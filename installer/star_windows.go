@@ -149,6 +149,7 @@ func starMain(marker string) bool {
 	}
 	wv.SetSize(int(900*scale/96), int(620*scale/96), webview2.HintMin)
 	starPk = argPack()
+	initQuickArgs()
 	bindAll(marker)
 	wv.SetHtml(starHTML)
 	wv.Run()
@@ -175,9 +176,11 @@ type packInfo struct {
 }
 
 type prefs struct {
-	Kind   string `json:"kind"`
-	Folder string `json:"folder"`
-	Pin    bool   `json:"pin"`
+	Kind       string `json:"kind"`
+	Folder     string `json:"folder"`
+	Pin        bool   `json:"pin"`
+	Quick      bool   `json:"quick"`
+	QuickTrans bool   `json:"quickTrans"`
 }
 
 func prefsPath() string { return filepath.Join(starDir(), "prefs.json") }
@@ -278,6 +281,10 @@ func bindAll(marker string) {
 		if pr.Pin {
 			setTopmost(true)
 		}
+		if hasArg("--quick-on") {
+			pr.Quick = true
+		}
+		go watchGame()
 		page := ""
 		for _, a := range os.Args[1:] {
 			if strings.HasPrefix(a, "--page=") {
@@ -395,6 +402,8 @@ func bindAll(marker string) {
 		job(id, func() (interface{}, error) { return translateEN(text) })
 	})
 	wv.Bind("goDict", func() string { return decodeTxt })
+	wv.Bind("goQuick", func(on, trans bool) bool { return setQuick(on, trans) })
+	wv.Bind("goQuickTr", func(id int, en string) { quickTranslated(id, en) })
 	wv.Bind("goLog", func(s string) { log.Println(s) })
 	wv.Bind("goCopy", func(text string) bool { return setClipboard(text) })
 	wv.Bind("goPin", func(on bool) { setTopmost(on) })
