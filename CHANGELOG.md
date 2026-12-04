@@ -1,5 +1,8 @@
 # 更新紀錄
 
+## 2026-12-04
+- **地點換行規則**：`locFmt` 的 `wrapbracket` 改成先用「中文 [English]」一行，整行超過 30 個字（`LOC_WRAP_AT`，以字元計，中英文都算）才換成「中文⏎[English]」。修正商店「選擇目的地」下拉選單疊字。
+
 ## 2026-12-03
 - **小隊頻道名稱亂碼**：`chat_command_party` 是小隊頻道的名稱，顯示在通訊頻道清單、語音通訊面板（字型沒有中文），加入 `DEFAULT_FORCE_EXO` 與 `KEEP_EN_PURE`，維持英文 `party`。
 - **繁星計畫：啟動遊戲**（`installer/launcher_windows.go`）：從遊戲資料夾旁、Program Files、各磁碟常見位置找 `RSI Launcher.exe`，用 ShellExecute 開啟（已執行時再開一次會把原視窗叫出來）；側欄每 5 秒更新 Launcher／遊戲狀態。

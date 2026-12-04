@@ -507,12 +507,15 @@ Everus Harbor => 埃弗勒斯空間站
 Baijini Point => 拜基尼空間站
 Port Tressler => 特雷斯勒空間站
 `;
-  // 地點格式：wrapbracket＝中文⏎[English]（預設）；bracket＝中文 [English]；line＝English 中文；wrap＝English⏎中文
+  // 地點格式：wrapbracket＝中文 [English]，整行超過 30 個字（中英文都算）才換行成 中文⏎[English]（預設）；
+  // bracket＝中文 [English]；line＝English 中文；wrap＝English⏎中文
+  const LOC_WRAP_AT = 30;
   function locFmt(en, zh, layout) {
     if (layout === 'line') return en + ' ' + zh;
     if (layout === 'wrap') return en + '\\n' + zh;
-    if (layout === 'wrapbracket') return zh + '\\n[' + en + ']';
-    return zh + ' [' + en + ']';
+    const one = zh + ' [' + en + ']';
+    if (layout === 'wrapbracket' && [...one].length > LOC_WRAP_AT) return zh + '\\n[' + en + ']';
+    return one;
   }
   function locProposals(entries, exo, o) {
     // 星系名稱：有 XxxSystem / Xxx_Star 鍵，或值是「Xxx System」

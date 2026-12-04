@@ -468,6 +468,8 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
   <section class="changelog" aria-label="更新紀錄">
     <h2>更新紀錄</h2>
     <dl>
+      <dt><time datetime="2026-12-04">2026-12-04</time></dt>
+      <dd><b>地點名稱：短的維持一行</b>：地點、任務地點改成「中文 [English]」一行，整行超過 30 個字（中英文都算）才換行成「中文⏎[English]」。商店「選擇目的地」這類只能顯示一行的地方，短的地名不會再疊字；HUD 上很長的地點一樣會換行。</dd>
       <dt><time datetime="2026-12-03">2026-12-03</time></dt>
       <dd><b>修正小隊頻道名稱亂碼</b>：通訊頻道清單和語音通訊面板裡，小隊頻道顯示成「å°é」亂碼。那個位置的字型沒有中文字，小隊頻道名稱改回英文 party（雙語版、全繁中版都是）。</dd>
       <dd><b>繁星計畫：啟動遊戲</b>：側欄新增「啟動遊戲」按鈕，沒開的話會幫你開啟 RSI Launcher，已經開著就切到前面；下方會顯示 Launcher／遊戲是否執行中。</dd>
@@ -606,7 +608,7 @@ const CATS = [
   {id:'fill',   name:'補充翻譯', hint:'漢化包漏翻、在詞彙表補上的條目（如量子信標）', auto:true},
   {id:'force',  name:'固定用 '+SRC, hint:'詞彙表裡指定不翻譯的條目', auto:true},
   {id:'bi',     name:'裝備／物品（英⏎中）', hint:'英文一行、中文一行（商店終端只會顯示英文那行）；中文用台灣繁中，缺的用汉化组', auto:true},
-  {id:'mloc',   name:'任務地點（中⏎[英]）', hint:'中文一行、[English] 一行（HUD 任務目標太長所以換行；中文用台灣繁中，缺的用汉化组）', auto:true},
+  {id:'mloc',   name:'任務地點（中 [英]）', hint:'中文 [English] 一行；整行超過 30 個字才換行成 中文⏎[English]（中文用台灣繁中，缺的用汉化组）', auto:true},
   {id:'ship',   name:'飛船（英＋中）', hint:'英文一行、中文在下一行（如 Drake Cutlass Black ⏎ 德雷克 黑彎刀），遊戲清單照廠商英文排序', auto:true},
   {id:'loc',    name:'地點（中⏎[英]）', hint:'中文一行、[English] 一行（如 羅威爾⏎[Lorville]）；中文用台灣繁中，缺的用漢化包、汉化组；CRU-L1 等縮寫保留英文', auto:true},
   {id:'comp',   name:'零件等級', hint:'MIL-1C "Bracer" → 軍規1C-Bracer', auto:true},
