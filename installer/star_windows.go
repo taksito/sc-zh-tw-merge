@@ -181,6 +181,12 @@ type prefs struct {
 	Pin    bool   `json:"pin"`
 	Quick  bool   `json:"quick"`
 	Hotkey hotkey `json:"hotkey"`
+	// 截圖（預設開啟，所以存「關閉」）
+	ShotOff  bool   `json:"shotOff"`
+	ShotKey  hotkey `json:"shotKey"`
+	ShotDir  string `json:"shotDir"`
+	ShotFmt  string `json:"shotFmt"`
+	ShotMute bool   `json:"shotMute"`
 }
 
 func prefsPath() string { return filepath.Join(starDir(), "prefs.json") }
@@ -409,6 +415,24 @@ func bindAll(marker string) {
 		job(id, func() (interface{}, error) { return openLauncher(folders) })
 	})
 	wv.Bind("goQuick", func(on bool, k hotkey) bool { return setQuick(on, k) })
+	wv.Bind("goShot", func(o shotOpts) map[string]interface{} {
+		ok := setShot(o)
+		quickMu.Lock()
+		d := shotDir
+		quickMu.Unlock()
+		return map[string]interface{}{"ok": ok, "dir": d}
+	})
+	wv.Bind("goPickShotDir", func() string { return pickFolder(starHwnd) })
+	wv.Bind("goOpenFile", func(path string) {
+		pShellExecuteW.Call(starHwnd, uintptr(unsafe.Pointer(u16("open"))), uintptr(unsafe.Pointer(u16(path))), 0, 0, 1)
+	})
+	wv.Bind("goShotsFolder", func() {
+		quickMu.Lock()
+		d := shotDir
+		quickMu.Unlock()
+		os.MkdirAll(d, 0o755)
+		pShellExecuteW.Call(starHwnd, uintptr(unsafe.Pointer(u16("open"))), uintptr(unsafe.Pointer(u16(d))), 0, 0, 1)
+	})
 	wv.Bind("goLog", func(s string) { log.Println(s) })
 	wv.Bind("goCopy", func(text string) bool { return setClipboard(text) })
 	wv.Bind("goPin", func(on bool) { setTopmost(on) })

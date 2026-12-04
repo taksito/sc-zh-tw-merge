@@ -326,7 +326,8 @@ var hookCB = syscall.NewCallback(func(code int, wParam uintptr, lParam *kbdLL) u
 		return next()
 	}
 	quickMu.Lock()
-	k := quickKey
+	k, qOn := quickKey, quickOn
+	sk, sOn := shotKey, shotOn
 	quickMu.Unlock()
 	down := wParam == 0x0100 || wParam == 0x0104 // WM_KEYDOWN／WM_SYSKEYDOWN
 	up := wParam == 0x0101 || wParam == 0x0105
@@ -334,7 +335,17 @@ var hookCB = syscall.NewCallback(func(code int, wParam uintptr, lParam *kbdLL) u
 		swallowUpVK = 0
 		return 1
 	}
-	if !down || lParam.vk != k.VK {
+	// 截圖快速鍵
+	if down && sOn && lParam.vk == sk.VK && (lParam.flags&0x10 == 0 || quickTest) && modsMatch(sk) {
+		if fg, _, _ := pGetForegroundWindow.Call(); isTargetWindow(fg) {
+			if swallowUpVK != sk.VK { // 按住不放的連發只截一張
+				go takeShot(fg)
+			}
+			swallowUpVK = sk.VK
+			return 1
+		}
+	}
+	if !qOn || !down || lParam.vk != k.VK {
 		return next()
 	}
 	if lParam.flags&0x10 != 0 && !quickTest { // 別的程式模擬的按鍵不理
@@ -409,10 +420,18 @@ func setQuick(on bool, k hotkey) bool {
 		quickKey = k
 	}
 	quickMu.Unlock()
-	if on {
-		if quickPopup == 0 {
-			startQuickThread()
-		}
+	if on && quickPopup == 0 {
+		startQuickThread()
+	}
+	return refreshHook()
+}
+
+// 快速輸入或截圖有一個開著，就需要鍵盤鉤子
+func refreshHook() bool {
+	quickMu.Lock()
+	need := quickOn || shotOn
+	quickMu.Unlock()
+	if need {
 		startHook()
 		return hookThread != 0
 	}

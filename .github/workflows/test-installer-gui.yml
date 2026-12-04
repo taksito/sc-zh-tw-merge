@@ -125,6 +125,22 @@ jobs:
           Start-Sleep 2
           Get-Content "$env:LOCALAPPDATA\StarProject\webview.log" -ErrorAction SilentlyContinue | Select-String 'selftest|快速鍵|已送到' | ForEach-Object { Note "webview.log: $_" }
           Remove-Item "$env:LOCALAPPDATA\StarProject\prefs.json" -ErrorAction SilentlyContinue
+          # ── 遊戲截圖（記事本當遊戲，按 F7）──
+          $np = Start-Process notepad -PassThru; Start-Sleep 3
+          $s = Start-Process -FilePath .\SC-zhTW-Installer.exe -ArgumentList '--quick-target=notepad.exe','--page=shot' -PassThru
+          Start-Sleep -Seconds 10
+          Get-Process -Name notepad -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1
+          $np = Start-Process notepad -PassThru; Start-Sleep 3
+          [System.Windows.Forms.SendKeys]::SendWait('截圖測試 screenshot test')
+          [System.Windows.Forms.SendKeys]::SendWait('{F7}')
+          Start-Sleep 4
+          $shotDir = Join-Path ([Environment]::GetFolderPath('MyPictures')) 'Star Citizen 截圖'
+          Get-ChildItem $shotDir -ErrorAction SilentlyContinue | ForEach-Object { Note "截圖檔案：$($_.Name) $($_.Length) bytes" }
+          Get-ChildItem $shotDir -Filter *.png -ErrorAction SilentlyContinue | Select-Object -First 1 | ForEach-Object { Copy-Item $_.FullName (Join-Path $out 's0-captured.png') }
+          $ws2 = New-Object -ComObject WScript.Shell; $null = $ws2.AppActivate($s.Id); Start-Sleep 2; Shot 's1-shot-page'
+          Stop-Process -Id $s.Id -ErrorAction SilentlyContinue
+          Get-Process -Name notepad -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep 2
           # ── 啟動遊戲：放一個假的 RSI Launcher（其實是記事本），自動按「啟動遊戲」──
           $rl = 'C:\Program Files\Roberts Space Industries\RSI Launcher'
           New-Item -ItemType Directory -Force -Path $rl | Out-Null

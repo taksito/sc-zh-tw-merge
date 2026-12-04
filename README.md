@@ -70,6 +70,7 @@
 - **語言包**：一鍵更新到每天自動產生的最新版（雙語版／全繁中版）；也能安裝網頁合併台做的 zip（可直接拖進視窗）、切回英文。寫入 `LIVE\Data\Localization\chinese_(traditional)\global.ini` 並設定 `user.cfg`，舊檔備份到 `LIVE\語言包備份\日期時間\`。
 - **中文輸入**：跟網站的中文字元轉換器一樣，把中文轉成遊戲聊天用的代碼，可附英文翻譯並複製。
 - **遊戲內快速輸入**（預設關閉）：Star Citizen 在前景時按快速鍵（預設 `\`，可自訂）叫出輸入框，打中文按 Enter，自動開聊天框、貼上、送出。偵測到獨佔全螢幕時不啟動。
+- **遊戲截圖**：Star Citizen 在前景時按 F7（可自訂）截圖，存成 PNG／JPG 到「圖片\Star Citizen 截圖」。
 - **啟動遊戲**：開啟 RSI Launcher（已開著就切到前面）。
 - 電腦沒有 WebView2 時自動改用傳統介面（`--classic` 也可以強制使用）。設定與紀錄在 `%LOCALAPPDATA%\StarProject`。
 
@@ -82,7 +83,8 @@
 | `core.go` | 找遊戲、讀語言包、安裝／移除、備份 |
 | `autoupdate.go` | 下載自動更新版並核對 SHA-256 |
 | `star_windows.go`、`ui/index.html` | 新介面（WebView2） |
-| `quick_windows.go` | 遊戲內快速輸入 |
+| `quick_windows.go` | 遊戲內快速輸入、鍵盤鉤子 |
+| `shot_windows.go` | 遊戲截圖 |
 | `launcher_windows.go` | 開啟 RSI Launcher |
 | `gui_windows.go` | 傳統介面 |
 

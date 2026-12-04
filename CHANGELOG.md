@@ -1,5 +1,8 @@
 # 更新紀錄
 
+## 2026-12-05
+- **繁星計畫：遊戲截圖**（`installer/shot_windows.go`）：同一個低階鍵盤鉤子多處理截圖鍵（預設 F7，可錄製自訂，不能和快速輸入同鍵），Star Citizen 在前景時用 GDI BitBlt（CAPTUREBLT）擷取遊戲視窗客戶區，存 PNG（BestSpeed）或 JPG（95），預設 `%USERPROFILE%\Pictures\Star Citizen 截圖`；全黑時提示改無邊框；介面顯示最近 12 張縮圖。快速輸入和截圖任一開啟就掛鉤子（`refreshHook`）。
+
 ## 2026-12-04
 - **地點統一寫法**（`placeFix`，兩版輸出最後一步）：`RR_(ARC|CRU|HUR|MIC)_Ln(_clinic)` 雙語版去掉英文；英文為「… at Hurston's L1 Lagrange point」的任務地點改用對應休息站名稱；「People's Service Station X (in the Keeger Belt)」雙語版→「(位於基格帶的)人民服務站 PSS [X]」，全繁中版→「人民服務站 希臘字母中文」。
 - **地點換行規則**：`locFmt` 的 `wrapbracket` 改成先用「中文 [English]」一行，整行超過 30 個字（`LOC_WRAP_AT`，以字元計，中英文都算）才換成「中文⏎[English]」。修正商店「選擇目的地」下拉選單疊字。

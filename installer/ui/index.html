@@ -173,6 +173,19 @@ kbd{display:inline-block;font:600 12px var(--hud);color:var(--gold2);border:1px 
 
 .capture{font-size:26px;letter-spacing:.06em;color:var(--gold2);text-align:center;padding:18px 0 6px;min-height:64px}
 
+/* 截圖 */
+.shotrow{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.shotkey{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 26px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.shotkey kbd{font-size:26px;padding:4px 16px;border-bottom-width:3px}
+.shotkey small{color:var(--mut);font-size:12px}
+.shotcard.live{box-shadow:0 0 0 1px rgba(94,230,168,.35),0 10px 30px rgba(0,0,0,.35)}
+.pathbox{flex:1;min-width:0;background:rgba(4,8,18,.7);border:1px solid var(--line2);border-radius:10px;padding:9px 14px;font:13px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--cyan2)}
+.shotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.shotgrid div[data-p]{cursor:pointer;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000;transition:.15s}
+.shotgrid div[data-p]:hover{border-color:var(--gold);transform:translateY(-2px)}
+.shotgrid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.shotgrid span{display:block;font:11px var(--mono);color:var(--mut);padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 /* 紀錄 */
 .log{font:12.5px/1.6 var(--mono);color:#b9c6de;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:12px;padding:12px 14px;height:320px;overflow-y:auto;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
 .log .ok{color:var(--ok)}.log .err{color:var(--err)}.log .sec{color:var(--gold)}.log .t{color:var(--dim)}
@@ -213,6 +226,7 @@ kbd{display:inline-block;font:600 12px var(--hud);color:var(--gold2);border:1px 
     <nav>
       <button data-p="pack" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>語言包<span class="dot" id="navDot"></span></button>
       <button data-p="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>中文輸入</button>
+      <button data-p="shot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>遊戲截圖</button>
       <button data-p="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>紀錄與說明</button>
     </nav>
     <div class="launchbox">
@@ -341,6 +355,37 @@ kbd{display:inline-block;font:600 12px var(--hud);color:var(--gold2);border:1px 
       </div>
     </section>
 
+    <!-- 遊戲截圖 -->
+    <section class="page" id="p-shot">
+      <div class="ph">
+        <div><div class="kicker">SCREENSHOT</div><h1>遊戲截圖</h1></div>
+        <p>遊戲裡按 Print Screen 沒反應？用這個</p>
+      </div>
+      <div class="card shotcard">
+        <h3>CAPTURE <i>截圖快速鍵</i></h3>
+        <div class="shotrow">
+          <div class="shotkey"><span id="shkBig"><kbd>F7</kbd></span><small>在遊戲裡按下就截圖</small></div>
+          <div class="qopts">
+            <label class="sw"><input type="checkbox" id="optShot" checked><i></i>開啟遊戲截圖</label>
+            <label class="sw"><input type="checkbox" id="optShotMute" checked><i></i>截圖時發出提示音</label>
+            <button class="btn" id="btnShotKey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>設定截圖按鍵（目前 <span id="shkShow">F7</span>）</button>
+          </div>
+        </div>
+        <p class="hint">只在 Star Citizen 在前景時有作用。遊戲要用「無邊框視窗」或「視窗」模式；「全螢幕」可能會截到黑畫面。繁星計畫要保持開著（可以縮小）。</p>
+      </div>
+      <div class="card mt">
+        <h3>SAVE <i>存檔</i></h3>
+        <div class="row"><div class="pathbox" id="shotDir">—</div><button class="btn" id="btnShotDir">變更…</button><button class="btn gold" id="btnShotOpen">開啟資料夾</button></div>
+        <div class="row" style="margin-top:12px"><span style="color:var(--mut);font-size:13px">格式</span>
+          <div class="seg" id="shotFmt"><button data-f="png" class="on">PNG（畫質最好）</button><button data-f="jpg">JPG（檔案較小）</button></div>
+        </div>
+      </div>
+      <div class="card mt">
+        <h3>RECENT <i>最近截圖</i><span class="gstate" id="shotCount">還沒有截圖</span></h3>
+        <div class="shotgrid" id="shotGrid"><div class="empty-note">在遊戲裡按截圖鍵，照片會出現在這裡，點一下可以打開。</div></div>
+      </div>
+    </section>
+
     <!-- 紀錄 -->
     <section class="page" id="p-log">
       <div class="ph">
@@ -387,6 +432,7 @@ function renderGame(){
   else html = `<span class="led ok"></span><span>${esc(name)} 執行中${gameMode ? ' · ' + MODE[gameMode] : ''}${on ? ' · 待命' : ''}</span>`;
   $('#gState').innerHTML = html;
   document.querySelector('.quick').classList.toggle('live', gameOn && on && gameMode !== 'fullscreen');
+  const sc = document.querySelector('.shotcard'); if (sc) sc.classList.toggle('live', gameOn && !S.prefs.shotOff);
 }
 
 /* ---------- 星空 ---------- */
@@ -670,20 +716,17 @@ function keyName(e){
 }
 const MOD_CODES = /^(Shift|Control|Alt|Meta)(Left|Right)$/;
 function isTypingKey(vk){ if (vk === 0xDC) return false; return (vk >= 0x30 && vk <= 0x39) || (vk >= 0x41 && vk <= 0x5A) || [0x20, 0x0D, 0x08, 0x09, 0x1B].includes(vk) || (vk >= 0xBA && vk <= 0xC0) || (vk >= 0xDB && vk <= 0xDF); }
-$('#btnHotkey').onclick = () => {
-  $('#dlgT').textContent = '設定遊戲內快速鍵';
-  $('#dlgB').innerHTML = '<div class="capture" id="capShow">請按下想用的按鍵…</div><p class="hint" style="text-align:center">預設是 \\。也可以用 Insert、Home、Pause、F 鍵這類打字很少用到的鍵。可以加 Alt 或 Shift 組合；Ctrl 在遊戲裡是蹲下，盡量不要用。</p>';
+// 共用的「錄製快速鍵」視窗
+function hotkeyDialog({title, tip, def, onSave, other}){
+  $('#dlgT').textContent = title;
+  $('#dlgB').innerHTML = '<div class="capture" id="capShow">請按下想用的按鍵…</div><p class="hint" style="text-align:center">' + tip + '</p>';
   const bt = $('#dlgBt'); bt.innerHTML = '';
   let picked = null;
   const close = () => { removeEventListener('keydown', onKey, true); $('#mask').classList.remove('on'); };
   const mk = (label, fn, cls) => { const b = document.createElement('button'); b.className = 'btn ' + (cls||''); b.textContent = label; b.onclick = fn; b.tabIndex = -1; bt.appendChild(b); return b; };
-  mk('還原預設（\\）', () => { picked = Object.assign({}, DEFAULT_HK); $('#capShow').textContent = '\\'; });
+  mk('還原預設（' + hkLabel(def) + '）', () => { picked = Object.assign({}, def); $('#capShow').textContent = hkLabel(def); });
   mk('取消', close);
-  const ok = mk('使用這個鍵', async () => {
-    if (!picked) return;
-    close(); S.prefs.hotkey = picked; savePrefs(); renderHk(); await applyQuick();
-    addLog('快速鍵改成 ' + hkLabel()); toast('快速鍵：' + hkLabel());
-  }, 'gold');
+  mk('使用這個鍵', async () => { if (!picked) return; close(); await onSave(picked); }, 'gold');
   function onKey(e){
     e.preventDefault(); e.stopPropagation();
     try { goLog('capture key code=' + e.code + ' keyCode=' + e.keyCode); } catch(_){}
@@ -692,6 +735,8 @@ $('#btnHotkey').onclick = () => {
     if (!vk) return;
     const k = {vk, ctrl: e.ctrlKey, alt: e.altKey, shift: e.shiftKey, label: keyName(e)};
     if (isTypingKey(vk) && !k.ctrl && !k.alt) { picked = null; $('#capShow').innerHTML = `<span style="color:var(--err)">${esc(hkLabel(k))} 打字時會用到，請換一個</span>`; return; }
+    const o = other && other();
+    if (o && o.vk === k.vk && !!o.ctrl === k.ctrl && !!o.alt === k.alt && !!o.shift === k.shift) { picked = null; $('#capShow').innerHTML = `<span style="color:var(--err)">${esc(hkLabel(k))} 已經用在另一個功能了</span>`; return; }
     picked = k;
     $('#capShow').innerHTML = esc(hkLabel(k)) + (k.ctrl ? '<div class="hint" style="color:var(--warn)">含 Ctrl：按下時角色可能會蹲下</div>' : '');
   }
@@ -699,7 +744,46 @@ $('#btnHotkey').onclick = () => {
   $('#mask').classList.add('on');
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   window.focus();
+}
+$('#btnHotkey').onclick = () => hotkeyDialog({
+  title: '設定遊戲內快速輸入的按鍵', def: DEFAULT_HK, other: () => shk(),
+  tip: '預設是 \\。也可以用 Insert、Home、Pause、F 鍵這類打字很少用到的鍵。可以加 Alt 或 Shift 組合；Ctrl 在遊戲裡是蹲下，盡量不要用。',
+  onSave: async k => { S.prefs.hotkey = k; savePrefs(); renderHk(); await applyQuick(); addLog('快速輸入按鍵改成 ' + hkLabel()); toast('快速輸入：' + hkLabel()); }
+});
+
+/* ---------- 遊戲截圖 ---------- */
+const DEFAULT_SHK = {vk: 0x76, ctrl: false, alt: false, shift: false, label: 'F7'};
+const shk = () => (S.prefs.shotKey && S.prefs.shotKey.vk) ? S.prefs.shotKey : DEFAULT_SHK;
+let shots = [];
+function renderShotKey(){ const h = hkLabel(shk()).split('+').map(x => `<kbd>${esc(x)}</kbd>`).join('+'); $('#shkShow').innerHTML = h; $('#shkBig').innerHTML = h; }
+async function applyShot(){
+  const r = await goShot({on: !S.prefs.shotOff, key: shk(), dir: S.prefs.shotDir || '', fmt: S.prefs.shotFmt || 'png', mute: !!S.prefs.shotMute});
+  $('#shotDir').textContent = r.dir; $('#shotDir').title = r.dir;
+  if (!S.prefs.shotOff && !r.ok) addLog('✘ 無法開啟截圖快速鍵（鍵盤監聽失敗）');
+  document.querySelectorAll('#shotFmt button').forEach(b => b.classList.toggle('on', b.dataset.f === (S.prefs.shotFmt || 'png')));
+  $('.shotcard').classList.toggle('live', !S.prefs.shotOff && gameOn);
+}
+$('#optShot').onchange = async e => { S.prefs.shotOff = !e.target.checked; savePrefs(); await applyShot(); addLog(S.prefs.shotOff ? '遊戲截圖：已關閉' : `遊戲截圖：已開啟（在遊戲裡按 ${hkLabel(shk())}）`); };
+$('#optShotMute').onchange = e => { S.prefs.shotMute = !e.target.checked; savePrefs(); applyShot(); };
+document.querySelectorAll('#shotFmt button').forEach(b => b.onclick = () => { S.prefs.shotFmt = b.dataset.f; savePrefs(); applyShot(); });
+$('#btnShotKey').onclick = () => hotkeyDialog({
+  title: '設定截圖按鍵', def: DEFAULT_SHK, other: () => S.prefs.quick ? hk() : null,
+  tip: '預設是 F7。建議用 F 鍵、Insert、Home、Pause 這類遊戲裡用不到的鍵。',
+  onSave: async k => { S.prefs.shotKey = k; savePrefs(); renderShotKey(); await applyShot(); addLog('截圖按鍵改成 ' + hkLabel(k)); toast('截圖：' + hkLabel(k)); }
+});
+$('#btnShotDir').onclick = async () => { const d = await goPickShotDir(); if (!d) return; S.prefs.shotDir = d; savePrefs(); await applyShot(); addLog('截圖資料夾：' + d); };
+$('#btnShotOpen').onclick = () => goShotsFolder();
+$('#shotGrid').onclick = e => { const d = e.target.closest('[data-p]'); if (d) goOpenFile(d.dataset.p); };
+STAR.shotDone = (path, thumbUrl, err) => {
+  if (!path) { addLog('✘ 截圖失敗：' + err); toast('截圖失敗：' + err); return; }
+  shots.unshift({path, thumbUrl}); shots = shots.slice(0, 12);
+  const name = path.split(/[\\/]/).pop();
+  addLog('✔ 截圖已存：' + name);
+  if (err) { addLog('⚠ ' + err); toast(err); }
+  $('#shotCount').textContent = `這次開啟後拍了 ${++shotN} 張`;
+  $('#shotGrid').innerHTML = shots.map(s => `<div data-p="${esc(s.path)}" title="${esc(s.path)}"><img src="${s.thumbUrl}" alt=""><span>${esc(s.path.split(/[\\/]/).pop())}</span></div>`).join('');
 };
+let shotN = 0;
 $('#optPin').onchange = e => { goPin(e.target.checked); S.prefs.pin = e.target.checked; savePrefs(); toast(e.target.checked ? '視窗會保持在最上層' : '已取消置頂'); };
 
 /* ---------- 啟動 ---------- */
@@ -712,6 +796,7 @@ $('#optPin').onchange = e => { goPin(e.target.checked); S.prefs.pin = e.target.c
     S.pack = init.pack; renderPack(); renderKind();
     $('#optPin').checked = !!S.prefs.pin;
     $('#optQuick').checked = !!S.prefs.quick; renderHk();
+    $('#optShot').checked = !S.prefs.shotOff; $('#optShotMute').checked = !S.prefs.shotMute; renderShotKey(); applyShot();
     addLog('繁星計畫 v' + init.version + ' 啟動');
     addLog(S.folders.length ? `找到 ${S.folders.length} 個遊戲資料夾` : '沒有自動找到遊戲資料夾，請按「瀏覽…」選擇 StarCitizen\\LIVE');
     if (init.pack) addLog('語言包：' + init.pack.path);
