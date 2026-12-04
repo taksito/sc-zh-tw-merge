@@ -469,6 +469,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
     <h2>更新紀錄</h2>
     <dl>
       <dt><time datetime="2026-12-04">2026-12-04</time></dt>
+      <dd><b>休息站、人民服務站名稱統一</b>：斯坦頓拉格朗日點休息站只留代號和中文（CRU-L1 巨夢站、CRU-L1 巨夢診所），任務地點「十字軍 L1 拉格朗日點的宏偉夢想站」也統一成「CRU-L1 巨夢站」。Nyx 人民服務站雙語版改成「人民服務站 PSS [Alpha]」、全繁中版「人民服務站 阿爾法」，任務地點同一寫法；德爾塔站位置更正為基格帶。</dd>
       <dd><b>地點名稱：短的維持一行</b>：地點、任務地點改成「中文 [English]」一行，整行超過 30 個字（中英文都算）才換行成「中文⏎[English]」。商店「選擇目的地」這類只能顯示一行的地方，短的地名不會再疊字；HUD 上很長的地點一樣會換行。</dd>
       <dt><time datetime="2026-12-03">2026-12-03</time></dt>
       <dd><b>修正小隊頻道名稱亂碼</b>：通訊頻道清單和語音通訊面板裡，小隊頻道顯示成「å°é」亂碼。那個位置的字型沒有中文字，小隊頻道名稱改回英文 party（雙語版、全繁中版都是）。</dd>
@@ -1270,10 +1271,37 @@ function lcode(v){
           .replace(/([十赫弧微])-L(\d)/g, (m, a, n) => LCODE[a] + '-L' + n)
           .replace(/派 ?(\d) L(\d)/g, 'PYR$1 L$2');
 }
+// ---------- 地點統一寫法 ----------
+// 斯坦頓拉格朗日點休息站：只留「代號 中文」（CRU-L1 巨夢站），任務地點也統一成同一個名稱
+// Nyx 人民服務站：雙語版「人民服務站 PSS [Alpha]」，全繁中版「人民服務站 阿爾法」
+const RR_KEY = /^RR_(ARC|CRU|HUR|MIC)_L\d(_clinic)?$/;
+const RR_PLANET = {Hurston: 'HUR', Crusader: 'CRU', ArcCorp: 'ARC', microTech: 'MIC', MicroTech: 'MIC'};
+const PSS_ZH = {Alpha: '阿爾法', Beta: '貝塔', Gamma: '伽瑪', Delta: '德爾塔', Epsilon: '艾普西隆', Theta: '西塔', Lambda: '拉姆達', Omicron: '奧米克戎', Sigma: '西格瑪', Omega: '歐米茄'};
+const PSS_WHERE = {'Keeger Belt': '基格帶'};
+const stripEn = v => String(v).replace(/(?:\\n| )\[[^\]]*\]$/, '');
+function placeFix(e, v, pure){
+  if (typeof v !== 'string') return v;
+  const en = String(e.exo || e.van || '').trim();
+  if (RR_KEY.test(e.k)) return pure ? v : stripEn(v);
+  let m = /^mission_location_/i.test(e.k) && en.match(/^.+? at (Hurston|Crusader|ArcCorp|microTech|MicroTech)'s L(\d) Lagrange point$/);
+  if (m) {
+    const rr = byKey.get('RR_' + RR_PLANET[m[1]] + '_L' + m[2]);
+    if (rr) { const base = dedupe(lcode(pure ? pureValue(rr) : finalValue(rr)), rr); return nameFix(stripEn(base)); }
+    return v;
+  }
+  m = en.match(/^People's Service Station (\w+)(?: in the (.+))?$/);
+  if (m && PSS_ZH[m[1]]) {
+    const name = pure ? '人民服務站 ' + PSS_ZH[m[1]] : '人民服務站 PSS [' + m[1] + ']';
+    if (!m[2]) return name;
+    const where = PSS_WHERE[m[2]];
+    return where ? '位於' + where + '的' + name : v;
+  }
+  return v;
+}
 function buildPureOutput(){
   EN2ZH = null;
   const eol = parsed.exo.crlf ? '\r\n' : '\n';
-  let out = M.buildIni(result.entries, e => dbg(nameFix(dedupe(lcode(pureValue(e)), e))), eol);
+  let out = M.buildIni(result.entries, e => dbg(placeFix(e, nameFix(dedupe(lcode(pureValue(e)), e)), true)), eol);
   if ($('#addDecode').checked && DECODE.length) out += DECODE.filter(l => !byKey.has(l.slice(0, l.indexOf('=')))).join(eol) + eol;
   return out;
 }
@@ -1310,7 +1338,7 @@ $('#pIni').onclick = async () => { toast('正在產生全繁中版…'); await t
 
 function buildOutput(){
   const eol = parsed.exo.crlf ? '\r\n' : '\n';
-  let out = M.buildIni(result.entries, e => dbg(nameFix(biLabel(e, dedupe(lcode(finalValue(e)), e)))), eol);
+  let out = M.buildIni(result.entries, e => dbg(placeFix(e, nameFix(biLabel(e, dedupe(lcode(finalValue(e)), e))), false)), eol);
   if ($('#addDecode').checked && DECODE.length) {
     const have = byKey;
     const extra = DECODE.filter(l => !have.has(l.slice(0, l.indexOf('='))));
