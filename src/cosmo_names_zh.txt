@@ -1,5 +1,5 @@
 # 雙語版名稱用的中文（繁體，直接使用）
-# 來源：Cosmo Chang《星際公民》台灣繁體中文化語言包 https://github.com/cosmo-chang-1701/sc-translation-pack（Alpha 5.0 版本 取於 2026-12-03）
+# 來源：Cosmo Chang《星際公民》台灣繁體中文化語言包 https://github.com/cosmo-chang-1701/sc-translation-pack（Alpha 5.0 版本 取於 2026-12-05）
 # 授權：CC BY-NC-SA 4.0（姓名標示—非商業性—相同方式分享）；這份檔案與使用它產生的語言包文字依同一授權提供
 # 由 tools/make_cosmo_names.py 產生，請勿手動修改
 AaronHalo=亞倫環
@@ -9623,7 +9623,6 @@ item_Name_srvl_utility_light_arms_02_01_02=瘴氣 臂甲 盜獵者
 item_Name_srvl_utility_light_arms_02_01_13=瘴氣 臂甲 落日
 item_Name_srvl_utility_light_arms_02_01_15=瘴氣 臂甲 林鼠
 item_Name_srvl_utility_light_arms_02_01_16=瘴氣 臂甲 獵手
-item_Name_srvl_utility_light_backpack_01_01_01=瘴氣 背包
 item_Name_srvl_utility_light_backpack_01_01_02=瘴氣 背包 盜獵者
 item_Name_srvl_utility_light_backpack_01_01_13=瘴氣 背包 落日
 item_Name_srvl_utility_light_backpack_01_01_15=瘴氣 背包 林鼠
