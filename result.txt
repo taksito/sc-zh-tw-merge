@@ -1,0 +1,37 @@
+WebView2 Runtime：158.0.4370.45
+新介面視窗：262642  傳統視窗：0
+webview.log: 2026/12/07 05:34:46 繁星計畫 v3.0.0 啟動
+webview.log: 2026/12/07 05:34:46 找到 1 個遊戲資料夾
+webview.log: 2026/12/07 05:34:46 語言包：C:\Users\runneradmin\Downloads\global_zh-TW.zip
+webview.log: 2026/12/07 05:34:46 ℹ 這個資料夾還沒有中文語言包
+剪貼簿：[zh]@9M@08@WB@00@03U@0JG@Q9@AP Area18  [en]Does anyone want to run the goods together? Area18
+翻譯測試：200 [[["Hello","你好",null,null,10]],null,"zh-CN",null,null,null,1,[],[["zh-CN"],null,[1],["zh-CN"]]]
+webview.log: 2026/12/07 05:35:10 繁星計畫 v3.0.0 啟動
+webview.log: 2026/12/07 05:35:10 找到 1 個遊戲資料夾
+webview.log: 2026/12/07 05:35:10 語言包：C:\Users\runneradmin\Downloads\global_zh-TW.zip
+webview.log: 2026/12/07 05:35:11 ℹ 這個資料夾還沒有中文語言包
+快速輸入剪貼簿：[zh]@9M@08@WB@00@03U@0JG@Q9@AP Area18
+webview.log: 2026/12/07 05:35:37 繁星計畫 v3.0.0 啟動
+webview.log: 2026/12/07 05:35:37 找到 1 個遊戲資料夾
+webview.log: 2026/12/07 05:35:37 語言包：C:\Users\runneradmin\Downloads\global_zh-TW.zip
+webview.log: 2026/12/07 05:35:37 ℹ 這個資料夾還沒有中文語言包
+webview.log: 2026/12/07 05:35:52 ✔ 已送到遊戲：有人要一起跑貨嗎 Area18
+F9 快速輸入剪貼簿：[zh]@KE@051@0P6@01A@T8
+webview.log: 2026/12/07 05:36:14 selftest capShow=F9
+webview.log: 2026/12/07 05:36:14 selftest hk=F9
+webview.log: 2026/12/07 05:36:22 ✔ 已送到遊戲：快速鍵測試
+截圖檔案：SC_2026-12-07_05-36-44.png 5358 bytes
+RSI Launcher 執行中：True
+主視窗：393732
+── 安裝後 user.cfg ──
+r_DisplayInfo = 0
+g_language = chinese_(traditional)
+g_languageAudio = english
+global.ini bytes=677842 bom=239,187,191
+── 移除後 user.cfg ──
+r_DisplayInfo = 0
+g_language = english
+g_languageAudio = english
+C:\Program Files\Roberts Space Industries\StarCitizen\LIVE\語言包備份\20261207-053717\user.cfg
+C:\Program Files\Roberts Space Industries\StarCitizen\LIVE\語言包備份\20261207-053724\user.cfg
+自動更新後 global.ini bytes=10982316 sha(含BOM)=61CE57CABE6EFA77D54976DA74F92EB670E92861076A39B841AD5525CAA69CAB
