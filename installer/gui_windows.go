@@ -670,7 +670,10 @@ func classicMain() {
 	hFont, _, _ = pCreateFontW.Call(uintptr(height), 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, 5, 0, uintptr(unsafe.Pointer(u16("Microsoft JhengHei UI"))))
 
 	cursor, _, _ := pLoadCursorW.Call(0, 32512)
-	icon, _, _ := pLoadIconW.Call(0, 32512)
+	icon := iconFromICO(32 * int(dpi) / 96) // 「繁星計畫」圖示
+	if icon == 0 {
+		icon, _, _ = pLoadIconW.Call(0, 32512)
+	}
 	cls := u16("SCzhTWInstaller")
 	wc := wndClassEx{lpfnWndProc: syscall.NewCallback(wndProc), hInstance: hInst, hIcon: icon, hIconSm: icon, hCursor: cursor, hbrBackground: 15 + 1, lpszClassName: cls}
 	wc.cbSize = uint32(unsafe.Sizeof(wc))

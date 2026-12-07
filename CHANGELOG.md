@@ -1,5 +1,8 @@
 # 更新紀錄
 
+## 2026-12-07
+- **繁星計畫圖示**：`installer/icon/star.ico`（16～256）以 go:embed 包進程式，`icon_windows.go` 用 CreateIconFromResourceEx 建立 HICON，新介面以 WM_SETICON、傳統介面以視窗類別設定；新介面側欄標誌換成同一張圖。exe 檔本身在檔案總管的圖示仍是預設（需要資源檔）。
+
 ## 2026-12-05
 - **繁星計畫：遊戲截圖**（`installer/shot_windows.go`）：同一個低階鍵盤鉤子多處理截圖鍵（預設 F7，可錄製自訂，不能和快速輸入同鍵），Star Citizen 在前景時用 GDI BitBlt（CAPTUREBLT）擷取遊戲視窗客戶區，存 PNG（BestSpeed）或 JPG（95），預設 `%USERPROFILE%\Pictures\Star Citizen 截圖`；全黑時提示改無邊框；介面顯示最近 12 張縮圖。快速輸入和截圖任一開啟就掛鉤子（`refreshHook`）。
 

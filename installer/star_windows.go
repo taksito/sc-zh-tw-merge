@@ -141,6 +141,7 @@ func starMain(marker string) bool {
 		return false
 	}
 	starHwnd = uintptr(wv.Window())
+	setWindowIcon(starHwnd, int(scale))
 	dark := int32(1)
 	if pDwmSetWindowAttr.Find() == nil { // 深色標題列（Win10 1809 以後）
 		pDwmSetWindowAttr.Call(starHwnd, 20, uintptr(unsafe.Pointer(&dark)), 4)
