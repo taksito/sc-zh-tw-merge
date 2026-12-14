@@ -1,5 +1,5 @@
 # 雙語版名稱用的中文（繁體，直接使用）
-# 來源：Cosmo Chang《星際公民》台灣繁體中文化語言包 https://github.com/cosmo-chang-1701/sc-translation-pack（Alpha 5.0 版本 取於 2026-12-07）
+# 來源：Cosmo Chang《星際公民》台灣繁體中文化語言包 https://github.com/cosmo-chang-1701/sc-translation-pack（Alpha 5.0：新地平線 取於 2026-12-14）
 # 授權：CC BY-NC-SA 4.0（姓名標示—非商業性—相同方式分享）；這份檔案與使用它產生的語言包文字依同一授權提供
 # 由 tools/make_cosmo_names.py 產生，請勿手動修改
 AaronHalo=亞倫環
@@ -1831,6 +1831,10 @@ item_NameAsgard_Paint_black_black_yellow=阿斯加德「暮光」塗裝
 item_NameAsgard_Paint_blue_black_red=阿斯加德「天鍛」塗裝
 item_NameAsgard_Paint_green_black_yellow=阿斯加德「滯澤」塗裝
 item_NameAsgard_Paint_vip_copper=阿斯加德「英靈殿」塗裝
+item_NameAtlas_Paint_Black_Green_Brown=HM6「林木迷彩」塗裝
+item_NameAtlas_Paint_Black_Red_White=HM6「火鋒」塗裝
+item_NameAtlas_Paint_Grey=HM6「落石」塗裝
+item_NameAtlas_Paint_Metal=HM6「翡翠風暴」塗裝
 item_NameAtls_Paint_silver_teal_white=ATLS「奠基節」塗裝
 item_NameAuroraMK2_Paint_Green_Green_Red=極光 Mk II「盛裝打扮」塗裝
 item_NameAuroraMK2_Paint_White_Blue_White=極光 Mk II「破冰」塗裝
@@ -3661,6 +3665,10 @@ item_NameMTC_Paint_Grey_Black_Yellow_Solid=MXC「細絲」塗裝
 item_NameMTC_Paint_Grey_Grey_Red_Camo_a=MXC「冰鋒迷彩」塗裝
 item_NameMTC_Paint_Grey_Lightgrey_Orange_Solid=MXC「北境」塗裝
 item_NameMTC_Paint_Lightgrey_Lightgrey_Red_Solid=MXC「學員」塗裝
+item_NameMTC_Paint_blue_grey_red=MXC「鋼心」塗裝
+item_NameMTC_Paint_gold_grey_grey=MXC「金擊」塗裝
+item_NameMTC_Paint_green_brown_green=MXC「僻野迷彩」塗裝
+item_NameMTC_Paint_green_green_yellow=MXC「馬齒莧」塗裝
 item_NameMT_PersonalMobiGlas=個人 MobiGlas
 item_NameMXOX_EMP_Device=磁爆發生器
 item_NameMXOX_EMP_Device_short=磁力
@@ -6124,6 +6132,7 @@ item_Name_cds_combat_light_backpack_01_03_01=幽影 背包 聯科發版
 item_Name_cds_combat_light_backpack_01_04_01=幽影 背包 雪地迷彩
 item_Name_cds_combat_light_backpack_01_05_01=CSP-68L 背包 紀元
 item_Name_cds_combat_light_backpack_01_06_01=幽影 背包 據點
+item_Name_cds_combat_light_backpack_01_08_01,P=CSP-68L 背包 拉亞利 PRX
 item_Name_cds_combat_light_backpack_01_10_01=幽影 背包 金屬灰
 item_Name_cds_combat_light_backpack_02_01_01=CSP-68L 背包 凱門坎
 item_Name_cds_combat_light_backpack_02_02_01=CSP-68L 背包 森林迷彩
@@ -6543,6 +6552,7 @@ item_Name_cds_undersuit_01_01_iae2022=TCS-4 內襯衣 紅色警戒
 item_Name_cds_undersuit_01_crus01_01=TCS-4 內襯衣 十字軍版
 item_Name_cds_undersuit_02_02_01=TCS-4 內襯衣 第一軍團
 item_Name_cds_undersuit_02_03_01=FBL-8u 內襯衣 第一軍團 R1
+item_Name_cds_undersuit_02_04_03,P=TCS-4 內襯衣 深灰色
 item_Name_cds_undersuit_armor_01_02_01=GCD-陸軍 內襯衣
 item_Name_cds_undersuit_armor_01_02_02=FBL-8u 內襯衣 第二陣風
 item_Name_cds_undersuit_helmet_01=A23 飛行 頭盔 Woodland
@@ -13580,6 +13590,8 @@ vehicle_NameANVL_Asgard=鐵砧 阿斯加德
 vehicle_NameANVL_Asgard_Collector_Military=鐵砧 阿斯加德 維克洛戰爭特別版
 vehicle_NameANVL_Asgard_Collector_Military_short=阿斯加德 戰爭
 vehicle_NameANVL_Asgard_short=阿斯加德
+vehicle_NameANVL_Auxilia=鐵砧 HM6 奧克西利亞
+vehicle_NameANVL_Auxilia_short=奧克西利亞
 vehicle_NameANVL_Ballista=鐵砧 弩砲
 vehicle_NameANVL_Ballista_Dunestalker=鐵砧 弩砲 沙丘追獵者
 vehicle_NameANVL_Ballista_Dunestalker_short=弩砲 沙丘追獵者
@@ -13884,6 +13896,7 @@ vehicle_NameGRIN_STV=灰貓 工業 STV
 vehicle_NameGRIN_STV_short=灰貓 工業 STV
 vehicle_NameGrin_MDC=灰貓 工業 武裝
 vehicle_NameGrin_MDC_short=武裝
+vehicle_NameGrin_MFC=灰貓 工業 MFC
 vehicle_NameKRIG_L21_Wolf=克魯格 L-21 頭狼
 vehicle_NameKRIG_L21_Wolf_Collector_Military=克魯格 L-21 狼式 維克洛戰爭特別版
 vehicle_NameKRIG_L21_Wolf_Collector_Military_short=狼式 戰爭
