@@ -21,10 +21,10 @@
   },
   "ptu": {
     "file": "data/ptu/starstrings-ptu.ini",
-    "sha256": "c3ccc0f7097d68b312fd524cc00aa4659108c6111644a8c8d014d325cd2c1a3b",
-    "size": 11739406,
+    "sha256": "c2d064a342db2ce2daa1a23eb4ed54b0ae22521208d8ba885815741859f0749e",
+    "size": 11725288,
     "version": "",
-    "fetched_at": "2026-12-17T01:26:05Z"
+    "fetched_at": "2026-12-17T23:39:54Z"
   },
   "ptu_base": {
     "file": "data/ptu/starstrings-live.ini",
