@@ -9,10 +9,10 @@
   },
   "exo": {
     "file": "data/exocomp.ini",
-    "sha256": "3b50df1c1f0d47189122ee5d85f0b7cbf52b2fe6bcac41fc5635b95f8aa46373",
-    "size": 11034639,
-    "version": "Alpha 4.10.3: Siege of Orison",
-    "fetched_at": "2026-11-23T00:55:56Z"
+    "sha256": "4a8e2bf7ad7c16210d35ef0dd595e322be32bf29458d36e37c4c56963c29e511",
+    "size": 11821658,
+    "version": "",
+    "fetched_at": "2026-12-19T23:06:47Z"
   },
   "exo_base": {
     "file": "data/exocomp.base.ini",
@@ -21,16 +21,16 @@
   },
   "ptu": {
     "file": "data/ptu/starstrings-ptu.ini",
-    "sha256": "c2d064a342db2ce2daa1a23eb4ed54b0ae22521208d8ba885815741859f0749e",
-    "size": 11725288,
+    "sha256": "c657bb8d5a60e1f812bb9f80ff08303849785bbdc061e629d885152db2a8a2d6",
+    "size": 11725983,
     "version": "",
-    "fetched_at": "2026-12-17T23:39:54Z"
+    "fetched_at": "2026-12-19T23:06:47Z"
   },
   "ptu_base": {
     "file": "data/ptu/starstrings-live.ini",
-    "sha256": "df8a26b3f46d2186c26fa65308ee15d67bbdc3e7f8124a648c152a210773502e",
-    "size": 11034351,
-    "version": "Alpha 4.10: Siege of Orison | MrKraken Community Translated Version",
-    "fetched_at": "2026-11-13T01:08:21Z"
+    "sha256": "2596abfb6c01baf3f100f35cc5249d385639b7c9182bb9c65f5569f3fcd38760",
+    "size": 11725984,
+    "version": "",
+    "fetched_at": "2026-12-19T23:06:47Z"
   }
 }
