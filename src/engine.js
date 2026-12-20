@@ -240,6 +240,32 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
       }
       zhRaw = Object.assign({}, zhRaw, { map, keys }); zhT = t;
     }
+    // 相同英文自動套用：沒有中文的條目，如果別的鍵有一模一樣的英文、而且已經有中文，就借用那句中文
+    //（5.0 新增的條目很多只是換了鍵名；名稱類載具／任務地點另外處理，佔位文字與只有變數的不套）
+    const sameEn = new Set();
+    if (opts.sameEn !== false) {
+      const SKIP = /^(vehicle_name|mission_location)/i, cnt = new Map();
+      for (const k of exo.keys) {
+        const ev = exo.map.get(k), zr = zhRaw.map.get(k);
+        if (SKIP.test(k) || zr === undefined || !CJK.test(zr) || !ev || ev.length < 3) continue;
+        const vv = van ? van.map.get(k) : undefined;
+        if (vv !== undefined && vv !== ev && !(extra && extra.has(k))) continue;   // 英文改過、中文可能過時的不拿來借
+        const tv = zhT.get(k); if (!tv || !CJK.test(tv)) continue;
+        let c = cnt.get(ev); if (!c) cnt.set(ev, c = new Map());
+        c.set(tv, (c.get(tv) || 0) + 1);
+      }
+      let map = null, t = null, keys = null;
+      for (const k of exo.keys) {
+        const ev = exo.map.get(k);
+        if (SKIP.test(k) || zhRaw.map.has(k) || !cnt.has(ev)) continue;
+        const words = String(ev).replace(/~\w+\s?\([^)]*\)/g, '').replace(/<\/?EM\d*>/g, '');
+        if (/^\s*(PH\b|PLACEHOLDER|<-=MISSING=->)/.test(ev) || (!/[a-z]{3,}/.test(words) && !/\b[A-Z][a-z]{2,}\b/.test(words))) continue;
+        const best = [...cnt.get(ev)].sort((a, b) => b[1] - a[1])[0][0];
+        if (!map) { map = new Map(zhRaw.map); t = new Map(zhT); keys = zhRaw.keys.slice(); }
+        keys.push(k); map.set(k, best); t.set(k, best); sameEn.add(k);
+      }
+      if (map) { zhRaw = Object.assign({}, zhRaw, { map, keys }); zhT = t; }
+    }
     const tailDict = parseDict(opts.tailDict != null ? opts.tailDict : DEFAULT_TAIL_DICT);
     const gloss = buildGlossary(zhT, exo);
     const tr = s => shipTypes(applyDict(s, tailDict, gloss));
@@ -250,7 +276,7 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
     // 結尾加 * 代表「這個開頭的所有條目」
     const forcePrefix = [...forceExo].filter(x => x.endsWith('*')).map(x => x.slice(0, -1));
     const entries = [], stats = {};
-    const add = (e) => { entries.push(e); stats[e.cat] = (stats[e.cat] || 0) + 1; };
+    const add = (e) => { if (sameEn.has(e.k)) e.sameEn = true; entries.push(e); stats[e.cat] = (stats[e.cat] || 0) + 1; };
 
     for (const k of exo.keys) {
       const ev = exo.map.get(k), zr = zhRaw.map.get(k), zv = zhT.get(k);
@@ -366,7 +392,8 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
       for (const e of entries) {
         if (!/^vehicle_Name/.test(e.k)) continue;
         const z = (opts.ships.get(e.k) || (opts.biNames && opts.biNames.get(e.k)) || '').replace(/(?:\\n|\s)+$/, '').trim(), en = (e.out || '').replace(/(?:\\n|\s)+$/, '').trim();
-        if (!z || !en || CJK.test(en) || z.includes(en)) continue;
+        if (!z || !en || CJK.test(en)) continue;
+        if (z.includes(en)) { if (CJK.test(z) && e.out !== z) { stats[e.cat]--; stats.ship = (stats.ship || 0) + 1; e.from = e.cat; e.cat = 'ship'; e.shipZh = z; e.out = z; } continue; }   // 已是「英文 中文」的現成寫法（例如 Marauder 劫掠者）
         stats[e.cat]--; stats.ship = (stats.ship || 0) + 1;
         // 太長就把後面那個語言換到下一行（中文算 1 字、英文數字算半字）
         // 版面：wrap＝一律分兩行（預設）；auto＝超過 shipWrap 字才換行；line＝同一行

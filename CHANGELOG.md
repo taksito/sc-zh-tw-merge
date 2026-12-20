@@ -1,5 +1,10 @@
 # 更新紀錄
 
+## 2026-12-20
+- **Alpha 5.0 人工補譯**：`src/extra_zh.txt` 新增 89 條（5.0 LIVE 新增、Cosmo 還沒有的：NYX 任務板獎勵清單、Hockrow_RecoverItem_Teachs 任務、MPUV 1C/1P/1T 模組與飛行刀片、M60 塗裝、MT8-GL／MTX-AA 砲塔、新服裝護甲、`ui_MFD_Weapon_Group`、`ui_interactor_*_brushes`、RAPTOR／PELICAN／M60／MPUV 載具名稱與介紹、`vehicle_class_cleaning`）。
+- **人工補譯的載具名稱走雙語**：`EXTRA_ZH` 裡有中文的 `vehicle_name*` 改放進 `shipsT`（輸出「英文⏎中文」），不再直接蓋掉英文；船名階段遇到中文已含英文的現成寫法（如 `Marauder 劫掠者`）直接採用。
+- **相同英文自動套用**（`engine.js` `merge()`，`opts.sameEn`，預設開）：沒有中文的條目，若另一個鍵的英文完全相同且有中文（英文沒改過），就借用最常見的那句；載具名稱、任務地點、佔位文字、只有變數的不套。審核表來源標「相同英文自動套用」。5.0 LIVE 多補約 100 條。
+
 ## 2026-12-07
 - **繁星計畫圖示**：`installer/icon/star.ico`（16～256）以 go:embed 包進程式，`icon_windows.go` 用 CreateIconFromResourceEx 建立 HICON，新介面以 WM_SETICON、傳統介面以視窗類別設定；新介面側欄標誌換成同一張圖。exe 檔本身在檔案總管的圖示仍是預設（需要資源檔）。
 

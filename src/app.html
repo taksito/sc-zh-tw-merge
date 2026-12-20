@@ -468,6 +468,8 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
   <section class="changelog" aria-label="更新紀錄">
     <h2>更新紀錄</h2>
     <dl>
+      <dt><time datetime="2026-12-20">2026-12-20</time></dt>
+      <dd><b>Alpha 5.0 補譯</b>：5.0 新增、還沒有中文的內容補上繁中：Argo MPUV 模組、MISC RAPTOR／PELICAN、Origin M60 與塗裝、Hockrow「蒂奇的店工具失竊」任務、新服裝護甲、清掃刷等介面用語，約 90 條。另外，英文跟別的條目一模一樣、只是換了鍵名的新條目，會自動借用那句中文（這次多補了約 100 條）。</dd>
       <dt><time datetime="2026-12-07">2026-12-07</time></dt>
       <dd><b>繁星計畫：新圖示</b>：工作列、視窗左上角和程式內的標誌，換成新的「繁星」圖示（金色「星」字、左上角小「繁」字）。</dd>
       <dt><time datetime="2026-12-05">2026-12-05</time></dt>
@@ -849,7 +851,7 @@ function extraAll(){
     if (!NAME_ONLY_KEY.test(k)) m.set(k, v);
   }
   if (MODE !== 'ptu' && missT) for (const [k, v] of missT) if (!/^(vehicle_name|item_name)/i.test(k) && !COSMO_ALL.has(k)) m.set(k, v);
-  for (const [k, v] of EXTRA_ZH) m.set(k, v);
+  for (const [k, v] of EXTRA_ZH) if (!NAME_ONLY_KEY.test(k) || !hasCJK(v)) m.set(k, v);   // 載具名稱走 shipsT（雙語）
   return m;
 }
 let fullT = null;
@@ -901,7 +903,9 @@ function biNameMap(){
   return m;
 }
 let LOC_NAMES = null;
-function convertShips(mode){ shipsT = cosmoFirst(convertMap(SHIPS_RAW, mode), /^vehicle_name/i); mlocsT = cosmoFirst(convertMap(MLOCS_RAW, mode), /^mission_location/i); itemsT = convertMap(ITEMS_RAW, mode); fullT = convertMap(FULLN_RAW, mode); missT = convertMap(MISS_RAW, mode); }
+function convertShips(mode){ shipsT = cosmoFirst(convertMap(SHIPS_RAW, mode), /^vehicle_name/i); mlocsT = cosmoFirst(convertMap(MLOCS_RAW, mode), /^mission_location/i); itemsT = convertMap(ITEMS_RAW, mode); fullT = convertMap(FULLN_RAW, mode); missT = convertMap(MISS_RAW, mode);
+  for (const [k, v] of EXTRA_ZH) if (/^vehicle_name/i.test(k) && hasCJK(v)) shipsT.set(k, v);   // 人工補譯的載具名稱（例如 5.0 新船）
+}
 function applyTerms(map){
   const d = M.parseDict(dictTerm.value);
   if (!d.length) return map;
@@ -945,6 +949,7 @@ function remerge(){
   const [zhSrc, zhT] = withCosmo(parsed.zh, applyTerms(zhT0));
   result = M.merge(zhSrc, zhT, parsed.exo, parsed.van, {tailDict: dictTail.value, ore: oreOpts(), exoBase: parsed.base, forceExo: $('#forceExo').value, fill: $('#fillZh').value, loc: $('#locOn').checked ? {zhNames: $('#locZh').value} : false, ships: $('#shipOn').checked ? shipsT : null, mlocs: $('#mlocOn').checked ? mlocsT : null, rankLv: $('#rankOn').checked, biNames: biNameMap(), locNames: LOC_NAMES, biSrc: BI_SRC, biItems: $('#biOn').checked, shipWrap: +$('#shipWrap').value, shipLayout: $('#shipLayout').value, shipOrder: $('#shipOrder').value, zhExtra: extraAll(), exoFill: MODE === 'ptu' ? null : MISS_EN});
   for (const e of result.entries) if (!e.zhSrc && (AUTO_ZH.has(e.k) || AUTO_ZH.has((MODE === 'ptu' ? 'ptu:' : 'live:') + e.k)) && !EXTRA_ZH.has(e.k) && /^tr_/.test(e.cat)) e.zhSrc = 'cosmo（自動補）';
+  for (const e of result.entries) if (e.sameEn && !e.zhSrc) e.zhSrc = '相同英文自動套用';
   byKey = new Map(result.entries.map(e=>[e.k,e]));
   $('#sumPanel').hidden=false; $('#reviewPanel').hidden=false;
   view.page=0; renderAll();
