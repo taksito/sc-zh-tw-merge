@@ -1,6 +1,7 @@
 # 更新紀錄
 
 ## 2026-12-20
+- **版本號顯示 4.10.3 的問題**：5.0 把版本鍵改名為 `Frontend_PU_Version,P`，但 `extra_zh.txt` 還留著舊的 `Frontend_PU_Version=Alpha 4.10.3…`，加上安裝器（`core.go`）、`build_packs.js`（version.json 的 `game`）、合併台只認舊鍵名，所以繁星計畫和 version.json 都顯示 4.10.3。刪掉舊條目、三處改成兩種鍵名都認；合併時新版改成「…,P」（或反過來）的舊鍵不再保留為「只有漢化包有」（少了約 70 條用不到的舊鍵）。
 - **Alpha 5.0 人工補譯**：`src/extra_zh.txt` 新增 89 條（5.0 LIVE 新增、Cosmo 還沒有的：NYX 任務板獎勵清單、Hockrow_RecoverItem_Teachs 任務、MPUV 1C/1P/1T 模組與飛行刀片、M60 塗裝、MT8-GL／MTX-AA 砲塔、新服裝護甲、`ui_MFD_Weapon_Group`、`ui_interactor_*_brushes`、RAPTOR／PELICAN／M60／MPUV 載具名稱與介紹、`vehicle_class_cleaning`）。
 - **人工補譯的載具名稱走雙語**：`EXTRA_ZH` 裡有中文的 `vehicle_name*` 改放進 `shipsT`（輸出「英文⏎中文」），不再直接蓋掉英文；船名階段遇到中文已含英文的現成寫法（如 `Marauder 劫掠者`）直接採用。
 - **相同英文自動套用**（`engine.js` `merge()`，`opts.sameEn`，預設開）：沒有中文的條目，若另一個鍵的英文完全相同且有中文（英文沒改過），就借用最常見的那句；載具名稱、任務地點、佔位文字、只有變數的不套。審核表來源標「相同英文自動套用」。5.0 LIVE 多補約 100 條。

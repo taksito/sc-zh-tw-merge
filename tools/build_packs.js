@@ -36,7 +36,7 @@ const noBom = t => t.replace(/^﻿/, '');
       if (text.length < 1000000) throw new Error(`${mode} ${kind} 太小（${text.length}）`);
       const name = `global_zh-TW${kind === 'pure' ? '_pure' : ''}${suf}`;
       fs.writeFileSync(path.join(OUT, name + '.ini'), text);
-      const m = text.match(/^﻿?Frontend_PU_Version=(.*)$/m);
+      const m = text.match(/^﻿?Frontend_PU_Version(?:,P)?=(.*)$/m);
       files[`${mode}_${kind}`] = { zip: name + '.zip', sha256: sha(Buffer.from(noBom(text), 'utf8')), lines: text.split('\n').length, game: m ? m[1].trim() : '' };
       console.log(mode, kind, files[`${mode}_${kind}`].lines, '行');
     }

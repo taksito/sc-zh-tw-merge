@@ -122,7 +122,6 @@ ui_pregame_persistentuniverse_desc=體驗星際公民的 Alpha 測試宇宙。�
 # ── 4.10.3 正式版新增／更新（物品名稱、廠牌、PH 佔位沿用英文）
 Event_ShipName_ZEUSCL=宙斯 MK II CL
 Event_ShipName_ZEUSES=宙斯 MK II ES
-Frontend_PU_Version=Alpha 4.10.3：奧里森之圍
 Frontend_play_star_citizen,P=遊玩《星際公民》
 HeadHunters_ShipAmbush_Intro_desc_001,P=有個機會，正適合想炫耀飛行技巧的人。獵頭幫一直被駕駛這架<EM4>~mission(AmbushTarget)</EM4>的笨蛋搞得焦頭爛額，我們這次要徹底解決他。\n\n你將協助我們設下埋伏。聽好，<EM4>~mission(Location|Address)</EM4>附近有片<EM4>輻射雲</EM4>，他經常從那裡飛過。\n\n前往該處，關閉飛船電源藏身雲中，一看到那混蛋和那些蠢到跟他一起飛的單座戰機，就立刻發動攻擊。第一擊全靠你，但我們會在附近安排支援艦協助收尾。\n\n為了紀念這是你第一次替我們執行突襲，任務結束後，主要承包商將額外獲得<EM4>~mission(ScripAmount) 份議會憑證</EM4>作為獎勵。\n\n斯托斯，通訊完畢。
 Highpoint_KillAnimals_rockcracker_desc_E_001=如果你有任何工作需要前往基格小行星帶那些舊的<EM4>QV 碎岩站</EM4>，那麼當你在那邊的時候，我們還有一件事需要你幫忙。\n\n人民聯盟最近聯絡我們，希望我們協助一項為修復這些廢棄空間站做準備的計畫。不幸的是，<EM4>瓦拉卡蠕蟲的泛濫</EM4>不僅嚴重破壞了空間站的基礎設施，也大幅影響了它們有朝一日重新上線的可能性。由於瓦拉卡蠕蟲屬於入侵物種，我們認定撲殺牠們是唯一可行的方案。\n\n只要減少任何一座舊 QV 碎岩站內的瓦拉卡蠕蟲數量，我們就會支付報酬給你。\n\n祝好，\n\n萬達·韋克海澤\n合約管理員\n高境荒野專家公司

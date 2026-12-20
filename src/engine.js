@@ -472,7 +472,9 @@ Warning: Some blueprint strings in this pool may have been assigned to the wrong
       }
     }
     const seen = new Set(exo.keys);
-    for (const k of zhRaw.keys) if (!seen.has(k)) add({ k, cat: 'zh_only', out: zhT.get(k), zh: zhT.get(k), zhRaw: zhRaw.map.get(k), exo: undefined, van: van ? van.map.get(k) : undefined });
+    // 新版把鍵名改成「…,P」（或反過來）的，舊鍵不再保留：例如 Frontend_PU_Version 會留下舊版本號，讓安裝器以為還是舊版
+    const renamed = k => seen.has(k.endsWith(',P') ? k.slice(0, -2) : k + ',P');
+    for (const k of zhRaw.keys) if (!seen.has(k) && !renamed(k)) add({ k, cat: 'zh_only', out: zhT.get(k), zh: zhT.get(k), zhRaw: zhRaw.map.get(k), exo: undefined, van: van ? van.map.get(k) : undefined });
     return { entries, stats, gloss };
   }
 

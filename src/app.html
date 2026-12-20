@@ -469,6 +469,7 @@ g_languageAudio = english</pre><button class="sm" id="copyCfg">複製</button></
     <h2>更新紀錄</h2>
     <dl>
       <dt><time datetime="2026-12-20">2026-12-20</time></dt>
+      <dd><b>修正版本號</b>：5.0 語言包在繁星計畫裡被顯示成「Alpha 4.10.3」（舊版本號沒清掉），已修正為「Alpha 5.0：新地平線」。</dd>
       <dd><b>Alpha 5.0 補譯</b>：5.0 新增、還沒有中文的內容補上繁中：Argo MPUV 模組、MISC RAPTOR／PELICAN、Origin M60 與塗裝、Hockrow「蒂奇的店工具失竊」任務、新服裝護甲、清掃刷等介面用語，約 90 條。另外，英文跟別的條目一模一樣、只是換了鍵名的新條目，會自動借用那句中文（這次多補了約 100 條）。</dd>
       <dt><time datetime="2026-12-07">2026-12-07</time></dt>
       <dd><b>繁星計畫：新圖示</b>：工作列、視窗左上角和程式內的標誌，換成新的「繁星」圖示（金色「星」字、左上角小「繁」字）。</dd>
@@ -677,7 +678,7 @@ function updateQuick(){
   $('#pure').classList.toggle('ready', ok); if (ok) renderPureCmp();
   $('#q1').classList.toggle('done', ok); $('#q2').classList.toggle('ready', ok);
   if (ok) {
-    const v = (parsed.exo.map.get('Frontend_PU_Version')||'').trim();
+    const v = (parsed.exo.map.get('Frontend_PU_Version,P')||parsed.exo.map.get('Frontend_PU_Version')||'').trim();
     $('#qstat').textContent = `已合併 ${result.entries.length.toLocaleString()} 條${v ? '（' + v + '）' : ''}`;
     const need = (result.stats.updated||0) + (result.stats.exo_only||0);
     $('#qZipNote').textContent = need ? `有 ${need} 條英文更新或新增條目，可在下方「自訂介面」查看（不看也能直接下載）` : '可以下載了';
@@ -729,7 +730,7 @@ const SOURCES = {
 // 對照版：用來找出「英文有更新」「新增條目」。PTU 對照 MrKraken 的正式版
 const BASE_FILE = MODE === 'ptu' ? 'data/ptu/starstrings-live.ini' : 'data/exocomp.base.ini';
 const SUFFIX = MODE === 'ptu' ? '_PTU' : '';
-const verOf = t => ((t.match(/^Frontend_PU_Version=(.*)$/m) || [])[1] || '版本不明').trim();
+const verOf = t => ((t.match(/^\uFEFF?Frontend_PU_Version(?:,P)?=(.*)$/m) || [])[1] || '版本不明').trim();
 async function getText(url){
   const r = await fetch(url, {cache:'no-cache'});
   if (!r.ok) throw new Error(r.status + ' ' + url);
