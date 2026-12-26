@@ -1,5 +1,5 @@
 # 新版本新增／英文改版、漢化包沒有中文的條目：自動用台灣繁中補上（繁體，直接使用）
-# 來源：Cosmo Chang《星際公民》台灣繁體中文化語言包 https://github.com/cosmo-chang-1701/sc-translation-pack（Alpha 5.0：新地平線 取於 2026-12-24）
+# 來源：Cosmo Chang《星際公民》台灣繁體中文化語言包 https://github.com/cosmo-chang-1701/sc-translation-pack（Alpha 5.0：新視野 取於 2026-12-26）
 # 授權：CC BY-NC-SA 4.0；人工補譯（src/extra_zh.txt）優先；由 tools/make_auto_fill.py 產生，請勿手動修改
 live:Adagio_Industrial_Component_Salvage_Levski_H_Title_001,P=徵求打撈承包商（大型特殊訂單：RMC／UCM／部件）<EM4>[150/400 聲望] [藍圖]*</EM4>
 live:Adagio_Industrial_Component_Salvage_Levski_M_Title_001,P=徵求打撈承包商（中型特殊訂單：RMC／UCM／部件）<EM4>[100/175 聲望] [藍圖]*</EM4>
@@ -383,7 +383,7 @@ FreightElevator_ProcessingUnstowing=正在將物品放置於平台上……
 FreightElevator_RaisingElevator=正在升起貨運電梯……
 FreightElevator_Stolen=失竊
 FreightElevator_TransferingToWarehouse=正在轉移至倉庫
-Frontend_PU_Version,P=Alpha 5.0：新地平線
+Frontend_PU_Version,P=Alpha 5.0：新視野
 live:HaulCargo_obj_itemspecifics_02=運送 ~mission(item) 至 ~mission(Destination|ListAll)：~mission(amount)/~mission(total)
 live:HeadHunters_DefendEntitesAndEscort_H_Title=阻止對頭對~mission(Location)的襲擊 <EM4>[200 聲望] [藍圖]</EM4>
 live:HeadHunters_DefendEntitesAndEscort_M_Title=從新來者手中守住~mission(Location) <EM4>[150 聲望] [藍圖]</EM4>
@@ -2768,7 +2768,7 @@ item_Desc_r6p_boots_04_01_04,P=這雙來自 R6 Pro 的「賽拉多」靴子專�
 item_Desc_r6p_boots_04_01_16,P=這雙來自 R6 Pro 的「賽拉多」靴子專為崎嶇步道設計，兼具舒適、防水與耐用特性。高筒靴口搭配頂部繫帶設計，完美結合卓越的腳踝支撐與穩定性。
 item_Desc_r6p_boots_04_01_18,P=這雙來自 R6 Pro 的「賽拉多」靴子專為崎嶇步道設計，兼具舒適、防水與耐用特性。高筒靴口搭配頂部繫帶設計，完美結合卓越的腳踝支撐與穩定性。
 item_Desc_r6p_boots_04_01_19,P=這雙來自 R6 Pro 的「賽拉多」靴子專為崎嶇步道設計，兼具舒適、防水與耐用特性。高筒靴口搭配頂部繫帶設計，完美結合卓越的腳踝支撐與穩定性。
-item_Desc_r6p_glasses_01_02_01=當未來一片光明時，就戴上這副來自 R6 Pro 的飛行員墨鏡。這款設計數百年來始終被公認為經典，讓你在追尋明日新地平線的同時，也能向昔日開創航道的飛行先驅致敬。\n\n霓虹浪潮版本採用天藍色鏡片，漸層過渡至亮紫紅色，最後以夕陽橙收尾。
+item_Desc_r6p_glasses_01_02_01=當未來一片光明時，就戴上這副來自 R6 Pro 的飛行員墨鏡。這款設計數百年來始終被公認為經典，讓你在追尋明日的新境界的同時，也能向昔日開創航道的飛行先驅致敬。\n\n霓虹浪潮版本採用天藍色鏡片，漸層過渡至亮紫紅色，最後以夕陽橙收尾。
 item_Desc_r6p_gloves_01_01_04,P=戴上巴努 手套，確保雙手始終保持乾燥與適宜溫度。手背上的金屬板保護著先進的感測器系統，可監測並調節手套內的環境。以特殊微纖維編織的專利合成皮革與感測器相輔相成，搭配腕帶束口提供緊密貼合的穿戴體驗。
 item_Desc_r6p_gloves_01_01_13,P=戴上巴努 手套，確保雙手始終保持乾燥與適宜溫度。手背上的金屬板保護著先進的感測器系統，可監測並調節手套內的環境。以特殊微纖維編織的專利合成皮革與感測器相輔相成，搭配腕帶束口提供緊密貼合的穿戴體驗。
 item_Desc_r6p_gloves_01_01_17,P=戴上巴努 手套，確保雙手始終保持乾燥與適宜溫度。手背上的金屬板保護著先進的感測器系統，可監測並調節手套內的環境。以特殊微纖維編織的專利合成皮革與感測器相輔相成，搭配腕帶束口提供緊密貼合的穿戴體驗。
