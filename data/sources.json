@@ -9,10 +9,10 @@
   },
   "exo": {
     "file": "data/exocomp.ini",
-    "sha256": "4a8e2bf7ad7c16210d35ef0dd595e322be32bf29458d36e37c4c56963c29e511",
-    "size": 11821658,
+    "sha256": "0f4525a8a6150f2f65fac403efcfc105c073cde4a40fbd2ca824d7860744a695",
+    "size": 11827663,
     "version": "",
-    "fetched_at": "2026-12-19T23:06:47Z"
+    "fetched_at": "2026-12-31T01:05:44Z"
   },
   "exo_base": {
     "file": "data/exocomp.base.ini",
@@ -28,9 +28,9 @@
   },
   "ptu_base": {
     "file": "data/ptu/starstrings-live.ini",
-    "sha256": "2596abfb6c01baf3f100f35cc5249d385639b7c9182bb9c65f5569f3fcd38760",
-    "size": 11725984,
+    "sha256": "57ee32e8b9ffdcd25bb68c3cd28a5b34470a32e2b2fab245edbe489b1b6eec22",
+    "size": 11731988,
     "version": "",
-    "fetched_at": "2026-12-19T23:06:47Z"
+    "fetched_at": "2026-12-31T01:05:44Z"
   }
 }
